@@ -89,12 +89,16 @@ export default function CarDetailsBody({ slug }: Props) {
               nextSlug={nextSlug}
               onNavigate={goToCar}
             />
-            <CarImage car={car} />
-            <TablesGrid
+            <CarImage
               car={car}
               trackerMode={trackerMode}
               keyObtained={keyObtained}
               onKeyObtainedChange={handleKeyObtainedChange}
+            />
+            <TablesGrid
+              car={car}
+              trackerMode={trackerMode}
+              keyObtained={keyObtained}
               unitPreference={unit}
             />
             <CarSources sources={car.sources} />

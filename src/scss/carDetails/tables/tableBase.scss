@@ -49,3 +49,18 @@
     }
   }
 }
+
+/* Shared: stars in tables (Basic Info, Blueprints, stats headers).
+   Kept outside :where() so its specificity matches the old main.scss rule. */
+.carDetail {
+  .starIcon {
+    width: 22px;
+    height: 22px;
+    margin: 2px;
+
+    @include maxw($cellphone-portrait) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}

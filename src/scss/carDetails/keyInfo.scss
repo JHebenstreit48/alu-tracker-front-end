@@ -72,4 +72,43 @@
       }
     }
   }
+
+  /* =============================
+     Key cars: image + key rows share ONE border and glow
+     ============================= */
+  .carImageContainer.isKeyCar {
+    width: $car-image-width;
+    margin: $car-image-margin-nonkey;
+    border: 3px solid $car-image-border-color;
+    box-shadow: 0 0 7px 4px $car-image-shadow-color;
+
+    @include maxw($cellphone-portrait) {
+      width: 23rem;
+    }
+
+    .carImage,
+    .carImagePlaceholder {
+      width: 100%;
+      margin: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    .keyInfoTableContainer {
+      width: 100%;
+      margin: 0;
+    }
+
+    .keyInfoTable {
+      margin: 0;
+      border: none;
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* Thin divider between the image and the Key Car row */
+    .keyInfoCell {
+      border-top: 1px solid purple;
+    }
+  }
 }

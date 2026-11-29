@@ -1,22 +1,29 @@
-$table-margin: 10px auto 30px auto;
+$table-margin: 10px auto 18px auto;
 $table-grid-columns: 1fr 1fr;
 $info-table-width: 45rem;
 $car-image-width: 60rem;
-$key-car-info-table-width: 60.5rem;
+$key-car-info-table-width: 60rem;
 
 $car-image-margin-nonkey: 2rem auto 3rem auto;
 $car-image-margin-key: 2rem auto 0 auto;
 $car-image-margin: $car-image-margin-nonkey;
 
 $car-name-margin-bottom: 15px;
-$back-btn-padding: 10px 1.5rem;
+$back-btn-padding: 10px 24px;
 $blueprints-width: 50rem;
 $cd-stats-table-width: 34rem;
 
-// Status chip spacing            // NEW
+// Status chip spacing
 $status-font-size-spacing: 1rem;  // kept here as layout-affecting size
 $status-gap: 0.5rem;
 $status-pad: 0.5rem 0;
+
+// Top tables (Basic Info + Blueprints): tune row heights here
+$card-title-pad: 15px 80px 20px 80px;   // "Class C" / "Blueprints" title row
+$basic-info-row-pad-y: 8px;             // Basic Info body rows (top & bottom)
+$blueprints-row-pad-y: 8px;             // Blueprints body rows (top & bottom)
+$blueprints-header-row-pad-y: 6px;      // STARS / REQUIRED / OWNED / INPUT row
+$blueprints-total-pad-y: 10px;          // Total / Stars left row
 
 .carImageContainer {
   --car-image-margin: #{$car-image-margin-nonkey};
