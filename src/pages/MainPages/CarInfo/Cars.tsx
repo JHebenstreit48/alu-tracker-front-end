@@ -5,6 +5,7 @@ import { useCarAPI, useCarFilters, useCarHandlers, useCarPagination } from '@/ho
 import { useCarToggles } from '@/hooks/Cars/useCarToggles';
 import { useObtainMethodFilters } from '@/hooks/Cars/useObtainMethodFilters';
 import { useObtainFilteredCars } from '@/hooks/Cars/useObtainFilteredCars';
+import { useRemovedFilteredCars } from '@/hooks/Cars/useRemovedFilteredCars';
 import { useTrackerMode } from '@/hooks/shared/useTrackerMode';
 import { getAllCarTrackingData } from '@/utils/shared/StorageUtils';
 
@@ -12,7 +13,8 @@ function CarsInner() {
   const handlers = useCarHandlers();
   const { searchTerm, selectedStars, selectedBrand, selectedCountry, selectedClass, selectedRarity } =
     handlers;
-  const { showOwned, showKeyCars, toggleOwned, toggleKeyCars } = useCarToggles();
+  const { showOwned, showKeyCars, showRemoved, toggleOwned, toggleKeyCars, toggleRemoved } =
+    useCarToggles();
 
   const { trackerMode } = useTrackerMode();
   const tracking = getAllCarTrackingData();
@@ -32,7 +34,8 @@ function CarsInner() {
     showKeyCars,
   });
 
-  const filteredCars = useObtainFilteredCars(attributeFilteredCars, obtainMethod.values);
+  const visibleCars = useRemovedFilteredCars(attributeFilteredCars, showRemoved);
+  const filteredCars = useObtainFilteredCars(visibleCars, obtainMethod.values);
 
   const filtersKey = JSON.stringify([
     searchTerm,
@@ -43,6 +46,7 @@ function CarsInner() {
     selectedRarity,
     showOwned,
     showKeyCars,
+    showRemoved,
     obtainMethod.values,
   ]);
 
@@ -62,6 +66,7 @@ function CarsInner() {
         selectedRarity,
         showOwned,
         showKeyCars,
+        showRemoved,
         availableBrands: filteredBrands,
         availableCountries,
         carsPerPage: pagination.carsPerPage,
@@ -74,6 +79,7 @@ function CarsInner() {
         onPageSizeChange: pagination.handlePageSizeChange,
         onToggleOwned: toggleOwned,
         onToggleKeyCars: toggleKeyCars,
+        onToggleRemoved: toggleRemoved,
         onReset: handlers.handleResetFilters,
       }}
       obtainMethodProps={{

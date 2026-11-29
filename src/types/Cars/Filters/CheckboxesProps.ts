@@ -1,6 +1,8 @@
 export interface CheckboxesProps {
-    showOwned: boolean;
-    showKeyCars: boolean;
-    onToggleOwned: () => void;
-    onToggleKeyCars: () => void;
-  }
+  showOwned: boolean;
+  showKeyCars: boolean;
+  showRemoved: boolean;
+  onToggleOwned: () => void;
+  onToggleKeyCars: () => void;
+  onToggleRemoved: () => void;
+}
