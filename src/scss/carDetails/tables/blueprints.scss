@@ -17,16 +17,18 @@
       overflow: hidden; /* prevents spillover (input/text) */
     }
 
-    /* Keep body content on one line + reduce padding so stars don't wrap */
+    /* Body rows: one line, height set in globals/spacing/carDetails.scss */
     tbody td {
-      padding: 10px;        /* overrides .carInfoTable td { padding: 10px 16px } */
-      white-space: nowrap;  /* keeps stars / owned text / totals on one line */
+      padding: $blueprints-row-pad-y 10px;
+      white-space: nowrap;
     }
 
-    /* Tracker secondary header row */
+    /* Tracker secondary header row (STARS / REQUIRED / OWNED / INPUT) */
     thead .trackerHeaderRow th {
       background-color: rgba(0, 0, 0, 0.75);
       color: $color-accent-blue;
+      padding-top: $blueprints-header-row-pad-y;
+      padding-bottom: $blueprints-header-row-pad-y;
 
       font-weight: 500;
       text-transform: uppercase;
@@ -91,15 +93,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
-    /* helps avoid flex-induced overflow weirdness in narrow cells */
-    min-width: 0;
+    min-width: 0; /* avoids flex overflow in narrow cells */
   }
 
   .blueprintTotalLabel {
     text-align: center;
     font-weight: bold;
-    padding: 10px;
+    padding: $blueprints-total-pad-y 10px;
     font-size: 1.4rem;
     color: white;
   }

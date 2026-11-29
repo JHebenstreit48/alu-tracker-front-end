@@ -18,29 +18,35 @@
     display: flex;
     flex-flow: row wrap;
     justify-content: center;
-    align-items: center;
-    gap: 3rem;
+    align-items: flex-start;
+    column-gap: 3rem;
+    row-gap: 1.5rem;
 
     @include maxw($cellphone-portrait) {
       gap: 0.75rem;
     }
   }
 
-  /* Stats cards should match size across Stock/Stars/Gold */
-  .statsTableCard {
+  /* Stats cards: shrink to fit the table (same header + 5 rows keeps them equal) */
+  .statsCardsGrid .tableCard.statsTableCard {
     width: $info-table-width;
-    min-height: 36rem;
-    justify-content: center;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding-bottom: 0 !important;
+    justify-content: flex-start;
 
     @include maxw($cellphone-portrait) {
       width: 22rem;
     }
   }
 
-  /* --- PATCH: Stats table column behavior MUST remain 50/50 and consistent --- */
+  /* Stats table: 50/50 columns, no stretching to fill the card */
   .statsTableCard .carInfoTable {
     width: 100%;
     table-layout: fixed;
+    flex-grow: 0;
+    height: auto;
   }
 
   .statsTableCard .carInfoTable td {
@@ -50,30 +56,35 @@
 
   .statsTableCard .carInfoTable td:first-child {
     text-align: center;
-    padding-left: 16px;
+    padding-left: 2px;
   }
 
   .statsTableCard .carInfoTable td:last-child {
     text-align: center;
-    padding-right: 16px;
+    padding-right: 2px;
     font-variant-numeric: tabular-nums;
   }
 
-  /* --- PATCH: compact spacing inside stats (optional, but safe) --- */
+  /* Compact spacing inside stats */
   .statsTableCard .carInfoTable td,
   .statsTableCard .carInfoTable th {
-    padding: 10px 10px;
+    padding: 2px;
     line-height: 1.2;
     font-size: 1.2rem;
   }
 
-  /* --- PATCH: normalize header height across ALL stats cards (Stock/Stars/Gold) --- */
+  /* Row height for stats tables only: tune this one value */
+  .statsTableCard .carInfoTable tbody td {
+    height: 3.5rem;
+  }
+
+  /* Normalize header height across ALL stats cards (Stock/Stars/Gold) */
   .statsTableCard .tableHeader2 {
-    height: 101.5px !important;
+    height: 84px !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     vertical-align: middle !important;
     font-size: 1.55rem !important;
-    line-height: 1.1;
+    line-height: 1.05;
   }
 }

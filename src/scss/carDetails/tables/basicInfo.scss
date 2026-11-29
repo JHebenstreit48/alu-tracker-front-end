@@ -7,19 +7,21 @@
   // Top card area:
   //   [ Class info ] [ Blueprints ]
   //   [     Obtainable Via       ]
-  // Columns cap at $info-table-width so larger monitors keep the same 2-column layout.
+  // Grid rows stretch both cards to the taller one, so they always match.
   // =============================
   .carDetailsTables {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, $info-table-width));
     justify-content: center;
+    align-items: stretch;
     gap: 3rem;
 
     .tableCard {
       width: 100%;
+      min-height: 0;
     }
 
-    // Spans both columns; sized to its content instead of the 36rem card minimum
+    // Spans both columns; sized to its content
     .obtainableCard {
       grid-column: 1 / -1;
       min-height: unset;
@@ -71,7 +73,7 @@
       height: auto;
     }
 
-    /* Tracker checkbox row: make it more compact to reduce height mismatch */
+    /* Tracker checkbox row: compact */
     tbody tr:last-child label {
       display: inline-flex;
       align-items: center;
@@ -85,13 +87,19 @@
     }
   }
 
+  /* Basic Info rows (height set in globals/spacing/carDetails.scss) */
+  .basicInfoTable tbody td {
+    padding-top: $basic-info-row-pad-y;
+    padding-bottom: $basic-info-row-pad-y;
+  }
+
   .tableHeader2 {
     color: $color-white;
     background-color: $color-black;
     text-align: center;
 
     height: 50px;
-    padding: 15px 80px 20px 80px !important;
+    padding: $card-title-pad !important;
 
     font-size: $table-header-font-size-car-details !important;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
