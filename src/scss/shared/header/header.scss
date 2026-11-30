@@ -54,6 +54,15 @@
       transform: translate(-58%, -50%);
       justify-content: center;
     }
+
+    @include phone-landscape-short {
+      grid-area: auto;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      justify-content: center;
+    }
   }
 
   .SiteLogo {
@@ -91,8 +100,8 @@
     @include phone-landscape-short {
       .NavigationWrapper {
         position: fixed;
-        width: clamp(14rem, 40vw, 20rem);
-        padding: 1rem 0.5rem;
+        width: max-content;
+        padding: 0.75rem 1rem 0.75rem 0.5rem;
         background-color: $nav-wrapper-bg;
       }
     }

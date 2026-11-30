@@ -1,20 +1,4 @@
-@use 'sass:color';
 @use '@scss/globals' as *;
-
-/* ==============================
-   Page Layout
-   ============================== */
-.cars {
-  min-height: 75vh;
-  padding-bottom: 4rem;
-}
-
-.carCount {
-  font-size: 1.5rem;
-  color: rgb(21, 201, 232);
-  text-align: center;
-  margin: 2rem 0 0 0;
-}
 
 /* ==============================
    Filters + Tracker Link Layout
@@ -48,9 +32,19 @@
       display: flex;
       justify-content: center;
     }
+
+    @include phone-landscape-short {
+      position: static;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+    }
   }
 }
 
+/* ==============================
+   Account Progress Button
+   ============================== */
 .trackerSummary {
   background:
     radial-gradient(120% 120% at 10% -10%, rgba($color-gold-glow, 0.08), transparent 60%),

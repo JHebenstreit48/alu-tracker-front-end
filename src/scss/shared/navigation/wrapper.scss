@@ -11,10 +11,15 @@
     position: fixed;
     top: clamp(3.5rem, 9vw, 6rem);
     left: 0;
-    height: calc(100dvh - clamp(3.5rem, 9vw, 6rem));
-    width: 70%;
+    height: auto;
+    max-height: calc(100dvh - clamp(3.5rem, 9vw, 6rem) - 1rem);
+    width: max-content;
+    max-width: 80vw;
+    overflow-y: auto;
     background-color: $nav-wrapper-bg;
-    padding: 1rem 0.5rem;
+    padding: 0.75rem 1rem 0.75rem 0.5rem;
+    border-radius: 0 0 14px 0;
+    box-shadow: 6px 8px 24px rgba(0, 0, 0, 0.55);
     transform: translateX(-100%);
     transition: transform $transition-nav-wrapper;
 
@@ -27,11 +32,15 @@
     position: fixed;
     top: 3.25rem;
     left: 0;
-    height: calc(100dvh - 3.25rem);
-    width: clamp(14rem, 40vw, 20rem);
+    height: auto;
+    max-height: calc(100dvh - 3.25rem - 0.5rem);
+    width: max-content;
+    max-width: 50vw;
     overflow-y: auto;
     background-color: $nav-wrapper-bg;
-    padding: 1rem 0.5rem;
+    padding: 0.75rem 1rem 0.75rem 0.5rem;
+    border-radius: 0 0 14px 0;
+    box-shadow: 6px 8px 24px rgba(0, 0, 0, 0.55);
     transform: translateX(-100%);
     transition: transform $transition-nav-wrapper;
 
@@ -39,4 +48,13 @@
       transform: translateX(0);
     }
   }
+}
+
+.NavBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }

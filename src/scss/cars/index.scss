@@ -1,4 +1,5 @@
-@use 'main';
+@use 'layout/index' as layoutStyles;
+@use 'Filters/carCount';
 @use 'Table/index' as tableStyles;
 @use 'Filters/index' as filterStyles;
 @use 'DataNotice/index' as dataNoticeStyles;

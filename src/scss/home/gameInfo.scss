@@ -1,0 +1,77 @@
+@use '@scss/globals/index' as *;
+@use 'tokens' as *;
+
+/* ====================================
+   Asphalt Info Box
+   ==================================== */
+.asphalt-info {
+  max-inline-size: 90rem;
+  margin: 3rem auto 5rem auto;
+  padding: clamp(1rem, 2.2vw, 2rem);
+
+  background: linear-gradient(180deg, $panel-bg-top 0%, $panel-bg-bot 100%);
+  color: $color-white;
+
+  @include gold-halo(16px, 1px);
+
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($gold, 0.25) 30%,
+      rgba($gold, 0.25) 70%,
+      transparent
+    );
+  }
+
+  > div {
+    max-inline-size: 78rem;
+    margin-inline: auto;
+  }
+
+  p.info {
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
+    line-height: 1.6;
+    letter-spacing: 0.1px;
+
+    & + .info {
+      margin-block-start: 0.9rem;
+    }
+  }
+
+  @include maxw($tablet-portrait) {
+    margin-top: 10rem;
+    padding: 1.25rem;
+  }
+
+  @include maxw($cellphone-portrait) {
+    margin: 2rem auto 3rem;
+    padding: 1rem;
+    width: calc(100% - 2rem);
+    max-inline-size: 23rem;
+    > div {
+      max-inline-size: none;
+      text-align: center;
+    }
+    p.info {
+      font-size: 1rem;
+    }
+  }
+
+  @include phone-landscape-short {
+    margin: 1rem auto 1.5rem;
+    padding: 1.25rem;
+    width: calc(100% - 2rem);
+    max-inline-size: 38rem;
+    p.info {
+      font-size: 1rem;
+    }
+  }
+}

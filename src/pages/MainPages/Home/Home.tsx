@@ -4,7 +4,7 @@ import ImageCarousel from "@/components/HomePage/ImageCarousel";
 import Carousel from "@/data/ImagesForCarousel";
 import GameInfo from "@components/HomePage/GameInfo";
 
-import "@/scss/home/Home.scss";
+import "@/scss/home/index.scss";
 
 export default function Home() {
   return (
