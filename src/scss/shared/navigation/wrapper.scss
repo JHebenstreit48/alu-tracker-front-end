@@ -22,11 +22,21 @@
       transform: translateX(0);
     }
   }
-}
 
-@include phone-landscape-short {
-  .NavigationWrapper {
+  @include phone-landscape-short {
+    position: fixed;
     top: 3.25rem;
+    left: 0;
     height: calc(100dvh - 3.25rem);
+    width: clamp(14rem, 40vw, 20rem);
+    overflow-y: auto;
+    background-color: $nav-wrapper-bg;
+    padding: 1rem 0.5rem;
+    transform: translateX(-100%);
+    transition: transform $transition-nav-wrapper;
+
+    &.open {
+      transform: translateX(0);
+    }
   }
 }

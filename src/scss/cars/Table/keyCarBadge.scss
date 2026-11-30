@@ -1,0 +1,38 @@
+@use '@scss/globals' as *;
+
+.imageWrapper {
+  position: relative;
+}
+
+.keyCarBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 4px 5px;
+  background: rgba(0, 0, 0, 0.55);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+
+  span {
+    font-size: 1rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
+  }
+
+  @include maxw($cellphone-portrait) {
+    width: 36px;
+    height: 36px;
+    padding: 3px 4px;
+
+    span {
+      font-size: 0.85rem;
+    }
+  }
+}

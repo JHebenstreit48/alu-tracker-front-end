@@ -1,0 +1,54 @@
+import type { CarDataProps } from '@/types/Cars/Filters/carPageProps';
+import type { CarPageData } from '@/types/Cars/carPageData';
+
+/** Turns the Cars page data into the props PageBody expects. */
+export function buildCarPageProps(data: CarPageData): CarDataProps {
+  const { handlers, toggles, obtainMethod, pagination } = data;
+
+  return {
+    loading: data.loading,
+    trackerMode: data.trackerMode,
+    error: data.error,
+    filterProps: {
+      searchTerm: handlers.searchTerm,
+      selectedStars: handlers.selectedStars,
+      selectedBrand: handlers.selectedBrand,
+      selectedCountry: handlers.selectedCountry,
+      selectedClass: handlers.selectedClass,
+      selectedRarity: handlers.selectedRarity,
+      showOwned: toggles.showOwned,
+      showKeyCars: toggles.showKeyCars,
+      showRemoved: toggles.showRemoved,
+      availableBrands: data.filteredBrands,
+      availableCountries: data.availableCountries,
+      carsPerPage: pagination.carsPerPage,
+      onSearch: handlers.handleSearch,
+      onStarsChange: handlers.handleStarFilter,
+      onClassChange: handlers.handleClassChange,
+      onRarityChange: handlers.handleRarityChange,
+      onBrandChange: handlers.handleBrandChange,
+      onCountryChange: handlers.handleCountryChange,
+      onPageSizeChange: pagination.handlePageSizeChange,
+      onToggleOwned: toggles.toggleOwned,
+      onToggleKeyCars: toggles.toggleKeyCars,
+      onToggleRemoved: toggles.toggleRemoved,
+      onReset: data.handleReset,
+    },
+    obtainMethodProps: {
+      cars: data.cars,
+      values: obtainMethod.values,
+      onChange: obtainMethod.setValue,
+      onReset: obtainMethod.reset,
+    },
+    cars: pagination.paginatedCars,
+    selectedClass: handlers.selectedClass,
+    pagination: {
+      currentPage: pagination.currentPage,
+      totalPages: pagination.totalPages,
+      totalFiltered: pagination.totalFiltered,
+      rangeStart: pagination.rangeStart,
+      rangeEnd: pagination.rangeEnd,
+      onPageChange: pagination.handlePageChange,
+    },
+  };
+}

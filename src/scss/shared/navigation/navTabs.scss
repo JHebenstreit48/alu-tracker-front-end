@@ -18,6 +18,12 @@
     align-items: stretch;
     gap: 0.25rem;
   }
+
+  @include phone-landscape-short {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
 }
 
 .btn-primary {

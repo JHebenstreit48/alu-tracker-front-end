@@ -1,0 +1,9 @@
+@use '@scss/globals' as *;
+
+.keyCarIcon {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
+  cursor: default;
+}

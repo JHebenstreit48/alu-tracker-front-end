@@ -32,6 +32,13 @@
       gap: 0.5rem;
       position: relative;
     }
+
+    @include phone-landscape-short {
+      position: relative;
+      min-height: 3.25rem;
+      padding-block: 0.25rem;
+      padding-inline-start: 3.5rem;
+    }
   }
 
   .Header__site {
@@ -57,6 +64,11 @@
       width: 28px;
       height: 28px;
     }
+
+    @include phone-landscape-short {
+      width: 2rem;
+      height: 2rem;
+    }
   }
 
   .Header__nav {
@@ -73,6 +85,15 @@
         width: auto;
         padding-block: 0;
         background: transparent;
+      }
+    }
+
+    @include phone-landscape-short {
+      .NavigationWrapper {
+        position: fixed;
+        width: clamp(14rem, 40vw, 20rem);
+        padding: 1rem 0.5rem;
+        background-color: $nav-wrapper-bg;
       }
     }
   }

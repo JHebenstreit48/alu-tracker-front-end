@@ -3,6 +3,7 @@ import { generateCarKey } from '@/utils/shared/StorageUtils';
 import { getRemovedInfo } from '@/utils/Cars/getRemovedInfo';
 import OwnedGoldHighlighter from '@/components/Cars/ClassTables/OwnedGoldHighlighter';
 import RemovedTag from '@/components/Cars/ClassTables/RemovedTag';
+import KeyCarIcon from '@/components/Cars/ClassTables/KeyCarIcon';
 import { FavoriteHeart } from '@/components/Shared/CarsAndBrands';
 import { CarImageCell } from '@/components/Cars/ClassTables/CarImageCell';
 import { useCarListTracking } from '@/hooks/Cars/useCarListTracking';
@@ -54,6 +55,7 @@ export default function ClassTables({
                 <tr className={`tableData${removed ? ' removedRow' : ''}`} key={carKey}>
                   <OwnedGoldHighlighter carKey={carKey}>
                     <div className="carCell">
+                      {car.keyCar === true && <KeyCarIcon />}
                       <Link to={`/cars/${slug}`} state={{ trackerMode }}>
                         {car.brand} {car.model}
                       </Link>
