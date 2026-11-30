@@ -1,0 +1,115 @@
+@use '@scss/globals/index' as *;
+@use 'tokens' as *;
+
+/* ====================================
+   Carousel Shell
+   ==================================== */
+#asphalt-carousel-slides {
+  position: relative;
+  max-inline-size: 90rem;
+  margin: 0 auto 2.25rem;
+
+  border: 2px solid rgba($gold, 0.15);
+  border-radius: 16px;
+  box-shadow:
+    0 0 12px 2px rgba($gold, 0.35),
+    0 8px 32px rgba(0, 0, 0, 0.6);
+  background-color: #000;
+  overflow: hidden;
+
+  @include maxw($tablet-portrait) {
+    max-inline-size: 38rem;
+  }
+  @include maxw($cellphone-portrait) {
+    width: calc(100% - 2rem);
+    max-inline-size: 23rem;
+    border-width: 1px;
+    border-radius: 8px;
+    box-shadow:
+      0 0 8px 2px rgba($gold, 0.3),
+      0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+  @include phone-landscape-short {
+    width: calc(100% - 2rem);
+    max-inline-size: 38rem;
+  }
+
+  .carousel-inner {
+    border-radius: inherit;
+    overflow: hidden;
+    min-block-size: 37rem;
+    background-color: #000;
+
+    @include maxw($tablet-portrait) {
+      min-block-size: 19rem;
+    }
+    @include maxw($cellphone-portrait) {
+      min-block-size: 9.16rem;
+    }
+    @include phone-landscape-short {
+      min-block-size: 15.5rem;
+    }
+  }
+
+  .carousel-track {
+    display: flex;
+    width: 100%;
+    transition: transform 600ms ease-in-out;
+  }
+
+  .carousel-item {
+    flex: 0 0 100%;
+    min-block-size: 37rem;
+    block-size: 37rem;
+    position: relative;
+
+    @include maxw($tablet-portrait) {
+      min-block-size: 19rem;
+      block-size: 19rem;
+    }
+    @include maxw($cellphone-portrait) {
+      min-block-size: 9.16rem;
+      block-size: 9.16rem;
+    }
+    @include phone-landscape-short {
+      min-block-size: 15.5rem;
+      block-size: 15.5rem;
+    }
+
+    > .carousel-image-box {
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      line-height: 0;
+    }
+  }
+
+  .carousel-spinner {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+  }
+
+  .d-block {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+}
+
+/* ====================================
+   Motion accessibility
+   ==================================== */
+@media (prefers-reduced-motion: reduce) {
+  .carousel,
+  .carousel * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

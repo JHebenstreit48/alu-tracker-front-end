@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navigation from '@/components/Shared/Navigation/Navigation';
 import AuthButtons from '@/components/SignupLogin/UI/AuthButtons';
+import { useCloseOnOutsideTap } from '@/hooks/shared/useCloseOnOutsideTap';
 
 interface HeaderProps {
   className?: string;
@@ -29,6 +30,11 @@ export default function Header({
     return () => media.removeEventListener('change', update);
   }, []);
 
+  /* ---------- Close the menu when tapping outside it ---------- */
+
+  const closeNav = useCallback(() => setIsNavOpen(false), []);
+  useCloseOnOutsideTap(isNavOpen, closeNav, '.NavigationWrapper, .Hamburger');
+
   /* ---------- Site Name ---------- */
 
   const resolvedSiteName =
@@ -41,6 +47,9 @@ export default function Header({
       role="banner"
       ref={headerRef}
     >
+      {/* BACKDROP: dims the page while the menu is open */}
+      {isNavOpen && <div className="NavBackdrop" aria-hidden="true" onClick={closeNav} />}
+
       <div className="Header__inner">
 
         {/* LEFT */}
