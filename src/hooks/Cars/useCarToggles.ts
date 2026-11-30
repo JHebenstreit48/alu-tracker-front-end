@@ -16,10 +16,11 @@ function saveFlag(key: string, value: boolean): void {
   }
 }
 
-/** Owned and Key Car toggles, kept across page refreshes. */
+/** Owned and Key Car toggles (kept across refreshes), plus Removed (always starts unticked). */
 export function useCarToggles() {
   const [showOwned, setShowOwned] = useState(() => readFlag('showOwned'));
   const [showKeyCars, setShowKeyCars] = useState(() => readFlag('showKeyCars'));
+  const [showRemoved, setShowRemoved] = useState(false);
 
   const toggleOwned = useCallback(() => {
     setShowOwned((prev) => {
@@ -35,5 +36,22 @@ export function useCarToggles() {
     });
   }, []);
 
-  return { showOwned, showKeyCars, toggleOwned, toggleKeyCars };
+  const toggleRemoved = useCallback(() => {
+    setShowRemoved((prev) => !prev);
+  }, []);
+
+  /** Unticks Removed; used by Reset Filters. */
+  const clearRemoved = useCallback(() => {
+    setShowRemoved(false);
+  }, []);
+
+  return {
+    showOwned,
+    showKeyCars,
+    showRemoved,
+    toggleOwned,
+    toggleKeyCars,
+    toggleRemoved,
+    clearRemoved,
+  };
 }

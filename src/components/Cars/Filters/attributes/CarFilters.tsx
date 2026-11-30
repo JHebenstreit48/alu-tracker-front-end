@@ -26,8 +26,10 @@ export default function CarFilters({
   availableCountries,
   showOwned,
   showKeyCars,
+  showRemoved,
   onToggleOwned,
   onToggleKeyCars,
+  onToggleRemoved,
   searchTerm,
 }: CarFiltersProps) {
   return (
@@ -57,8 +59,10 @@ export default function CarFilters({
       <Checkboxes
         showOwned={showOwned}
         showKeyCars={showKeyCars}
+        showRemoved={showRemoved}
         onToggleOwned={onToggleOwned}
         onToggleKeyCars={onToggleKeyCars}
+        onToggleRemoved={onToggleRemoved}
       />
 
       <button className="resetButton" onClick={onReset}>

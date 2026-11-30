@@ -21,10 +21,12 @@
     top: 46%;
     transform: translateY(-50%);
   }
-}
 
-@include minw($cellphone-portrait + 1px) {
-  .Hamburger {
-    display: none !important;
+  @include phone-landscape-short {
+    display: block;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.75rem;
   }
 }

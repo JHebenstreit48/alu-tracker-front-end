@@ -11,6 +11,7 @@ export interface CarFilterProps {
   selectedRarity: string | null;
   showOwned: boolean;
   showKeyCars: boolean;
+  showRemoved: boolean;
   availableBrands: string[];
   availableCountries: string[];
   carsPerPage: PageSize;
@@ -23,6 +24,7 @@ export interface CarFilterProps {
   onPageSizeChange: (size: PageSize) => void;
   onToggleOwned: () => void;
   onToggleKeyCars: () => void;
+  onToggleRemoved: () => void;
   onReset: () => void;
 }
 

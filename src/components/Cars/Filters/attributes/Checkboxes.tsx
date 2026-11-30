@@ -3,11 +3,13 @@ import { CheckboxesProps } from '@/types/Cars/Filters/CheckboxesProps';
 export default function Checkboxes({
   showOwned,
   showKeyCars,
+  showRemoved,
   onToggleOwned,
   onToggleKeyCars,
+  onToggleRemoved,
 }: CheckboxesProps) {
   return (
-    <>
+    <div className="checkboxRow">
       <label className="CheckboxLabel ownedFilter" htmlFor="ownedChk">
         <input
           id="ownedChk"
@@ -29,6 +31,17 @@ export default function Checkboxes({
         />
         <span>Key Car</span>
       </label>
-    </>
+
+      <label className="CheckboxLabel removedFilter" htmlFor="removedChk">
+        <input
+          id="removedChk"
+          name="removed"
+          type="checkbox"
+          checked={showRemoved}
+          onChange={onToggleRemoved}
+        />
+        <span>Removed</span>
+      </label>
+    </div>
   );
 }

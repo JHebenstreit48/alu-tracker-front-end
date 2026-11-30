@@ -1,0 +1,70 @@
+@use '@scss/globals' as *;
+
+$removed-accent: #f08ca3;
+$removed-border: rgba(232, 102, 132, 0.8);
+$removed-fill: rgba(232, 102, 132, 0.12);
+
+.removedRow .carName:not(.carName--gold) .carCell > a {
+  opacity: 0.7;
+}
+
+.removedTag {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.removedTagButton {
+  padding: 0.1rem 0.5rem;
+  border: 1px dashed $removed-border;
+  border-radius: 999px;
+  background: $removed-fill;
+  color: $removed-accent;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: help;
+
+  &:focus-visible {
+    outline: 2px solid $removed-accent;
+    outline-offset: 2px;
+  }
+
+  @include maxw($cellphone-portrait) {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.4rem;
+  }
+}
+
+.removedTagInfo {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: max-content;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid $color-gold-glow;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.85);
+  color: $color-white;
+  font-size: 0.75rem;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.removedTag:hover .removedTagInfo,
+.removedTag:focus-within .removedTagInfo,
+.removedTag.isOpen .removedTagInfo {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.removedTagReason {
+  color: #b9b9c9;
+}

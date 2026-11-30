@@ -15,7 +15,8 @@
     'class   brand   country'
     'rarity  star    pageSize'
     'search  search  search'
-    'owned   reset   keycar';
+    'checks  checks  checks'
+    'reset   reset   reset';
 
   background: radial-gradient(120% 120% at 10% -10%, var(--card-grad-top), transparent 60%),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02), var(--card-grad-bottom)), var(--card-bg);
@@ -74,14 +75,6 @@
     }
   }
 
-  .ownedFilter {
-    justify-self: end;
-  }
-
-  .keyCarFilter {
-    justify-self: start;
-  }
-
   // Medium screens: 2 columns
   @include maxw(900px) {
     --ctrl-w: clamp(11rem, 30vw, 13rem);
@@ -94,7 +87,7 @@
       'country rarity'
       'star    pageSize'
       'search  search'
-      'owned   keycar'
+      'checks  checks'
       'reset   reset';
 
     .resetButton {
@@ -121,13 +114,7 @@
       'star'
       'pageSize'
       'search'
-      'owned'
-      'keycar'
+      'checks'
       'reset';
-
-    .ownedFilter,
-    .keyCarFilter {
-      justify-self: center;
-    }
   }
 }

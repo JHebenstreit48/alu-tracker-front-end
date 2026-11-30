@@ -1,0 +1,71 @@
+import { useCarAPI, useCarFilters, useCarHandlers, useCarPagination } from '@/hooks/Cars';
+import { useCarToggles } from '@/hooks/Cars/useCarToggles';
+import { useObtainMethodFilters } from '@/hooks/Cars/useObtainMethodFilters';
+import { useObtainFilteredCars } from '@/hooks/Cars/useObtainFilteredCars';
+import { useRemovedFilteredCars } from '@/hooks/Cars/useRemovedFilteredCars';
+import { useTrackerMode } from '@/hooks/shared/useTrackerMode';
+import { getAllCarTrackingData } from '@/utils/shared/StorageUtils';
+
+/** Loads, filters and paginates cars for the Cars page. */
+export function useCarPageData() {
+  const handlers = useCarHandlers();
+  const { searchTerm, selectedStars, selectedBrand, selectedCountry, selectedClass, selectedRarity } =
+    handlers;
+  const toggles = useCarToggles();
+  const { showOwned, showKeyCars, showRemoved, clearRemoved } = toggles;
+
+  const { trackerMode } = useTrackerMode();
+  const tracking = getAllCarTrackingData();
+  const { cars, loading, error } = useCarAPI(selectedClass);
+  const obtainMethod = useObtainMethodFilters();
+
+  const { filteredCars: attributeFilteredCars, filteredBrands, availableCountries } = useCarFilters({
+    cars,
+    tracking,
+    searchTerm,
+    selectedStars,
+    selectedBrand,
+    selectedCountry,
+    selectedClass,
+    selectedRarity,
+    showOwned,
+    showKeyCars,
+  });
+
+  const visibleCars = useRemovedFilteredCars(attributeFilteredCars, showRemoved);
+  const filteredCars = useObtainFilteredCars(visibleCars, obtainMethod.values);
+
+  const filtersKey = JSON.stringify([
+    searchTerm,
+    selectedStars,
+    selectedBrand,
+    selectedCountry,
+    selectedClass,
+    selectedRarity,
+    showOwned,
+    showKeyCars,
+    showRemoved,
+    obtainMethod.values,
+  ]);
+
+  const pagination = useCarPagination(filteredCars, filtersKey);
+
+  const handleReset = () => {
+    handlers.handleResetFilters();
+    clearRemoved();
+  };
+
+  return {
+    handlers,
+    toggles,
+    trackerMode,
+    cars,
+    loading,
+    error,
+    obtainMethod,
+    filteredBrands,
+    availableCountries,
+    pagination,
+    handleReset,
+  };
+}
