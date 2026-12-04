@@ -6,7 +6,7 @@ interface Props {
 
 export default function CarName({ brand, model, rarity }: Props) {
   return (
-    <span className="carName">
+    <span className="storeCarName">
       {rarity && (
         <span
           className={`rarityBar rarityBar--${rarity.toLowerCase()}`}

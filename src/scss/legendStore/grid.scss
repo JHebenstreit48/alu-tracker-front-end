@@ -111,7 +111,7 @@
       }
     }
 
-    .carName {
+    .storeCarName {
       display: grid;
       grid-template-columns: 4px 1fr 4px;
       align-items: center;
@@ -385,7 +385,7 @@
   }
 }
 
-.carName {
+.storeCarName {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
