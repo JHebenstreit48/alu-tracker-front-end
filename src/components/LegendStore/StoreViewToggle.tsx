@@ -1,13 +1,13 @@
-export type StoreView = "credits" | "tradeCoins" | "imports";
+import type { BlueprintCurrency, StoreView } from "@/hooks/LegendStore/useLegendStoreView";
 
 interface Props {
   view: StoreView;
-  onChange: (v: StoreView) => void;
+  currency: BlueprintCurrency;
+  onSelectBlueprints: (currency?: BlueprintCurrency) => void;
+  onSelectImports: () => void;
 }
 
-export default function StoreViewToggle({ view, onChange }: Props) {
-  const blueprintValue = view === "imports" ? "credits" : view;
-
+export default function StoreViewToggle({ view, currency, onSelectBlueprints, onSelectImports }: Props) {
   return (
     <div className="storeViewToggle">
       <div className="storeViewGroup">
@@ -16,9 +16,10 @@ export default function StoreViewToggle({ view, onChange }: Props) {
         </label>
         <select
           id="blueprintSelect"
-          className={`storeViewSelect ${view !== "imports" ? "active" : ""}`}
-          value={blueprintValue}
-          onChange={(e) => onChange(e.target.value as StoreView)}
+          className={`storeViewSelect ${view === "blueprints" ? "active" : ""}`}
+          value={currency}
+          onClick={() => onSelectBlueprints()}
+          onChange={(e) => onSelectBlueprints(e.target.value as BlueprintCurrency)}
         >
           <option value="credits">Credits</option>
           <option value="tradeCoins">Trade Coins</option>
@@ -26,7 +27,7 @@ export default function StoreViewToggle({ view, onChange }: Props) {
       </div>
       <button
         className={`storeViewBtn ${view === "imports" ? "active" : ""}`}
-        onClick={() => onChange("imports")}
+        onClick={onSelectImports}
       >
         Imports
       </button>

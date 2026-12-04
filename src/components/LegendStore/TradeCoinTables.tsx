@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useState } from "react";
 import type {
   LegendStoreTradeCoin,
   LegendStoreFilters,
@@ -6,6 +6,7 @@ import type {
 import { useLegendStoreTradeCoins } from "@/hooks/LegendStore/useLegendStoreTradeCoins";
 import { filterTradeCoins } from "@/utils/LegendStore/filterTradeCoins";
 import type { MobileView } from "./MobileViewToggle";
+import CarName from "./CarName";
 
 const CLASS_ORDER = ["D", "C", "B", "A", "S"] as const;
 
@@ -29,7 +30,7 @@ function TCCardView({ rows }: { rows: LegendStoreTradeCoin[] }) {
           className="carCard"
         >
           <div className="carCard__name">
-            {car.Brand} {car.Model}
+            <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
           </div>
           <div className="carCard__total">
             <span>Trade Coins</span>
@@ -47,7 +48,8 @@ function TCExpandableView({ rows }: { rows: LegendStoreTradeCoin[] }) {
   const toggle = (key: string) =>
     setOpenKeys((prev) => {
       const next = new Set(prev);
-      next.has(key) ? next.delete(key) : next.add(key);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
       return next;
     });
 
@@ -67,7 +69,7 @@ function TCExpandableView({ rows }: { rows: LegendStoreTradeCoin[] }) {
               onClick={() => toggle(key)}
             >
               <span className="expandRow__name">
-                {car.Brand} {car.Model}
+                <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
               </span>
               <span className="expandRow__right">
                 <span className="expandRow__total">
@@ -118,7 +120,9 @@ function TCDesktopTable({
       <tbody>
         {rows.map((car) => (
           <tr key={`${car.Brand}-${car.Model}-${car.StarRank}`}>
-            <td>{`${car.Brand} ${car.Model}`}</td>
+            <td>
+              <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
+            </td>
             <td>{car.CarRarity}</td>
             <td>{car.TradeCoinCost.toLocaleString()}</td>
             <td>{car.DailyLimit}</td>
