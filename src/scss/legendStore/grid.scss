@@ -110,6 +110,18 @@
         text-shadow: 0 0 8px rgba($color-gold-glow, 0.4);
       }
     }
+
+    .carName {
+      display: grid;
+      grid-template-columns: 4px 1fr 4px;
+      align-items: center;
+      column-gap: 0.5rem;
+      width: 100%;
+
+      > span:not(.rarityBar) {
+        grid-column: 2;
+      }
+    }
   }
 
   .no-results {
@@ -371,4 +383,24 @@
       }
     }
   }
+}
+
+.carName {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rarityBar {
+  flex-shrink: 0;
+  display: block;
+  width: 4px;
+  height: 1rem;
+  border-radius: 2px;
+  background: var(--rarity-color);
+  box-shadow: 0 0 6px var(--rarity-color);
+
+  &--uncommon { --rarity-color: #1e90ff; }
+  &--rare { --rarity-color: #8a2be2; }
+  &--epic { --rarity-color: #ffa500; }
 }

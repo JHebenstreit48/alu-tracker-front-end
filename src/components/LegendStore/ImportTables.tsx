@@ -6,6 +6,7 @@ import type {
 import { useLegendStoreImports } from "@/hooks/LegendStore/useLegendStoreImports";
 import { filterImports } from "@/utils/LegendStore/filterImports";
 import type { MobileView } from "./MobileViewToggle";
+import CarName from "./CarName";
 
 const CLASS_ORDER = ["D", "C", "B", "A", "S"] as const;
 
@@ -29,7 +30,7 @@ function ImportCardView({ rows }: { rows: LegendStoreImport[] }) {
           className="carCard"
         >
           <div className="carCard__name">
-            {car.Brand} {car.Model}
+            <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
           </div>
           <div className="carCard__total">
             <span>Trade Coins</span>
@@ -47,7 +48,8 @@ function ImportExpandableView({ rows }: { rows: LegendStoreImport[] }) {
   const toggle = (key: string) =>
     setOpenKeys((prev) => {
       const next = new Set(prev);
-      next.has(key) ? next.delete(key) : next.add(key);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
       return next;
     });
 
@@ -67,7 +69,7 @@ function ImportExpandableView({ rows }: { rows: LegendStoreImport[] }) {
               onClick={() => toggle(key)}
             >
               <span className="expandRow__name">
-                {car.Brand} {car.Model}
+                <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
               </span>
               <span className="expandRow__right">
                 <span className="expandRow__total">
@@ -77,7 +79,7 @@ function ImportExpandableView({ rows }: { rows: LegendStoreImport[] }) {
               </span>
             </button>
             {isOpen && (
-              <div className="expandRow__detail expandRow__detail--tc">
+              <div className="expandRow__detail expandRow__detail--import">
                 <div className="expandRow__cell">
                   <span className="expandRow__cellLabel">Car Rarity</span>
                   <span className="expandRow__cellVal">{car.CarRarity}</span>
@@ -123,7 +125,9 @@ function ImportDesktopTable({
       <tbody>
         {rows.map((car) => (
           <tr key={`${car.Brand}-${car.Model}-${car.StarRank}`}>
-            <td>{`${car.Brand} ${car.Model}`}</td>
+            <td>
+              <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
+            </td>
             <td>{car.CarRarity}</td>
             <td>{car.ImportRarity}</td>
             <td>{car.TradeCoinCost.toLocaleString()}</td>

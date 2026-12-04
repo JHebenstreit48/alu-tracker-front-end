@@ -6,6 +6,7 @@ import type {
 import { useLegendStoreBlueprints } from "@/hooks/LegendStore/useLegendStoreBlueprints";
 import { filterBlueprints } from "@/utils/LegendStore/filterBlueprints";
 import type { MobileView } from "./MobileViewToggle";
+import CarName from "./CarName";
 
 const CLASS_ORDER = ["D", "C", "B", "A", "S"] as const;
 
@@ -36,7 +37,7 @@ function CardView({ rows }: { rows: LegendStoreBlueprint[] }) {
             className="carCard"
           >
             <div className="carCard__name">
-              {car.Brand} {car.Model}
+              <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
             </div>
             <div className="carCard__blueprints">
               {prices.map((v, i) =>
@@ -67,7 +68,8 @@ function ExpandableView({ rows }: { rows: LegendStoreBlueprint[] }) {
   const toggle = (key: string) =>
     setOpenKeys((prev) => {
       const next = new Set(prev);
-      next.has(key) ? next.delete(key) : next.add(key);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
       return next;
     });
 
@@ -89,7 +91,7 @@ function ExpandableView({ rows }: { rows: LegendStoreBlueprint[] }) {
           >
             <button className="expandRow__header" onClick={() => toggle(key)}>
               <span className="expandRow__name">
-                {car.Brand} {car.Model}
+                <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
               </span>
               <span className="expandRow__right">
                 <span className="expandRow__total">
@@ -175,7 +177,9 @@ function DesktopTable({
           const total = cells.reduce<number>((sum, n) => sum + (n ?? 0), 0);
           return (
             <tr key={`${car.Brand}-${car.Model}-${car.StarRank}`}>
-              <td>{`${car.Brand} ${car.Model}`}</td>
+              <td>
+                <CarName brand={car.Brand} model={car.Model} rarity={car.CarRarity} />
+              </td>
               {cells.map((v, i) => (
                 <td key={i}>{v !== null ? v.toLocaleString() : ""}</td>
               ))}
