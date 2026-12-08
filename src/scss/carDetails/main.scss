@@ -21,8 +21,22 @@
     border: none;
     cursor: pointer;
 
+    &::before {
+      content: '← ';
+    }
+
     &:hover {
       background-color: $back-btn-hover-bg-color;
+    }
+
+    @include maxw($cellphone-portrait) {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.95rem;
+    }
+
+    @include phone-landscape-short {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.95rem;
     }
   }
 

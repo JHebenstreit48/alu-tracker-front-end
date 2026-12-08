@@ -15,8 +15,14 @@
     inset 0 -2px 6px rgba(0, 0, 0, 0.45);
 
   @include maxw($cellphone-portrait) {
-    width: 8rem;
-    margin: 0 auto;
+    width: auto;
+    gap: 0.35rem;
+    padding: 0.22rem 0.4rem;
+  }
+
+  @include phone-landscape-short {
+    gap: 0.35rem;
+    padding: 0.22rem 0.4rem;
   }
 
   &__btn {
@@ -27,6 +33,7 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     border-radius: 999px;
+    white-space: nowrap;
     cursor: pointer;
     transition:
       transform 0.08s ease,
@@ -56,7 +63,13 @@
     }
 
     @include maxw($cellphone-portrait) {
-      padding: 0.28rem 0.7rem;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    @include phone-landscape-short {
+      padding: 0.28rem 0.6rem;
+      font-size: 0.9rem;
     }
   }
 

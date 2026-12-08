@@ -13,6 +13,9 @@ type Props = {
 
 type StageRow = StageStatLine & { stage: number };
 
+/** A car that may carry stage data. */
+type CarWithStages = FullCar & { stages?: StagesStats };
+
 const STAR_KEYS: Array<{ key: StarKey; num: 1 | 2 | 3 | 4 | 5 | 6 }> = [
   { key: "oneStar", num: 1 },
   { key: "twoStar", num: 2 },
@@ -46,7 +49,7 @@ function stageSnapshot(r: StageRow): StatSnapshot {
 }
 
 export default function StagesTables({ car, unitPreference }: Props) {
-  const stages = (car as any).stages as StagesStats | undefined;
+  const stages = (car as CarWithStages).stages;
   if (!stages) return null;
 
   const maxStars = Math.min(Math.max(car.stars ?? 0, 0), 6);
@@ -56,7 +59,7 @@ export default function StagesTables({ car, unitPreference }: Props) {
   for (const s of STAR_KEYS) {
     if (s.num > maxStars) break;
 
-    const rows = toStageRows((stages as any)[s.key]);
+    const rows = toStageRows(stages[s.key]);
     for (const row of rows) {
       const stats = stageSnapshot(row);
       if (!hasStats(stats)) continue;

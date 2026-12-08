@@ -3,12 +3,6 @@
 @use '@scss/globals/colors/carDetails' as *;
 
 .carDetail {
-  // =============================
-  // Top card area:
-  //   [ Class info ] [ Blueprints ]
-  //   [     Obtainable Via       ]
-  // Grid rows stretch both cards to the taller one, so they always match.
-  // =============================
   .carDetailsTables {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, $info-table-width));
@@ -21,7 +15,6 @@
       min-height: 0;
     }
 
-    // Spans both columns; sized to its content
     .obtainableCard {
       grid-column: 1 / -1;
       min-height: unset;
@@ -36,6 +29,91 @@
         width: auto;
       }
     }
+
+    @include phone-landscape-short {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-content: stretch;
+      gap: 1.75rem;
+      width: calc(100% - 2.5rem);
+      margin: 0 auto;
+
+      .tableCard {
+        width: 100%;
+        height: 100%;
+      }
+
+      table {
+        width: 100%;
+        margin: 0;
+        box-shadow: 0 0 9px 2px rgba($gold-accent, 0.75);
+      }
+
+      td,
+      th {
+        height: auto;
+      }
+
+      .tableHeader2 {
+        padding: 10px 0.5rem 12px !important;
+      }
+    }
+
+    @include desktop-1080p-up {
+      grid-template-columns: repeat(2, minmax(0, $info-table-width));
+      grid-template-areas:
+        'basic  blueprints'
+        'obtain obtain';
+      justify-content: center;
+      align-items: stretch;
+      gap: 2rem;
+      width: calc(100% - 4rem);
+      margin: 0 auto;
+
+      .tableCard {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+
+        > table {
+          flex: 1 1 auto;
+          height: 100%;
+        }
+      }
+
+      > .tableCard:nth-child(1) {
+        grid-area: basic;
+      }
+
+      > .tableCard:nth-child(2) {
+        grid-area: blueprints;
+      }
+
+      .obtainableCard {
+        grid-area: obtain;
+        grid-column: 1 / -1;
+        height: auto;
+      }
+
+      table {
+        width: 100%;
+        margin: 0;
+      }
+
+      td,
+      th {
+        height: auto;
+      }
+
+      .tableHeader2 {
+        padding: 15px 1rem 20px !important;
+      }
+    }
+
+    @include desktop-1440p-up {
+      grid-template-columns: repeat(2, minmax(0, 56rem));
+      gap: 2.5rem;
+      width: calc(100% - 5rem);
+    }
   }
 
   .tableCard {
@@ -43,13 +121,16 @@
     min-height: 36rem;
     margin: 0;
     padding: 0;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 
     @include maxw($cellphone-portrait) {
       width: auto;
+      min-height: unset;
+    }
+
+    @include phone-landscape-short {
       min-height: unset;
     }
   }
@@ -73,7 +154,6 @@
       height: auto;
     }
 
-    /* Tracker checkbox row: compact */
     tbody tr:last-child label {
       display: inline-flex;
       align-items: center;
@@ -87,7 +167,6 @@
     }
   }
 
-  /* Basic Info rows (height set in globals/spacing/carDetails.scss) */
   .basicInfoTable tbody td {
     padding-top: $basic-info-row-pad-y;
     padding-bottom: $basic-info-row-pad-y;
@@ -97,11 +176,20 @@
     color: $color-white;
     background-color: $color-black;
     text-align: center;
-
     height: 50px;
     padding: $card-title-pad !important;
-
     font-size: $table-header-font-size-car-details !important;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    @include maxw($cellphone-portrait) {
+      padding: 12px 0.5rem 14px !important;
+      font-size: 1.6rem !important;
+      white-space: nowrap;
+    }
+
+    @include phone-landscape-short {
+      font-size: 1.5rem !important;
+      white-space: nowrap;
+    }
   }
 }

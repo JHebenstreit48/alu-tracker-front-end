@@ -45,34 +45,19 @@ export default function CarDetailsBody({ slug }: Props) {
   useRecordView(car);
 
   const carTitle = car ? `${car.brand} ${car.model}` : 'Car Details';
-  const pageTabTitle = car ? `${car.brand} ${car.model}` : 'Car Details';
 
   return (
     <div className="carDetail">
-      <PageTab title={pageTabTitle}>
-        <Header
-          className="carDetailsHeader"
-        />
+      <PageTab title={carTitle}>
+        <Header className="carDetailsHeader" />
 
         {car && (
           <div className="toolsRow">
-            <CarTrackerToggle
-              isEnabled={trackerMode}
-              onToggle={toggleTrackerMode}
-            />
+            <CarTrackerToggle isEnabled={trackerMode} onToggle={toggleTrackerMode} />
             <h1 className="CarDetailTitle">{carTitle}</h1>
-            <UnitToggle
-              value={unit}
-              onChange={setUnit}
-            />
+            <UnitToggle value={unit} onChange={setUnit} />
           </div>
         )}
-
-        <DetailHeader
-          onBack={goBack}
-          updatedAt={car?.updatedAt}
-          status={status}
-        />
 
         {error ? (
           <div className="error-message">
@@ -84,17 +69,16 @@ export default function CarDetailsBody({ slug }: Props) {
           </div>
         ) : car ? (
           <>
-            <CarNavArrows
-              prevSlug={prevSlug}
-              nextSlug={nextSlug}
-              onNavigate={goToCar}
-            />
-            <CarImage
-              car={car}
-              trackerMode={trackerMode}
-              keyObtained={keyObtained}
-              onKeyObtainedChange={handleKeyObtainedChange}
-            />
+            <div className="carHero">
+              <DetailHeader onBack={goBack} updatedAt={car.updatedAt} status={status} />
+              <CarNavArrows prevSlug={prevSlug} nextSlug={nextSlug} onNavigate={goToCar} />
+              <CarImage
+                car={car}
+                trackerMode={trackerMode}
+                keyObtained={keyObtained}
+                onKeyObtainedChange={handleKeyObtainedChange}
+              />
+            </div>
             <TablesGrid
               car={car}
               trackerMode={trackerMode}
@@ -103,11 +87,7 @@ export default function CarDetailsBody({ slug }: Props) {
             />
             <CarSources sources={car.sources} />
             <hr className="content-divider" />
-            <CommentsPanel
-              normalizedKey={slug}
-              brand={car.brand}
-              model={car.model}
-            />
+            <CommentsPanel normalizedKey={slug} brand={car.brand} model={car.model} />
           </>
         ) : (
           <div className="loading-message">Loading car details...</div>

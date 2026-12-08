@@ -9,20 +9,22 @@ export default function StatsModeToggle({ mode, onChange }: Props) {
   return (
     <div className="statsToggleRow">
       <div className="statsModeToggle">
-        <span className={`label ${!isStages ? "active" : ""}`}>Max Star</span>
+        <span className={`label ${!isStages ? "active" : ""}`}>By Star</span>
 
         <button
           type="button"
           className={`toggle ${isStages ? "isOn" : "isOff"}`}
           onClick={() => onChange(isStages ? "maxStar" : "stages")}
           aria-pressed={isStages}
-          aria-label="Toggle between max star stats and stage stats"
+          aria-label="Show stats by stage instead of by star"
         >
           <span className="knob" />
         </button>
 
-        <span className={`label ${isStages ? "active" : ""}`}>Stages</span>
+        <span className={`label ${isStages ? "active" : ""}`}>By Stage</span>
       </div>
+
+      <p className="statsModeToggle__note">Stock and Gold always shown</p>
     </div>
   );
 }

@@ -25,9 +25,41 @@
     @include maxw($cellphone-portrait) {
       gap: 0.75rem;
     }
+
+    @include phone-landscape-short {
+      flex: 0 0 100%;
+      column-gap: 1.4rem;
+      row-gap: 1.4rem;
+      padding: 0 0.75rem;
+      box-sizing: border-box;
+    }
+
+    @include desktop-1080p-up {
+      --cols: 4;
+      --card: 25rem;
+      --gap: 1.75rem;
+
+      flex: 0 0 100%;
+      column-gap: var(--gap);
+      row-gap: var(--gap);
+      max-width: calc(var(--cols) * var(--card) + (var(--cols) - 1) * var(--gap));
+      margin: 0 auto;
+
+      &:has(> :nth-child(5)):not(:has(> :nth-child(7))) {
+        --cols: 3;
+      }
+
+      &:has(> :nth-child(9)):not(:has(> :nth-child(10))) {
+        --cols: 3;
+      }
+    }
+
+    @include desktop-1440p-up {
+      --card: 32rem;
+      --gap: 2.5rem;
+    }
   }
 
-  /* Stats cards: shrink to fit the table (same header + 5 rows keeps them equal) */
   .statsCardsGrid .tableCard.statsTableCard {
     width: $info-table-width;
     height: auto !important;
@@ -39,14 +71,26 @@
     @include maxw($cellphone-portrait) {
       width: 22rem;
     }
+
+    @include phone-landscape-short {
+      width: 16rem;
+    }
+
+    @include desktop-1080p-up {
+      width: var(--card);
+    }
   }
 
-  /* Stats table: 50/50 columns, no stretching to fill the card */
   .statsTableCard .carInfoTable {
     width: 100%;
     table-layout: fixed;
     flex-grow: 0;
     height: auto;
+    margin: 0;
+
+    @include phone-landscape-short {
+      box-shadow: 0 0 9px 2px rgba($gold-accent, 0.75);
+    }
   }
 
   .statsTableCard .carInfoTable td {
@@ -65,20 +109,25 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Compact spacing inside stats */
   .statsTableCard .carInfoTable td,
   .statsTableCard .carInfoTable th {
     padding: 2px;
     line-height: 1.2;
     font-size: 1.2rem;
+
+    @include phone-landscape-short {
+      font-size: 0.95rem;
+    }
   }
 
-  /* Row height for stats tables only: tune this one value */
   .statsTableCard .carInfoTable tbody td {
     height: 3.5rem;
+
+    @include phone-landscape-short {
+      height: 2.3rem;
+    }
   }
 
-  /* Normalize header height across ALL stats cards (Stock/Stars/Gold) */
   .statsTableCard .tableHeader2 {
     height: 84px !important;
     padding-top: 0 !important;
@@ -86,5 +135,10 @@
     vertical-align: middle !important;
     font-size: 1.55rem !important;
     line-height: 1.05;
+
+    @include phone-landscape-short {
+      height: 56px !important;
+      font-size: 1.2rem !important;
+    }
   }
 }
