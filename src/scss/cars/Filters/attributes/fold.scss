@@ -1,0 +1,141 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Car Filters: fold on phones (portrait and landscape)
+   Folded by default: the hidden checkbox starts unticked.
+   Tapping the heading (its label) ticks it and opens the box.
+   Desktop/tablet: checkbox is display: none and the label is plain
+   inline text that inherits the heading's look, so nothing changes.
+   Everything that folds, hides or restyles is inside the phone mixins.
+   ============================== */
+.carFilters {
+  /* The checkbox: off everywhere except phones */
+  .filterFold {
+    display: none;
+
+    /* Phones: hidden visually but still usable by keyboard/screen readers */
+    @include maxw($cellphone-portrait) {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    @include phone-landscape-short {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* Phones, folded (unticked): hide everything except the heading */
+    &:not(:checked) ~ :not(.filterHeading) {
+      @include maxw($cellphone-portrait) {
+        display: none;
+      }
+
+      @include phone-landscape-short {
+        display: none;
+      }
+    }
+
+    /* Open: flip the arrow (the arrow only exists on phones) */
+    &:checked ~ .filterHeading .filterToggle__icon {
+      transform: rotate(180deg);
+    }
+
+    /* Keyboard focus shows on the heading (checkbox only focusable on phones) */
+    &:focus-visible ~ .filterHeading .filterToggle {
+      outline: 3px solid $color-gold-glow;
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+  }
+
+  /* The heading label.
+     Desktop/tablet: plain inline text, identical to the old heading
+     (overrides any global label styles).
+     Phones: a full-width tappable bar. */
+  .filterToggle {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-shadow: inherit;
+    cursor: inherit;
+
+    @include maxw($cellphone-portrait) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.35rem 0;
+      cursor: pointer;
+    }
+
+    @include phone-landscape-short {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.35rem 0;
+      cursor: pointer;
+    }
+  }
+
+  /* The ▾ arrow: phones only */
+  .filterToggle__icon {
+    display: none;
+
+    @include maxw($cellphone-portrait) {
+      display: inline-block;
+      color: $color-gold-glow;
+      font-size: 1.1em;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    @include phone-landscape-short {
+      display: inline-block;
+      color: $color-gold-glow;
+      font-size: 1.1em;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* Phones, folded: the grid shrinks to the heading row only
+     (otherwise the empty filter rows and their gaps keep the box tall) */
+  &:has(.filterFold:not(:checked)) {
+    @include maxw($cellphone-portrait) {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'heading';
+      row-gap: 0;
+      padding: 0.5rem 0.75rem;
+    }
+
+    @include phone-landscape-short {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'heading';
+      row-gap: 0;
+      padding: 0.5rem 1rem;
+    }
+  }
+}

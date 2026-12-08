@@ -3,6 +3,7 @@
 /* ==============================
    Obtain Method (tightened spacing)
    Sidebar: 2 per row | Tablet: 3 per row | Phone: 2 per row
+   Phones (portrait and landscape): tighter spacing
    ============================== */
 .obtainMethodFilters {
   box-sizing: border-box;
@@ -26,6 +27,14 @@
     font-weight: 800;
     letter-spacing: 0.01em;
     text-shadow: 0 0 10px rgba($color-gold-glow, 0.28);
+
+    @include maxw($cellphone-portrait) {
+      font-size: 1.15rem;
+    }
+
+    @include phone-landscape-short {
+      font-size: 1.15rem;
+    }
   }
 
   .obtainMethodHint {
@@ -33,6 +42,15 @@
     font-size: 0.95rem;
     line-height: 1.4;
     opacity: 0.85;
+
+    @include maxw($cellphone-portrait) {
+      margin: 0.2rem 0 0.5rem;
+      line-height: 1.3;
+    }
+
+    @include phone-landscape-short {
+      margin: 0.2rem 0 0.5rem;
+    }
   }
 
   .obtainMethodBody {
@@ -50,6 +68,14 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    @include maxw($cellphone-portrait) {
+      gap: 0.4rem 0.6rem;
+    }
+
+    @include phone-landscape-short {
+      gap: 0.4rem 1rem;
+    }
+
     @include maxw(360px) {
       grid-template-columns: 1fr;
     }
@@ -61,6 +87,14 @@
     align-items: center;
     gap: 0.3rem;
     min-width: 0;
+
+    @include maxw($cellphone-portrait) {
+      gap: 0.2rem;
+    }
+
+    @include phone-landscape-short {
+      gap: 0.2rem;
+    }
   }
 
   .obtainMethodSelect {
@@ -104,14 +138,33 @@
       outline: 3px solid $color-gold-glow;
       outline-offset: 2px;
     }
+
+    @include maxw($cellphone-portrait) {
+      padding: 0.4rem 1.2rem;
+    }
+
+    @include phone-landscape-short {
+      padding: 0.4rem 1.2rem;
+    }
   }
 
   @include maxw($tablet-landscape) {
-    padding-inline: 1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
+  /* Phone portrait: tighter padding, text stays 1rem */
   @include maxw($cellphone-portrait) {
-    padding: 0.9rem;
+    padding: 0.7rem 0.75rem;
+    font-size: 1rem;
     border-radius: 14px;
+    box-shadow: 0 0 0 1px rgba($color-gold-glow, 0.25) inset,
+      0 6px 16px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Phone landscape: tighter padding */
+  @include phone-landscape-short {
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
   }
 }

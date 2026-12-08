@@ -1,0 +1,134 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Obtain Method: fold on phones (portrait and landscape)
+   Folded by default: the hidden checkbox starts unticked.
+   Tapping the heading (its label) ticks it and opens the box.
+   Desktop/tablet: checkbox is display: none and the label is plain
+   inline text that inherits the heading's look, so nothing changes.
+   Everything that folds, hides or restyles is inside the phone mixins.
+   ============================== */
+.obtainMethodFilters {
+  /* The checkbox: off everywhere except phones */
+  .obtainMethodFold {
+    display: none;
+
+    /* Phones: hidden visually but still usable by keyboard/screen readers */
+    @include maxw($cellphone-portrait) {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    @include phone-landscape-short {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* Phones, folded (unticked): hide the hint and fields */
+    &:not(:checked) ~ :not(.obtainMethodHeading) {
+      @include maxw($cellphone-portrait) {
+        display: none;
+      }
+
+      @include phone-landscape-short {
+        display: none;
+      }
+    }
+
+    /* Open: flip the arrow (the arrow only exists on phones) */
+    &:checked ~ .obtainMethodHeading .obtainMethodToggle__icon {
+      transform: rotate(180deg);
+    }
+
+    /* Keyboard focus shows on the heading (checkbox only focusable on phones) */
+    &:focus-visible ~ .obtainMethodHeading .obtainMethodToggle {
+      outline: 3px solid $color-gold-glow;
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+  }
+
+  /* The heading label.
+     Desktop/tablet: plain inline text, identical to the old heading
+     (overrides any global label styles).
+     Phones: a full-width tappable bar. */
+  .obtainMethodToggle {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-shadow: inherit;
+    cursor: inherit;
+
+    @include maxw($cellphone-portrait) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.35rem 0;
+      cursor: pointer;
+    }
+
+    @include phone-landscape-short {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.35rem 0;
+      cursor: pointer;
+    }
+  }
+
+  /* The ▾ arrow: phones only */
+  .obtainMethodToggle__icon {
+    display: none;
+
+    @include maxw($cellphone-portrait) {
+      display: inline-block;
+      color: $color-gold-glow;
+      font-size: 1.1em;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    @include phone-landscape-short {
+      display: inline-block;
+      color: $color-gold-glow;
+      font-size: 1.1em;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  /* Phones, folded: slim bar around the heading */
+  &:has(.obtainMethodFold:not(:checked)) {
+    @include maxw($cellphone-portrait) {
+      padding: 0.5rem 0.75rem;
+    }
+
+    @include phone-landscape-short {
+      padding: 0.5rem 1rem;
+    }
+  }
+}

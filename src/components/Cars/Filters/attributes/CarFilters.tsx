@@ -34,7 +34,17 @@ export default function CarFilters({
 }: CarFiltersProps) {
   return (
     <div className="carFilters">
-      <div className="filterHeading">Car Filters</div>
+      {/* Phones only: CSS uses this to fold the box. Turned off on tablets/desktop. */}
+      <input type="checkbox" id="carFiltersFold" className="filterFold" />
+
+      <div className="filterHeading">
+        <label htmlFor="carFiltersFold" className="filterToggle">
+          Car Filters
+          <span className="filterToggle__icon" aria-hidden="true">
+            ▾
+          </span>
+        </label>
+      </div>
 
       <Dropdowns
         onStarsChange={onStarsChange}
