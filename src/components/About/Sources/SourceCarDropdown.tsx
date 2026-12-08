@@ -1,51 +1,88 @@
-import { useState, useRef } from "react";
-import { useSourceCars } from "@/hooks/About/sources/useSourceCars";
-import SourceCarDropdown from "@/components/About/Sources/SourceCarDropdown";
+import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import type { Car } from "@/types/shared/car";
 
 type Props = {
-  label: string;
-  count: number;
-  cars: Array<Car & Record<string, unknown>>;
-  onOpenChange?: (open: boolean) => void;
+  cars: Car[];
+  onClose: () => void;
+  anchorRef: React.RefObject<HTMLElement>;
 };
 
-export default function SourcePill({ label, count, cars, onOpenChange }: Props) {
-  const [open, setOpen] = useState(false);
-  const matchedCars = useSourceCars(cars, label);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+export default function SourceCarDropdown({ cars, onClose, anchorRef }: Props) {
+  const [style, setStyle] = useState<React.CSSProperties>({ visibility: "hidden" });
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  function toggle() {
-    const next = !open;
-    setOpen(next);
-    onOpenChange?.(next);
-  }
+  useEffect(() => {
+    if (!anchorRef.current) return;
 
-  return (
-    <li className="SourcesPage__pill">
-      <button
-        ref={buttonRef}
-        className="SourcesPage__pillButton"
-        onClick={toggle}
-        aria-expanded={open}
-        aria-haspopup="listbox"
-      >
-        <span className="SourcesPage__pillLabel">{label}</span>
-        <span className="SourcesPage__pillCount" aria-label={`Used by ${count} cars`}>
-          {count}
-        </span>
+    const anchor = anchorRef.current.getBoundingClientRect();
+    const footer = document.querySelector("footer")?.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+
+    const top = anchor.bottom + 6;
+    const left = anchor.left + anchor.width / 2;
+
+    const bottomLimit = footer ? footer.top - 8 : viewportHeight - 8;
+    const availableHeight = bottomLimit - top;
+    const maxHeight = Math.max(80, Math.min(288, availableHeight));
+
+    setStyle({
+      position: "fixed",
+      top,
+      left,
+      transform: "translateX(-50%)",
+      zIndex: 9999,
+      maxHeight,
+      visibility: "visible",
+    });
+  }, [anchorRef]);
+
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node) &&
+        anchorRef.current &&
+        !anchorRef.current.contains(e.target as Node)
+      ) {
+        onClose();
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [onClose, anchorRef]);
+
+  return createPortal(
+    <div
+      ref={dropdownRef}
+      className="SourceCarDropdown"
+      style={style}
+      role="listbox"
+      aria-label="Cars using this source"
+    >
+      <button className="SourceCarDropdown__close" onClick={onClose} aria-label="Close dropdown">
+        ✕
       </button>
 
-      {open && (
-        <SourceCarDropdown
-          cars={matchedCars}
-          onClose={() => {
-            setOpen(false);
-            onOpenChange?.(false);
-          }}
-          anchorRef={buttonRef}
-        />
+      {cars.length === 0 ? (
+        <p className="SourceCarDropdown__empty">No cars found for this source.</p>
+      ) : (
+        <ul className="SourceCarDropdown__list">
+          {cars.map((car) => (
+            <li key={car.normalizedKey} className="SourceCarDropdown__item">
+              <Link
+                to={`/cars/${car.normalizedKey}`}
+                className="SourceCarDropdown__link"
+                onClick={onClose}
+              >
+                {car.brand} {car.model}
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
-    </li>
+    </div>,
+    document.body
   );
 }
