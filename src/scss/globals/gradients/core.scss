@@ -1,3 +1,5 @@
+@use '@scss/globals/colors/core' as *;
+
 // =============================
 // Header / Footer Gradients
 // =============================
@@ -14,3 +16,8 @@ $footer-gradient: linear-gradient(
   #554e4e 42%,
   #000000 94%
 );
+
+// =============================
+// Panel Gradient (About, Home)
+// =============================
+$panel-gradient: linear-gradient(180deg, $panel-surface-top 0%, $panel-surface-bottom 100%);

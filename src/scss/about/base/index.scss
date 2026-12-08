@@ -1,0 +1,14 @@
+@forward 'tokens';@use '@scss/globals/index' as *;
+
+$gold: $color-gold-glow;
+$frame: $table-border-color;
+$panel-bg-top: #1a0e20;
+$panel-bg-bot: #0a0610;
+
+@mixin gold-halo($radius: 16px, $width: 2px) {
+  border-radius: $radius;
+  border: $width solid $frame;
+  box-shadow:
+    0 0 0 1px rgba($gold, 0.32) inset,
+    0 0 10px 3px rgba($gold, 0.58);
+}

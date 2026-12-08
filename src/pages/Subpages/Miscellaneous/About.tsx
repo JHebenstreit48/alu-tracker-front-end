@@ -1,8 +1,10 @@
+import { Suspense } from 'react';
+import { Outlet } from 'react-router-dom';
 import Header from '@/components/Shared/header/Header';
 import PageTab from '@/components/Shared/Navigation/PageTab';
-import AboutContent from '@/components/About/AboutContent';
+import AboutTabs from '@/components/About/AboutTabs';
 
-import '@/scss/shared/about.scss';
+import '@/scss/about/index.scss';
 
 export default function About() {
   return (
@@ -10,7 +12,10 @@ export default function About() {
       <PageTab title="About">
         <Header className="aboutHeader" />
         <main className="PageBody">
-          <AboutContent />
+          <AboutTabs />
+          <Suspense fallback={null}>
+            <Outlet />
+          </Suspense>
         </main>
       </PageTab>
     </div>

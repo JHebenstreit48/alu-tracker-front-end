@@ -1,0 +1,39 @@
+@use 'sass:color';
+@use '@scss/globals/index' as *;
+@use '../base/index' as *;
+
+.aboutSection ul:not(.platformList) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(40rem, 100%);
+  margin: 0.75rem auto 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+    font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  li::before {
+    content: '•';
+    flex: 0 0 auto;
+    line-height: 1.65;
+    color: color.scale($gold, $lightness: 5%);
+    text-shadow: 0 0 10px rgba($gold, 0.18);
+  }
+
+  @include maxw($cellphone-portrait) {
+    max-width: 18rem;
+    padding-left: 1.1rem;
+  }
+}

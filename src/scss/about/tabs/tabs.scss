@@ -1,0 +1,80 @@
+@use '@scss/globals/index' as *;
+@use '../base/index' as *;
+
+.aboutTabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.4rem;
+  max-width: 64rem;
+  margin: 2.5rem auto -2px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+
+  @include maxw($cellphone-portrait) {
+    width: calc(100% - 2rem);
+    max-width: 23rem;
+    margin: 1.25rem auto -2px;
+    padding: 0;
+    gap: 0.25rem;
+  }
+
+  @include phone-landscape-short {
+    width: calc(100% - 2rem);
+    max-width: 40rem;
+    margin: 1rem auto -2px;
+  }
+
+  @include desktop-1440p-up {
+    max-width: 76rem;
+  }
+}
+
+.aboutTab {
+  margin-bottom: 2px;
+  padding: 0.7rem 1.6rem 0.65rem;
+  border: 2px solid rgba($gold, 0.25);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba($gold, 0.85);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: rgba($gold, 0.08);
+    color: $gold;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold;
+    outline-offset: 2px;
+  }
+
+  &.active {
+    margin-bottom: -1px;
+    padding-bottom: calc(0.65rem + 3px);
+    border-color: $frame;
+    background: $panel-bg-top;
+    color: $color-white;
+    box-shadow: 0 -3px 10px -2px rgba($gold, 0.55);
+  }
+
+  @include maxw($cellphone-portrait) {
+    flex: 1 1 0;
+    padding: 0.55rem 0.4rem 0.5rem;
+    border-radius: 8px 8px 0 0;
+    font-size: 1rem;
+    text-align: center;
+
+    &.active {
+      padding-bottom: calc(0.5rem + 3px);
+    }
+  }
+}

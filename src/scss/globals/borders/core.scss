@@ -1,5 +1,9 @@
 @use '@scss/globals/colors/core' as *;
 
+// =============================
+// Shared Borders / Radii
+// =============================
 $filter-border: 3px solid $gold-accent;
 $tracker-btn-border-radius: 1rem;
 $card-radius: 8px;
+$back-btn-radius: 12px;

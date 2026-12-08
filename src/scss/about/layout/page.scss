@@ -1,0 +1,58 @@
+@use '@scss/globals/index' as *;
+@use '../base/index' as *;
+
+.aboutPage {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 64rem;
+  margin: 0 auto 5rem;
+  padding: clamp(1.25rem, 2.2vw, 2.25rem);
+  text-align: center;
+  background: linear-gradient(180deg, $panel-bg-top 0%, $panel-bg-bot 100%);
+  color: $color-white;
+
+  @include gold-halo(16px, 2px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($gold, 0.25) 30%,
+      rgba($gold, 0.25) 70%,
+      transparent
+    );
+  }
+
+  @include maxw($tablet-portrait) {
+    width: calc(100% - 2rem);
+    padding: 1.25rem;
+  }
+
+  @include maxw($cellphone-portrait) {
+    max-width: 23rem;
+    margin: 0 auto 3rem;
+    padding: 1rem;
+  }
+
+  @include phone-landscape-short {
+    width: calc(100% - 2rem);
+    max-width: 40rem;
+    margin: 0 auto 1.5rem;
+    padding: 1.25rem;
+  }
+
+  @include desktop-1440p-up {
+    max-width: 76rem;
+  }
+}
+
+.aboutHeader {
+  letter-spacing: 0.06em;
+}

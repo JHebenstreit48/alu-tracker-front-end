@@ -42,6 +42,17 @@ $color-warning-yellow: #ffc300;
 $color-gold-glow: $gold-accent;
 
 // =============================
+// Text
+// =============================
+$text-muted: #bfb6cc;
+
+// =============================
+// Panels (About, Home)
+// =============================
+$panel-surface-top: #1a0e20;
+$panel-surface-bottom: #0a0610;
+
+// =============================
 // Buttons (shared)
 // =============================
 $reset-btn-bg: rgb(52, 1, 75);
@@ -50,3 +61,18 @@ $reset-btn-bg: rgb(52, 1, 75);
 // Navigation
 // =============================
 $nav-wrapper-bg: #160030;
+
+// =============================
+// Tables (Cars, CarDetails)
+// =============================
+$td-border-color: $purple-glow;
+
+// =============================
+// Tracker Toggle (shared)
+// =============================
+$tracker-btn-on-bg: rgb(50, 205, 50);
+$tracker-btn-off-bg: rgb(60, 60, 60);
+$tracker-btn-off-color: rgb(200, 200, 200);
+
+$circle-color-on: #00ff99;
+$circle-color-off: #bbb;
