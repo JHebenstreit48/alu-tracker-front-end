@@ -16,7 +16,7 @@
   input {
     flex: 1 1 12rem;
     box-sizing: border-box;
-    min-block-size: 2.75rem;
+    min-height: 2.75rem;
     padding: 0.55rem 0.75rem;
     border: 1px solid $filter-bar-border-color;
     border-radius: $card-radius;
@@ -43,7 +43,16 @@
     color: rgba(255, 255, 255, 0.65);
   }
 
+  /* Phones: stack. In a column, flex-basis sets HEIGHT,
+     so reset it or each box becomes 12rem tall. */
   @include maxw($cellphone-portrait) {
     flex-direction: column;
+    gap: 0.6rem;
+
+    select,
+    input {
+      flex: 0 0 auto;
+      width: 100%;
+    }
   }
 }

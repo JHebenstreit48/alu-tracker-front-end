@@ -15,9 +15,14 @@
   box-shadow: $shadow-map-container;
   overflow: hidden;
 
-  /* Phones and tablet portrait keep the original height for now */
+  /* Tablet portrait and phones: shorter so the brand list is reachable */
   @include maxw($tablet-portrait) {
-    height: 600px;
+    height: 320px;
+  }
+
+  /* Phone landscape: leaves room for the header */
+  @include phone-landscape-short {
+    height: 65dvh;
   }
 
   .mapboxgl-map {

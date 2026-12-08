@@ -35,34 +35,57 @@
 
 /* ==============================
    Brand grid
+   Equal-width cards in rows. --cols sets cards per row.
+   Desktop/laptop/tablet:
+   - 1 or 2 brands in a letter → left-aligned under the heading
+   - 3 or more → centered (full rows look the same; a partial
+     last row sits in the middle)
+   Phones (portrait and landscape): always centered.
    ============================== */
 .brand-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1rem;
+  --cols: 6;
+  --gap: 1rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
 
   > li {
-    min-inline-size: 0;
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    min-width: 0;
     margin: 0;
   }
 
+  /* 3 or more brands: centered */
+  &:has(> li:nth-child(3)) {
+    justify-content: center;
+  }
+
   @include maxw($small-laptop-max) {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    --cols: 5;
   }
 
   @include maxw($tablet-landscape) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --cols: 4;
   }
 
   @include maxw($tablet-portrait) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --cols: 3;
   }
 
+  /* Phone portrait: 2 per row, always centered */
   @include maxw($cellphone-portrait) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
+    --cols: 2;
+    --gap: 0.6rem;
+    justify-content: center;
+  }
+
+  /* Phone landscape: always centered */
+  @include phone-landscape-short {
+    justify-content: center;
   }
 }

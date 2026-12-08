@@ -14,6 +14,11 @@ interface MapDisplayProps {
   manufacturers: Brand[];
 }
 
+/* Touch screens (phones/tablets) only: one finger scrolls the page,
+   two fingers move the map. Mouse/desktop behaves as before. */
+const IS_TOUCH_SCREEN =
+  typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+
 export default function MapDisplay({ manufacturers }: MapDisplayProps) {
   const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
   const MAPBOX_STYLE_URL = import.meta.env.VITE_MAPBOX_STYLE_URL;
@@ -59,6 +64,7 @@ export default function MapDisplay({ manufacturers }: MapDisplayProps) {
           style={{ width: '100%', height: '100%' }}
           maxBounds={[-180, -85, 180, 85]}
           attributionControl={true}
+          cooperativeGestures={IS_TOUCH_SCREEN}
         >
           <NavigationControl position="top-left" />
           {manufacturers.map((m) => (
