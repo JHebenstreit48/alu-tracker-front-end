@@ -22,3 +22,17 @@
 .Footer__fineprint {
   white-space: nowrap;
 }
+
+/* Digital Card (QR code): phones only, portrait and landscape.
+   Hidden on tablets, laptops and desktop. */
+.Footer__qr {
+  display: none;
+
+  @include maxw($cellphone-portrait) {
+    display: inline;
+  }
+
+  @include phone-landscape-short {
+    display: inline;
+  }
+}
