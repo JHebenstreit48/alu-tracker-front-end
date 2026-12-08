@@ -4,8 +4,8 @@ import type { CarTracking, CarTrackingMap } from "@/types/shared/tracking";
 
 type Props = {
   carKey: string;
-  children: ReactNode;   // typically the <Link/>
-  className?: string;    // optional extra classes for the <td>
+  children: ReactNode;   // typically the car name row
+  className?: string;    // optional extra classes for the wrapper
 };
 
 function toTrackingMap(maybe: unknown): CarTrackingMap {
@@ -57,12 +57,12 @@ function useGoldFlag(carKey: string): boolean {
 }
 
 /**
- * Wraps the Manufacturer/Model cell. If the car is owned+gold-maxed,
- * adds a BEM modifier that SCSS will render with a gold background.
+ * Wraps the car name area on each car card. If the car is owned+gold-maxed,
+ * adds a BEM modifier that SCSS renders with a gold background.
  */
 export default function OwnedGoldHighlighter({ carKey, children, className }: Props) {
   const gold = useGoldFlag(carKey);
-  const tdClass =
+  const wrapperClass =
     `carName${gold ? " carName--gold" : ""}` + (className ? ` ${className}` : "");
-  return <td className={tdClass}>{children}</td>;
+  return <div className={wrapperClass}>{children}</div>;
 }

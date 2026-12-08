@@ -4,17 +4,16 @@
   position: relative;
   display: flex;
   justify-content: center;
-  margin-top: 0.35rem;
 
   .dataNoticeToggle {
+    margin: 0;
+    padding: 0.2rem 0.5rem;
     background: none;
     border: none;
     border-radius: 8px;
-    padding: 0.2rem 0.5rem;
-    color: rgba($color-white, 0.65);
-    font-size: 0.9rem;
+    color: rgba($color-white, 0.8);
+    font-size: 1rem;
     cursor: pointer;
-    margin: 0.5rem 0 1rem 0;
 
     &:hover,
     &:focus-visible {
@@ -43,8 +42,8 @@
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6),
       0 0 14px rgba($color-gold-glow, 0.2);
     color: $color-white;
-    font-size: 0.9rem;
-    line-height: 1.45;
+    font-size: 1rem;
+    line-height: 1.5;
     text-align: left;
 
     p {

@@ -6,11 +6,12 @@ import type { CarDataProps } from '@/types/Cars/Filters/carPageProps';
 
 type CarsSidebarProps = Pick<CarDataProps, 'filterProps' | 'obtainMethodProps'>;
 
+/** Left column pieces; each is placed by .carsLayout's grid. */
 export default function CarsSidebar({ filterProps, obtainMethodProps }: CarsSidebarProps) {
   const navigate = useNavigate();
 
   return (
-    <aside className="carsSidebar" aria-label="Car filters">
+    <>
       <div className="trackerSummaryLink">
         <button className="trackerSummary" onClick={() => navigate('/car-tracker')}>
           Account Progress
@@ -19,6 +20,6 @@ export default function CarsSidebar({ filterProps, obtainMethodProps }: CarsSide
 
       <CarFilters {...filterProps} availableStars={[3, 4, 5, 6]} />
       <ObtainMethodFilters {...obtainMethodProps} />
-    </aside>
+    </>
   );
 }

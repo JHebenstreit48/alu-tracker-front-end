@@ -24,62 +24,45 @@ export default function ClassTables({
       : null;
 
   return (
-    <div>
-      <table>
-        <tbody>
-          <tr className="tableHeaderRow">
-            <th className="tableHeader" colSpan={2}>
-              {headerText}
-            </th>
-          </tr>
+    <section className="carGrid" aria-label={headerText}>
+      <h2 className="carGrid__heading">{headerText}</h2>
 
-          <tr className="headings">
-            <th className="tableHeaders">Manufacturer &amp; Model</th>
-            <th className="tableHeaders">Image/StarRank</th>
-          </tr>
+      {statusMessage ? (
+        <p className="carGrid__status">{statusMessage}</p>
+      ) : (
+        <ul className="carGrid__list">
+          {cars.map((car) => {
+            const carKey = generateCarKey(car.brand, car.model);
+            const slug = car.normalizedKey ?? carKey;
+            const tracking = getTrackingForKey(carKey);
+            const removed = getRemovedInfo(car);
 
-          {statusMessage ? (
-            <tr>
-              <td colSpan={2}>
-                <p>{statusMessage}</p>
-              </td>
-            </tr>
-          ) : (
-            cars.map((car) => {
-              const carKey = generateCarKey(car.brand, car.model);
-              const slug = car.normalizedKey ?? carKey;
-              const tracking = getTrackingForKey(carKey);
-              const removed = getRemovedInfo(car);
+            return (
+              <li className={`carCard${removed ? ' removedRow' : ''}`} key={carKey}>
+                <div className="carImage carCard__image imageWrapper">
+                  <CarImageCell
+                    car={car}
+                    carKey={carKey}
+                    trackingEnabled={trackerMode}
+                    tracking={tracking}
+                  />
+                </div>
 
-              return (
-                <tr className={`tableData${removed ? ' removedRow' : ''}`} key={carKey}>
-                  <OwnedGoldHighlighter carKey={carKey}>
-                    <div className="carCell">
-                      {car.keyCar === true && <KeyCarIcon />}
-                      <Link to={`/cars/${slug}`} state={{ trackerMode }}>
-                        {car.brand} {car.model}
-                      </Link>
-                      <FavoriteHeart carKey={carKey} />
-                      {removed && <RemovedTag info={removed} />}
-                    </div>
-                  </OwnedGoldHighlighter>
-
-                  <td className="carImage">
-                    <div className="imageWrapper">
-                      <CarImageCell
-                        car={car}
-                        carKey={carKey}
-                        trackingEnabled={trackerMode}
-                        tracking={tracking}
-                      />
-                    </div>
-                  </td>
-                </tr>
-              );
-            })
-          )}
-        </tbody>
-      </table>
-    </div>
+                <OwnedGoldHighlighter carKey={carKey} className="carCard__name">
+                  <div className="carCell">
+                    {car.keyCar === true && <KeyCarIcon />}
+                    <Link to={`/cars/${slug}`} state={{ trackerMode }}>
+                      {car.brand} {car.model}
+                    </Link>
+                    <FavoriteHeart carKey={carKey} />
+                    {removed && <RemovedTag info={removed} />}
+                  </div>
+                </OwnedGoldHighlighter>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }

@@ -1,91 +1,117 @@
 @use '@scss/globals/index' as *;
 
+/* ==============================
+   Obtain Method (tightened spacing)
+   Sidebar: 2 per row | Tablet: 3 per row | Phone: 2 per row
+   ============================== */
 .obtainMethodFilters {
   box-sizing: border-box;
-  width: min(92vw, 58rem);
-  margin: 1rem auto 0;
-  padding: 1rem 1.5rem 1.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 1.1rem;
   background: radial-gradient(120% 120% at 10% -10%, rgba(255, 215, 0, 0.06), transparent 60%),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.55)), #0d0016;
   border: $filter-border;
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: 0 0 0 1px rgba($color-gold-glow, 0.25) inset,
     0 10px 30px rgba(0, 0, 0, 0.55),
     0 0 18px rgba($color-gold-glow, 0.18);
   color: $color-white;
-  font-size: $filter-font-size;
+  font-size: 1.05rem;
   text-align: center;
 
   .obtainMethodHeading {
-    font-size: clamp(1.6rem, 2.2vw, 1.9rem);
+    margin: 0;
+    font-size: 1.25rem;
     font-weight: 800;
     letter-spacing: 0.01em;
-    margin: 0.15rem 0 0.8rem;
     text-shadow: 0 0 10px rgba($color-gold-glow, 0.28);
   }
 
   .obtainMethodHint {
-    margin: -0.4rem 0 1rem;
-    font-size: 0.85rem;
-    opacity: 0.7;
+    margin: 0.3rem 0 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    opacity: 0.85;
   }
 
   .obtainMethodBody {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 0.8rem;
     align-items: end;
+
+    @include maxw($tablet-landscape) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 1.25rem;
+    }
+
+    @include maxw($tablet-portrait) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include maxw(360px) {
+      grid-template-columns: 1fr;
+    }
   }
 
   .obtainMethodField {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.3rem;
     min-width: 0;
   }
 
   .obtainMethodSelect {
     box-sizing: border-box;
     width: 100%;
-    max-width: 12rem;
-    padding: 0.45rem 0.6rem;
-    border-radius: 10px;
+    max-width: none;
+    height: $input-height;
+    padding: 0.4rem 0.6rem;
+    border-radius: 12px;
     background: #111;
     color: $color-white;
     border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 1rem;
     text-align: center;
     cursor: pointer;
+
+    &:hover {
+      border-color: rgba($color-gold-glow, 0.45);
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-gold-glow;
+      outline-offset: 2px;
+    }
   }
 
   .obtainMethodReset {
     grid-column: 1 / -1;
     justify-self: center;
-    padding: 0.5rem 1.6rem;
+    margin-top: 0.1rem;
+    padding: 0.5rem 1.4rem;
     border-radius: 14px;
     background: $reset-btn-bg;
     color: $color-white;
     border: 1px solid rgba($color-gold-glow, 0.35);
+    font-size: 1rem;
+    white-space: nowrap;
     cursor: pointer;
-  }
 
-  @include maxw(1100px) {
-    .obtainMethodBody {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    &:focus-visible {
+      outline: 3px solid $color-gold-glow;
+      outline-offset: 2px;
     }
   }
 
-  @include maxw(900px) {
-    .obtainMethodBody {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  @include maxw($tablet-landscape) {
+    padding-inline: 1.5rem;
   }
 
   @include maxw($cellphone-portrait) {
-    width: 20rem;
-
-    .obtainMethodBody {
-      grid-template-columns: 1fr;
-    }
+    padding: 0.9rem;
+    border-radius: 14px;
   }
 }

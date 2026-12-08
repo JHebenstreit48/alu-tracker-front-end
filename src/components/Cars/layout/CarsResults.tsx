@@ -11,6 +11,7 @@ type CarsResultsProps = Pick<
   'loading' | 'trackerMode' | 'cars' | 'selectedClass' | 'pagination'
 >;
 
+/** Right column pieces; each is placed by .carsLayout's grid. */
 export default function CarsResults({
   loading,
   trackerMode,
@@ -18,23 +19,26 @@ export default function CarsResults({
   selectedClass,
   pagination,
 }: CarsResultsProps) {
-  const resultsTopRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const showPagination = loading || cars.length > 0;
 
   const changePage = (page: number) => {
     pagination.onPageChange(page);
-    resultsTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toolbarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <section className="carsResults" aria-label="Car list">
-      <div ref={resultsTopRef} className="carsResults__top">
-        <CarCount
-          rangeStart={pagination.rangeStart}
-          rangeEnd={pagination.rangeEnd}
-          totalFiltered={pagination.totalFiltered}
-        />
-        <DataNotice />
+    <>
+      <div ref={toolbarRef} className="carsToolbar">
+        <div className="carsToolbar__info">
+          <CarCount
+            rangeStart={pagination.rangeStart}
+            rangeEnd={pagination.rangeEnd}
+            totalFiltered={pagination.totalFiltered}
+          />
+          <DataNotice />
+        </div>
+
         {showPagination && (
           <Pagination
             currentPage={pagination.currentPage}
@@ -53,13 +57,15 @@ export default function CarsResults({
       />
 
       {showPagination && (
-        <Pagination
-          currentPage={pagination.currentPage}
-          totalPages={pagination.totalPages}
-          onPageChange={changePage}
-          position="bottom"
-        />
+        <div className="carsPaginationBottom">
+          <Pagination
+            currentPage={pagination.currentPage}
+            totalPages={pagination.totalPages}
+            onPageChange={changePage}
+            position="bottom"
+          />
+        </div>
       )}
-    </section>
+    </>
   );
 }
