@@ -2,7 +2,8 @@
 @use "@scss/globals/index" as *;
 
 /* =========================================
-   Auth Buttons (Login / Account / Logout)
+   Auth Buttons (Sign in)
+   Signed-in styles live in accountMenu.scss.
 ========================================= */
 
 $gold-accent: rgb(255, 196, 0);
@@ -22,9 +23,7 @@ $btn-font: $display-font;
   }
 }
 
-/* Shared clusters */
-.authControls,
-.authWelcome {
+.authControls {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -35,52 +34,8 @@ $btn-font: $display-font;
   }
 }
 
-/* ========== LOGGED-IN STATE ========== */
-.authWelcome {
-  /* Clickable username now acts as account link */
-  .accountLink {
-    font-family: $btn-font;
-    font-weight: 700;
-    color: $gold-accent;
-    text-decoration: none;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-    transition:
-      color 0.2s ease,
-      background-color 0.2s ease,
-      box-shadow 0.25s ease;
-    padding: 0.25rem 0.6rem;
-    border-radius: 0.45rem;
-    white-space: nowrap;
-
-    &:hover,
-    &:focus-visible {
-      background-color: rgba($purple-glow, 0.35);
-      color: white;
-      box-shadow: 0 0 6px rgba($purple-glow, 0.65);
-      outline: none;
-    }
-
-    &:active {
-      background-color: rgba($purple-glow, 0.55);
-      box-shadow: 0 0 10px rgba($purple-glow, 0.8);
-    }
-
-    @include maxw($cellphone-portrait) {
-      font-size: 0.9rem;
-      padding: 0.2rem 0.45rem;
-    }
-  }
-
-  .logoutWrapper {
-    display: flex;
-    width: 100%;
-    justify-content: flex-end;
-  }
-}
-
 /* ========== LOGGED-OUT STATE (Sign in) ========== */
-.authControls button,
-.logout {
+.authControls button {
   font-family: $btn-font;
   font-weight: 700;
   background: none;
@@ -115,15 +70,5 @@ $btn-font: $display-font;
     font-size: 0.88rem;
     min-height: 1.55rem;
     min-width: 5rem;
-  }
-}
-
-/* Optional consistency tweak */
-@supports (gap: 0.25rem) {
-  @include maxw($cellphone-portrait) {
-    .authControls,
-    .authWelcome {
-      gap: 0.3rem;
-    }
   }
 }

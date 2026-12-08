@@ -1,0 +1,223 @@
+@use "@scss/globals/index" as *;
+
+/* ==============================
+   Account menu (signed in)
+   Desktop: purple initial badge + username + ▾ in one pill button.
+   Phones: the badge only.
+   Dropdown: calm off-white items; gold only on hover/focus.
+   ============================== */
+.AccountMenu {
+  position: relative;
+}
+
+/* ---------- Button ---------- */
+.AccountMenu__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 16rem;
+  min-height: 44px;
+  padding: 0.25rem 0.7rem 0.25rem 0.3rem;
+  border: 1px solid rgba($gold-accent, 0.25);
+  border-radius: 999px;
+  background: rgba(13, 0, 22, 0.6);
+  color: rgba($color-white, 0.9);
+  font-family: $display-font;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba($gold-accent, 0.6);
+    background: rgba($gold-accent, 0.06);
+
+    .AccountMenu__avatar {
+      border-color: $gold-accent;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid $gold-accent;
+    outline-offset: 2px;
+  }
+
+  &[aria-expanded="true"] {
+    border-color: rgba($gold-accent, 0.6);
+
+    .AccountMenu__avatar {
+      border-color: $gold-accent;
+    }
+
+    .AccountMenu__caret {
+      transform: rotate(180deg);
+    }
+  }
+
+  /* Phones: just the badge */
+  @include maxw($cellphone-portrait) {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0.2rem;
+    border: none;
+    background: none;
+  }
+
+  @include phone-landscape-short {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0.2rem;
+    border: none;
+    background: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Purple badge with a thin gold ring and a gold initial */
+.AccountMenu__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  box-sizing: border-box;
+  border: 2px solid rgba($gold-accent, 0.7);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(160deg, #7a3fd0 0%, #4a1a8a 55%, #2a0a4f 100%);
+  box-shadow:
+    0 0 8px rgba(122, 63, 208, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: $gold-accent;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.15s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.AccountMenu__name {
+  overflow: hidden;
+  max-width: 10rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include maxw($cellphone-portrait) {
+    display: none;
+  }
+
+  @include phone-landscape-short {
+    display: none;
+  }
+}
+
+.AccountMenu__caret {
+  color: rgba($gold-accent, 0.8);
+  font-size: 0.85rem;
+  transition: transform 0.15s ease;
+
+  @include maxw($cellphone-portrait) {
+    display: none;
+  }
+
+  @include phone-landscape-short {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* ---------- Dropdown ---------- */
+.AccountMenu__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 102;
+  width: 16rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.35rem 0;
+  border: 1px solid rgba($gold-accent, 0.2);
+  border-radius: 14px;
+  background: rgba(13, 0, 22, 0.97);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+  text-align: left;
+}
+
+.AccountMenu__who {
+  margin: 0;
+  padding: 0.6rem 1.1rem 0.7rem;
+  border-bottom: 1px solid rgba($color-white, 0.08);
+  color: rgba($color-white, 0.55);
+  font-size: 0.9rem;
+
+  strong {
+    display: block;
+    margin-top: 0.1rem;
+    color: rgba($color-white, 0.92);
+    font-size: 1.05rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+.AccountMenu__list {
+  margin: 0;
+  padding: 0.3rem 0;
+  list-style: none;
+}
+
+.AccountMenu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 1.1rem;
+  border: none;
+  background: none;
+  color: rgba($color-white, 0.88);
+  font-family: $display-font;
+  font-size: 1.05rem;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba($gold-accent, 0.08);
+    color: $gold-accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold-accent;
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Log out: separated and muted so it's not tapped by accident */
+.AccountMenu__logout {
+  border-top: 1px solid rgba($color-white, 0.08);
+  color: rgba($color-white, 0.6);
+}
