@@ -1,8 +1,12 @@
 @use '@scss/globals/index' as *;
 @use '@scss/globals/colors/brands' as *;
 
+/* ==============================
+   Brand filters (country / jump to letter / search)
+   ============================== */
 .brand-quick-list-filters {
   display: flex;
+  flex-wrap: wrap;
   gap: $filter-bar-gap;
   margin-bottom: $filter-bar-margin-bottom;
   padding-bottom: $filter-bar-padding;
@@ -10,13 +14,24 @@
 
   select,
   input {
-    flex: 1;
-    background: transparent;
-    border: 0.5px solid $filter-bar-border-color;
-    color: $quick-list-text-color;
+    flex: 1 1 12rem;
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid $filter-bar-border-color;
     border-radius: $card-radius;
-    padding: 0.5rem 0.6rem;
-    font-size: 0.9rem;
+    background: transparent;
+    color: $quick-list-text-color;
+    font-size: 1rem;
+
+    &:hover {
+      border-color: rgba($color-gold-glow, 0.45);
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-gold-glow;
+      outline-offset: 2px;
+    }
   }
 
   select option {
@@ -25,6 +40,19 @@
   }
 
   input::placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  /* Phones: stack. In a column, flex-basis sets HEIGHT,
+     so reset it or each box becomes 12rem tall. */
+  @include maxw($cellphone-portrait) {
+    flex-direction: column;
+    gap: 0.6rem;
+
+    select,
+    input {
+      flex: 0 0 auto;
+      width: 100%;
+    }
   }
 }

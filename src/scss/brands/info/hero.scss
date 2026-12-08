@@ -1,17 +1,88 @@
 @use '@scss/globals/index' as *;
 
+/* ==============================
+   Brand card header: logo | name + facts
+   Desktop: bigger logo and name.
+   Tablet portrait and phones: stacked and centered (unchanged).
+   ============================== */
+.brand-card__header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba($color-gold-glow, 0.2);
+
+  .brand-logo-plate--large {
+    @include desktop-1080p-up {
+      width: 14rem;
+      height: 14rem;
+    }
+
+    @include desktop-1440p-up {
+      width: 16rem;
+      height: 16rem;
+    }
+  }
+
+  @include desktop-1080p-up {
+    gap: 2.25rem;
+    padding-bottom: 1.75rem;
+  }
+
+  @include maxw($tablet-portrait) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.brand-card__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+
+  @include desktop-1080p-up {
+    gap: 1rem;
+  }
+}
+
 .brand-name {
-  font-size: $brand-name-font-size;
-  margin-bottom: 2rem;
+  margin: 0;
+  color: $color-white;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.15;
+
+  @include desktop-1080p-up {
+    font-size: 3rem;
+  }
+
+  @include desktop-1440p-up {
+    font-size: 3.6rem;
+  }
 }
 
-.brand-logo {
-  width: $brand-logo-width;
-}
-
+/* Description
+   Desktop/tablet: centered, spans nearly the full card width.
+   Phones: left-aligned (unchanged). */
 .brand-description {
-  margin-top: 20px;
-  font-size: $brand-description-font-size;
+  max-width: 90ch;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  line-height: 1.65;
   text-align: center;
-  max-width: $brand-max-width;
+
+  @include desktop-1080p-up {
+    font-size: 1.3rem;
+    line-height: 1.7;
+  }
+
+  @include desktop-1440p-up {
+    font-size: 1.5rem;
+  }
+
+  @include maxw($cellphone-portrait) {
+    max-width: none;
+    margin: 0;
+    text-align: left;
+  }
 }

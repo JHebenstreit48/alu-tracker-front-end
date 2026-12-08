@@ -5,24 +5,21 @@ interface BrandDetailsListProps {
 }
 
 export default function BrandDetailsList({ brand }: BrandDetailsListProps) {
+  const facts = [
+    { label: 'Country', value: brand.country.join(', ') },
+    { label: 'Established', value: brand.established ? String(brand.established) : '' },
+    { label: 'Headquarters', value: brand.headquarters ?? '' },
+    { label: 'Primary Market', value: brand.primaryMarket ?? '' },
+  ].filter((fact) => fact.value);
+
   return (
-    <ul className="brand-details">
-      <li>
-        <strong>Country:</strong> {brand.country.join(', ')}
-      </li>
-      <li>
-        <strong>Established:</strong> {brand.established}
-      </li>
-      {brand.headquarters && (
-        <li>
-          <strong>Headquarters:</strong> {brand.headquarters}
-        </li>
-      )}
-      {brand.primaryMarket && (
-        <li>
-          <strong>Primary Market:</strong> {brand.primaryMarket}
-        </li>
-      )}
-    </ul>
+    <dl className="brand-facts">
+      {facts.map((fact) => (
+        <div key={fact.label} className="brand-facts__item">
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

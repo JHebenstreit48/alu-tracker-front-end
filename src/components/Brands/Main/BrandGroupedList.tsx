@@ -1,68 +1,55 @@
 import { Link } from 'react-router-dom';
 
-import type { GroupedBrands } from '@/types/Brands';
-import { getImageUrl } from '@/utils/shared/imageUrl';
+import BrandLogo from '@/components/Brands/Shared/BrandLogo';
+import type { BrandsByLetter } from '@/types/Brands';
 
 interface BrandGroupedListProps {
-  grouped: GroupedBrands;
+  grouped: BrandsByLetter;
 }
 
 export default function BrandGroupedList({ grouped }: BrandGroupedListProps) {
-  const sortedCountries = Object.keys(grouped).sort();
+  const letters = Object.keys(grouped).sort();
 
-  if (sortedCountries.length === 0) {
+  if (letters.length === 0) {
     return <div className="error-message">No brands match your filters.</div>;
   }
 
   return (
     <>
-      {sortedCountries.map((countryName) => {
-        const sortedLetters = Object.keys(grouped[countryName]).sort();
+      {letters.map((letter) => {
+        const brands = grouped[letter];
+        const headingId = `brand-letter-${letter}`;
 
         return (
-          <div key={countryName} className="country-section">
-            <h2 className="country-header">{countryName}</h2>
-            <hr />
+          <section
+            key={letter}
+            className="brand-letter-section"
+            data-letter={letter}
+            aria-labelledby={headingId}
+          >
+            <h2 id={headingId} className="brand-letter-heading">
+              <span className="brand-letter-heading__letter">{letter}</span>
+              <span className="brand-letter-heading__count">
+                {brands.length} {brands.length === 1 ? 'brand' : 'brands'}
+              </span>
+            </h2>
 
-            {sortedLetters.map((letterKey) => (
-              <div key={letterKey} className="brand-letter-section" data-letter={letterKey}>
-                <h3>{letterKey}</h3>
-                <ul>
-                  {grouped[countryName][letterKey].map((manufacturer) => {
-                    const logoUrl = manufacturer.logo ? getImageUrl(manufacturer.logo) : null;
-
-                    return (
-                      <li key={manufacturer.slug}>
-                        <Link to={`/brands/${manufacturer.slug}`} className="brand-list-link">
-                          <span
-                            className={`brand-list-logo-slot${
-                              logoUrl ? '' : ' brand-list-logo-slot--empty'
-                            }`}
-                            data-slug={manufacturer.slug}
-                          >
-                            {logoUrl && (
-                              <img
-                                src={logoUrl}
-                                alt=""
-                                className="brand-list-logo"
-                                loading="lazy"
-                                onError={(e) => {
-                                  (e.currentTarget as HTMLImageElement).style.display = 'none';
-                                }}
-                              />
-                            )}
-                          </span>
-                          <span className="brand-list-name">{manufacturer.brand}</span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-
-            <hr />
-          </div>
+            <ul className="brand-grid">
+              {brands.map((brand) => (
+                <li key={brand.slug}>
+                  <Link to={`/brands/${brand.slug}`} className="brand-list-link">
+                    <BrandLogo logo={brand.logo} name={brand.brand} slug={brand.slug} />
+                    <span className="brand-list-text">
+                      <span className="brand-list-name">{brand.brand}</span>
+                      <span className="brand-list-country">
+                        {brand.country.length > 0 ? brand.country.join(', ') : 'Unknown'}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         );
       })}
     </>

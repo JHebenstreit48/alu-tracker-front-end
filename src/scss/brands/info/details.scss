@@ -1,7 +1,44 @@
 @use '@scss/globals/index' as *;
 
-.brand-details {
-  margin: 1.5rem 0;
-  font-size: $brand-details-font-size;
-  max-width: $brand-details-max-width;
+/* ==============================
+   Brand facts (Country, Established, HQ, Market)
+   Transparent: no box or border. Gold label over white value.
+   ============================== */
+.brand-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0;
+
+  @include maxw($tablet-portrait) {
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    @include maxw($tablet-portrait) {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  dt {
+    color: $color-gold-glow;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    color: $color-white;
+    font-size: 1.05rem;
+  }
 }

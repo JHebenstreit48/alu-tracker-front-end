@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { AuthContext } from "@/context/Auth/authContext";
 import AuthModal from "@/components/SignupLogin/Modals/AuthModal";
+import AccountMenu from "@/components/SignupLogin/UI/AccountMenu";
 import "@/scss/SignupLogin/AuthButtons.scss";
 
 export default function AuthButtons(): JSX.Element {
@@ -10,26 +11,7 @@ export default function AuthButtons(): JSX.Element {
   return (
     <>
       {token ? (
-        <div className="authWelcome" aria-live="polite">
-          {/* Username acts as Account link */}
-          <a
-            href="/account"
-            className="authWelcome__text accountLink"
-            title="View your account"
-          >
-            {username}
-          </a>
-
-          <div className="logoutWrapper">
-            <button
-              onClick={logout}
-              className="logout"
-              aria-label="Log out"
-            >
-              Logout
-            </button>
-          </div>
-        </div>
+        <AccountMenu username={username ?? ""} onLogout={logout} />
       ) : (
         <div className="authControls">
           <button

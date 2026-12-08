@@ -1,14 +1,105 @@
 @use '@scss/globals/index' as *;
 
+/* ==============================
+   Brand detail page layout
+   Desktop: wider card that fills more of the screen.
+   Phones: unchanged.
+   ============================== */
 .brand-info-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   color: $color-white;
 }
 
-.backBtn {
+.brand-info {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: calc(100% - 3rem);
+  max-width: 60rem;
+  margin: 1.5rem auto 4rem;
+
+  &__status {
+    margin: 2rem 0;
+    font-size: 1.15rem;
+    text-align: center;
+  }
+
+  /* 24" monitor */
+  @include desktop-1080p-up {
+    max-width: 76rem;
+    margin-top: 2rem;
+  }
+
+  /* 27" 4K */
+  @include desktop-1440p-up {
+    gap: 1.5rem;
+    max-width: 96rem;
+    margin-top: 2.5rem;
+  }
+
+  @include maxw($cellphone-portrait) {
+    width: calc(100% - 1.5rem);
+    margin-top: 1rem;
+  }
+}
+
+/* ==============================
+   "← Back to Brands" button
+   ============================== */
+.brandBackBtn {
   align-self: flex-start;
-  margin: 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba($color-gold-glow, 0.6);
+  border-radius: 10px;
+  background: rgba(13, 0, 22, 0.6);
+  color: $color-gold-glow;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba($color-gold-glow, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-gold-glow;
+    outline-offset: 2px;
+  }
+
+  @include desktop-1440p-up {
+    padding: 0.55rem 1.2rem;
+    font-size: 1.2rem;
+  }
+}
+
+/* ==============================
+   Brand card
+   ============================== */
+.brand-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border: 1px solid rgba($color-gold-glow, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(22, 10, 30, 0.85) 0%, rgba(8, 3, 15, 0.85) 100%);
+  box-shadow:
+    0 0 0 1px rgba($color-gold-glow, 0.1) inset,
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba($color-gold-glow, 0.15);
+
+  @include desktop-1080p-up {
+    gap: 1.75rem;
+    padding: 2.25rem 2.5rem;
+  }
+
+  @include desktop-1440p-up {
+    gap: 2rem;
+    padding: 2.75rem 3rem;
+  }
+
+  @include maxw($cellphone-portrait) {
+    padding: 1.1rem;
+  }
 }

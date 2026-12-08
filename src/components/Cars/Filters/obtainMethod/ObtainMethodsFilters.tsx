@@ -48,7 +48,18 @@ const ObtainMethodFilters = ({ cars, values, onChange, onReset }: ObtainMethodFi
 
   return (
     <section className="obtainMethodFilters">
-      <h2 className="obtainMethodHeading">Obtain Method</h2>
+      {/* Phones only: CSS uses this to fold the box (unticked = folded).
+          Turned off on tablets/desktop. */}
+      <input type="checkbox" id="obtainMethodFold" className="obtainMethodFold" />
+
+      <h2 className="obtainMethodHeading">
+        <label htmlFor="obtainMethodFold" className="obtainMethodToggle">
+          Obtain Method
+          <span className="obtainMethodToggle__icon" aria-hidden="true">
+            ▾
+          </span>
+        </label>
+      </h2>
       <p className="obtainMethodHint">
         Showing current sources. Change Status to include past ones.
       </p>

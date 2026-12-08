@@ -1,43 +1,21 @@
 @use '@scss/globals' as *;
 
 /* ==============================
-   Filters + Tracker Link Layout
+   Account Progress link
+   Desktop: full width of the filter column, beside the toolbar
    ============================== */
-.filtersAndTrackerLink {
-  position: relative;
-  width: max-content;
-  margin: 1.5rem auto 0;
+.trackerSummaryLink {
+  display: flex;
 
-  .carFilters {
-    margin: 0 auto;
+  .trackerSummary {
+    inline-size: 100%;
   }
 
-  .trackerSummaryLink {
-    position: absolute;
-    top: 0rem;
-    left: 68rem;
-    right: auto;
-    width: auto;
-    white-space: nowrap;
+  @include maxw($tablet-landscape) {
+    justify-content: center;
 
-    @include maxw($large-laptop-max) {
-      left: 62rem;
-      right: 0;
-      top: 0;
-    }
-
-    @include maxw($cellphone-portrait) {
-      position: static;
-      margin-top: 1.5rem;
-      display: flex;
-      justify-content: center;
-    }
-
-    @include phone-landscape-short {
-      position: static;
-      margin-top: 1rem;
-      display: flex;
-      justify-content: center;
+    .trackerSummary {
+      inline-size: auto;
     }
   }
 }
@@ -58,11 +36,11 @@
     0 8px 18px rgba(0, 0, 0, 0.6),
     0 0 16px rgba($color-gold-glow, 0.18);
 
-  padding: 0.5rem 1.05rem;
-  font-size: 0.975rem;
-  font-weight: 500;
+  padding: 0.6rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
   letter-spacing: 0.2px;
-  line-height: 1;
+  line-height: 1.2;
   cursor: pointer;
   transition:
     transform 0.06s ease,
@@ -82,5 +60,10 @@
 
   &:active {
     transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-gold-glow;
+    outline-offset: 2px;
   }
 }

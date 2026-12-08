@@ -1,0 +1,91 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Letter section (anchors for "Jump to letter")
+   ============================== */
+.brand-letter-section {
+  scroll-margin-top: 100px;
+  padding: 1.25rem 0 0.5rem;
+
+  & + & {
+    border-top: 1px solid rgba($color-gold-glow, 0.12);
+  }
+}
+
+.brand-letter-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+
+  &__letter {
+    color: $color-gold-glow;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__count {
+    color: $color-white;
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.75;
+  }
+}
+
+/* ==============================
+   Brand grid
+   Equal-width cards in rows. --cols sets cards per row.
+   Desktop/laptop/tablet:
+   - 1 or 2 brands in a letter → left-aligned under the heading
+   - 3 or more → centered (full rows look the same; a partial
+     last row sits in the middle)
+   Phones (portrait and landscape): always centered.
+   ============================== */
+.brand-grid {
+  --cols: 6;
+  --gap: 1rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* 3 or more brands: centered */
+  &:has(> li:nth-child(3)) {
+    justify-content: center;
+  }
+
+  @include maxw($small-laptop-max) {
+    --cols: 5;
+  }
+
+  @include maxw($tablet-landscape) {
+    --cols: 4;
+  }
+
+  @include maxw($tablet-portrait) {
+    --cols: 3;
+  }
+
+  /* Phone portrait: 2 per row, always centered */
+  @include maxw($cellphone-portrait) {
+    --cols: 2;
+    --gap: 0.6rem;
+    justify-content: center;
+  }
+
+  /* Phone landscape: always centered */
+  @include phone-landscape-short {
+    justify-content: center;
+  }
+}

@@ -1,7 +1,102 @@
+@use '@scss/globals/index' as *;
+
 /* ==============================
    Cars Page Layout
    ============================== */
 .cars {
   min-height: 75vh;
   padding-bottom: 4rem;
+}
+
+/* ==============================
+   Desktop grid:
+   [ Account Progress ] [ toolbar ]
+   [ Car Filters      ] [ cards panel ]
+   [ Obtain Method    ] [ cards panel ]
+                        [ pagination  ]
+   The cards panel stretches to the filter column's height.
+   ============================== */
+.carsLayout {
+  display: grid;
+  grid-template-columns: 22rem minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas:
+    'account toolbar'
+    'filters cards'
+    'obtain  cards'
+    '.       cards'
+    '.       pagination';
+  align-items: start;
+  column-gap: 2rem;
+  row-gap: 1.25rem;
+  inline-size: calc(100% - 3rem);
+  max-inline-size: 120rem;
+  margin: 1.5rem auto 0;
+
+  > .trackerSummaryLink {
+    grid-area: account;
+    align-self: center;
+  }
+
+  > .carFilters {
+    grid-area: filters;
+  }
+
+  > .obtainMethodFilters {
+    grid-area: obtain;
+  }
+
+  > .carsToolbar {
+    grid-area: toolbar;
+    align-self: center;
+  }
+
+  > .carGrid {
+    grid-area: cards;
+    align-self: stretch;
+  }
+
+  > .carsPaginationBottom {
+    grid-area: pagination;
+  }
+
+  /* 27" 4K (150% scaling) */
+  @include desktop-1440p-up {
+    grid-template-columns: 26rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+    row-gap: 1.5rem;
+    inline-size: calc(100% - 5rem);
+    max-inline-size: 160rem;
+    margin-top: 2rem;
+  }
+
+  /* Laptops */
+  @include maxw($small-laptop-max) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  /* Tablets and phones: everything stacks */
+  @include maxw($tablet-landscape) {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, auto);
+    grid-template-areas:
+      'account'
+      'filters'
+      'obtain'
+      'toolbar'
+      'cards'
+      'pagination';
+    max-inline-size: 46rem;
+
+    > .carGrid {
+      align-self: start;
+    }
+  }
+
+  @include maxw($cellphone-portrait) {
+    inline-size: calc(100% - 1.5rem);
+    row-gap: 1rem;
+    margin-top: 1rem;
+  }
 }

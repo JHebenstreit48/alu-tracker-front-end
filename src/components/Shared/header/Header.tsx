@@ -64,16 +64,17 @@ export default function Header({
           </Link>
         </div>
 
-        {/* HAMBURGER */}
+        {/* MENU BUTTON (phones only; hidden by CSS elsewhere) */}
         <button
           className="Hamburger"
-          aria-label="Toggle navigation"
+          aria-label={isNavOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isNavOpen}
           aria-controls="main-nav"
           onClick={() => setIsNavOpen((o) => !o)}
           type="button"
         >
-          ☰
+          <span className="Hamburger__icon" aria-hidden="true">{isNavOpen ? '✕' : '☰'}</span>
+          <span className="Hamburger__label" aria-hidden="true">{isNavOpen ? 'Close' : 'Menu'}</span>
         </button>
 
         {/* CENTER */}

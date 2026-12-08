@@ -1,11 +1,10 @@
 import { useParams, useNavigate } from 'react-router-dom';
 
 import { useBrandBySlug } from '@/hooks/Brands/useBrandsBySlug';
-import { getImageUrl } from '@/utils/shared/imageUrl';
 
 import Header from '@/components/Shared/header/Header';
+import PageTab from '@/components/Shared/Navigation/PageTab';
 import BrandHero from '@/components/Brands/BrandInformation/BrandHero';
-import BrandDetailsList from '@/components/Brands/BrandInformation/BrandDetailsList';
 import BrandResourcesList from '@/components/Brands/BrandInformation/BrandResourcesList';
 
 import '@/scss/brands/info/index.scss';
@@ -17,36 +16,28 @@ export default function BrandInfo() {
 
   const handleGoBack = () => navigate('/brands');
 
-  if (loading) {
-    return <div className="loading-message">Loading brand details...</div>;
-  }
-
-  if (error || !brand) {
-    return (
-      <div className="error-message">
-        Brand not found or failed to load.
-        <button className="backBtn" onClick={handleGoBack}>
-          Back
-        </button>
-      </div>
-    );
-  }
-
-  const logoUrl = brand.logo ? getImageUrl(brand.logo) : '';
-
   return (
     <div className="brand-info-page">
-      <Header />
+      <PageTab title={brand?.brand ?? 'Brand'}>
+        <Header />
 
-      <button className="backBtn" onClick={handleGoBack}>
-        Back
-      </button>
+        <main className="brand-info">
+          <button type="button" className="brandBackBtn" onClick={handleGoBack}>
+            <span aria-hidden="true">←</span> Back to Brands
+          </button>
 
-      <BrandHero brand={brand} logoUrl={logoUrl} />
-
-      <BrandDetailsList brand={brand} />
-
-      {brand.resources && <BrandResourcesList resources={brand.resources} />}
+          {loading ? (
+            <p className="brand-info__status">Loading brand details...</p>
+          ) : error || !brand ? (
+            <p className="brand-info__status">Brand not found or failed to load.</p>
+          ) : (
+            <article className="brand-card">
+              <BrandHero brand={brand} />
+              {brand.resources && <BrandResourcesList resources={brand.resources} />}
+            </article>
+          )}
+        </main>
+      </PageTab>
     </div>
   );
 }

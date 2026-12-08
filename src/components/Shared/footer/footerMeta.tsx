@@ -9,9 +9,13 @@ export default function FooterMeta() {
       <span className="Footer__fineprint">© {YEAR} Asphalt Legends Tracker</span>
       <span className="Footer__fineprint">Unofficial fan project</span>
       <span className="Footer__fineprint">Not affiliated with Gameloft</span>
-      <NavLink to="/qrcode" className={getFooterLinkClass}>
-        Digital Card
-      </NavLink>
+
+      {/* Phones only (hidden on tablets/desktop by footerMeta.scss) */}
+      <span className="Footer__qr">
+        <NavLink to="/qrcode" className={getFooterLinkClass}>
+          Digital Card
+        </NavLink>
+      </span>
     </div>
   );
 }

@@ -14,8 +14,9 @@
   box-shadow: $quick-list-drop-shadow, $quick-list-inner-highlight;
   color: $quick-list-text-color;
 
+  /* Phones: sits just under the map (was 8rem, which left a big gap) */
   @include phone-portrait {
-    margin-top: 8rem;
+    margin-top: 1rem;
     width: 86%;
   }
 }

@@ -1,0 +1,78 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Brand logo area (Brands list and brand pages)
+   Frosted glass: semi-transparent so it suits the purple theme
+   and works with or without transparent logo files.
+   Initials show when a logo is missing or fails to load.
+   overflow: hidden keeps scaled logos (logoOverrides) inside.
+   If one logo still needs a solid backing, add it in
+   logoOverrides.scss, e.g.:
+   [data-slug='brand-slug'] { background: rgba(255, 255, 255, 0.85); }
+   ============================== */
+.brand-logo-plate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  /* Brands list tile: full width of the tile */
+  &--tile {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 6%;
+    border-bottom: 1px solid rgba($color-gold-glow, 0.2);
+  }
+
+  /* Brand page header */
+  &--large {
+    flex-shrink: 0;
+    inline-size: 12rem;
+    block-size: 12rem;
+    padding: 0.75rem;
+    border: 1px solid rgba($color-gold-glow, 0.25);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 4px 14px rgba(0, 0, 0, 0.4);
+
+    @include maxw($cellphone-portrait) {
+      inline-size: 9rem;
+      block-size: 9rem;
+    }
+  }
+
+  &__initials {
+    color: $color-gold-glow;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+
+  &--large &__initials {
+    font-size: 3.2rem;
+  }
+}
+
+/* Faint light outline helps dark logos; soft shadow helps light ones */
+.brand-list-logo {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 1px rgba(255, 255, 255, 0.55))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
