@@ -1,0 +1,44 @@
+@use '@scss/globals/index' as *;
+
+// =============================
+// One Row of Cars per Level
+// =============================
+.glLevel__cars {
+  --gl-card: 14rem;
+  --gl-gap: 1.25rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gl-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    flex: 0 1 var(--gl-card);
+    min-width: 0;
+  }
+
+  @include desktop-1080p-up {
+    --gl-card: 20rem;
+  }
+
+  @include desktop-1440p-up {
+    --gl-card: 24rem;
+    --gl-gap: 1.5rem;
+  }
+
+  @include maxw($tablet-landscape) {
+    --gl-card: calc(50% - var(--gl-gap) / 2);
+  }
+
+  @include maxw($cellphone-portrait) {
+    --gl-gap: 0.75rem;
+  }
+
+  @include phone-landscape-short {
+    --gl-gap: 0.75rem;
+    --gl-card: calc(25% - var(--gl-gap) * 3 / 4);
+  }
+}

@@ -1,0 +1,85 @@
+@use '@scss/globals/index' as *;
+
+// =============================
+// Your Garage Level Card
+// =============================
+.glTracker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border-radius: 14px;
+  background: $panel-gradient;
+  color: $color-white;
+
+  @include panel-halo(14px, 2px);
+
+  @include phone-landscape-short {
+    gap: 0.6rem;
+    padding: 0.8rem 1rem 0.9rem;
+  }
+}
+
+.glTracker__fold {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glTracker__title {
+  display: block;
+  margin: 0;
+  color: $gold-accent;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+
+  @include phone-landscape-short {
+    cursor: pointer;
+
+    &::after {
+      content: ' ▾';
+    }
+  }
+}
+
+// =============================
+// Body (folded on landscape phones)
+// =============================
+.glTracker__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  @include phone-landscape-short {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.glTracker__fold:checked ~ .glTracker__body {
+  @include phone-landscape-short {
+    display: grid;
+  }
+}
+
+.glTracker__fold:checked + .glTracker__title {
+  @include phone-landscape-short {
+    &::after {
+      content: ' ▴';
+    }
+  }
+}
+
+.glTracker__remaining {
+  margin: 0;
+  font-size: 1.05rem;
+  text-align: center;
+
+  strong {
+    color: $gold-accent;
+  }
+}
