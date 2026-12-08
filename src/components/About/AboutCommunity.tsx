@@ -28,6 +28,15 @@ export default function AboutCommunity() {
           before it is applied, so the dataset stays a single, consistent source of truth.
         </p>
       </div>
+
+      <div className="aboutSection">
+        <h2>Credits</h2>
+        <p>
+          To respect privacy, individual usernames from Reddit, Discord, or gamer tags are not
+          displayed unless someone asks for credit. To be credited publicly, request it through the{' '}
+          <Link to="/feedback">Feedback</Link> page.
+        </p>
+      </div>
     </section>
   );
 }

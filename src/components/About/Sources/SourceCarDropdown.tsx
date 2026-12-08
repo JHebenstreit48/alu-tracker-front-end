@@ -1,9 +1,7 @@
 import { useState, useRef } from "react";
-import { useSourceCars } from "@/hooks/sources/useSourceCars";
-import SourceCarDropdown from "./SourceCarDropdown";
+import { useSourceCars } from "@/hooks/About/sources/useSourceCars";
+import SourceCarDropdown from "@/components/About/Sources/SourceCarDropdown";
 import type { Car } from "@/types/shared/car";
-
-import "@/scss/shared/sources.scss";
 
 type Props = {
   label: string;
@@ -41,7 +39,10 @@ export default function SourcePill({ label, count, cars, onOpenChange }: Props) 
       {open && (
         <SourceCarDropdown
           cars={matchedCars}
-          onClose={() => { setOpen(false); onOpenChange?.(false); }}
+          onClose={() => {
+            setOpen(false);
+            onOpenChange?.(false);
+          }}
           anchorRef={buttonRef}
         />
       )}

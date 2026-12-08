@@ -1,0 +1,29 @@
+@use '@scss/globals/index' as *;
+
+// =============================
+// Back Button
+// =============================
+.BackButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1rem auto 0 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba($gold-accent, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+  color: $color-white;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba($gold-accent, 0.55);
+    box-shadow: 0 0 8px 2px rgba($gold-accent, 0.18);
+    outline: none;
+  }
+}

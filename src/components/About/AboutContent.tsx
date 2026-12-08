@@ -16,8 +16,9 @@ export default function AboutContent() {
           and pair it with tools that help players track and plan their garage progress.
         </p>
         <p>
-          Every value is cross-checked before it is added. See <Link to="/sources">Sources</Link>{' '}
-          for where the data comes from and how it is reviewed.
+          Every value is cross-checked before it is added. See{' '}
+          <Link to="/about/sources">Sources</Link> for where the data comes from and how it is
+          reviewed.
         </p>
       </div>
 

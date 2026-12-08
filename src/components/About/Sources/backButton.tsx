@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-import "@/scss/shared/sources.scss";
+import "@/scss/shared/backButton.scss";
 
 export default function BackButton() {
   const navigate = useNavigate();

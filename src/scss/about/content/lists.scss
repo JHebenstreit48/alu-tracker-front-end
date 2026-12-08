@@ -1,8 +1,10 @@
 @use 'sass:color';
 @use '@scss/globals/index' as *;
-@use '../base/index' as *;
 
-.aboutSection ul:not(.platformList) {
+// =============================
+// Plain Bulleted Lists
+// =============================
+.aboutSection ul:not([class]) {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -28,8 +30,8 @@
     content: '•';
     flex: 0 0 auto;
     line-height: 1.65;
-    color: color.scale($gold, $lightness: 5%);
-    text-shadow: 0 0 10px rgba($gold, 0.18);
+    color: color.scale($gold-accent, $lightness: 5%);
+    text-shadow: 0 0 10px rgba($gold-accent, 0.18);
   }
 
   @include maxw($cellphone-portrait) {

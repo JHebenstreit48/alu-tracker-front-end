@@ -5,8 +5,8 @@ import { carsAdapter } from "@/lib/Firebase/carsAdapter";
 import type { Car } from "@/types/shared/car";
 
 import Header from "@/components/Shared/header/Header";  // ← add this
-import BackButton from "@/components/Sources/BackButton";
-import SourcePill from "@/components/Sources/SourcePill";
+import BackButton from "@/components/About/Sources/backButton";
+import SourcePill from "@/components/About/Sources/SourcePill";
 
 import "@/scss/shared/sources.scss";
 

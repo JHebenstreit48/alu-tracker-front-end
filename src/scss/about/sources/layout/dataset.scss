@@ -1,0 +1,25 @@
+@use '@scss/globals/index' as *;
+
+// =============================
+// Detected in Dataset
+// =============================
+.aboutSection.SourcesPage__dataset {
+  max-width: none;
+  transition: padding-bottom 0.2s ease;
+}
+
+.aboutSection.SourcesPage__dataset--expanded {
+  padding-bottom: 20rem;
+}
+
+.SourcesPage__notice {
+  max-width: 70ch;
+  margin: 0.75rem auto 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.32);
+  box-shadow: 0 0 0 1px rgba($gold-accent, 0.12) inset;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0.95;
+}
