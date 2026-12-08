@@ -1,7 +1,37 @@
 @use '@scss/globals/index' as *;
 
-.brand-details {
-  margin: 1.5rem 0;
-  font-size: $brand-details-font-size;
-  max-width: $brand-details-max-width;
+/* ==============================
+   Brand facts (Country, Established, HQ, Market)
+   ============================== */
+.brand-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+
+  @include maxw($tablet-portrait) {
+    justify-content: center;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid rgba($color-gold-glow, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  dt {
+    color: $color-gold-glow;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    color: $color-white;
+    font-size: 1.05rem;
+  }
 }

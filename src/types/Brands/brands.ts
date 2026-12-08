@@ -19,3 +19,6 @@ export type Brand = {
 };
 
 export type GroupedBrands = Record<string, Record<string, Brand[]>>;
+
+/* Brands grouped by first letter: { A: [...], B: [...] } */
+export type BrandsByLetter = Record<string, Brand[]>;

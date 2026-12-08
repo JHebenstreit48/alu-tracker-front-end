@@ -1,3 +1,63 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   "Learn more" links
+   ============================== */
 .brand-resources {
-  margin-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &__title {
+    margin: 0;
+    color: $color-white;
+    font-size: 1.2rem;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid rgba($color-gold-glow, 0.6);
+    border-radius: 12px;
+    background: rgba($color-gold-glow, 0.06);
+    color: $color-gold-glow;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba($color-gold-glow, 0.16);
+      color: $color-white;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-gold-glow;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Screen-reader-only text */
+  &__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }

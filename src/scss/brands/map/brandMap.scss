@@ -10,10 +10,15 @@
 .map-container {
   position: relative;
   width: 100%;
-  height: 600px;
+  height: 480px;
   border-radius: $card-radius;
   box-shadow: $shadow-map-container;
   overflow: hidden;
+
+  /* Phones and tablet portrait keep the original height for now */
+  @include maxw($tablet-portrait) {
+    height: 600px;
+  }
 
   .mapboxgl-map {
     position: absolute;

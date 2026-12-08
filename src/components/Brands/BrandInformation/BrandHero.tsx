@@ -1,24 +1,22 @@
+import BrandLogo from '@/components/Brands/Shared/BrandLogo';
+import BrandDetailsList from '@/components/Brands/BrandInformation/BrandDetailsList';
 import type { Brand } from '@/types/Brands';
 
 interface BrandHeroProps {
   brand: Brand;
-  logoUrl: string;
 }
 
-export default function BrandHero({ brand, logoUrl }: BrandHeroProps) {
+export default function BrandHero({ brand }: BrandHeroProps) {
   return (
     <>
-      <h1 className="brand-name">{brand.brand}</h1>
+      <header className="brand-card__header">
+        <BrandLogo logo={brand.logo} name={brand.brand} slug={brand.slug} size="large" />
 
-      {logoUrl && (
-        <img
-          src={logoUrl}
-          alt={`${brand.brand} logo`}
-          className="brand-logo"
-          data-slug={brand.slug}
-          loading="lazy"
-        />
-      )}
+        <div className="brand-card__title">
+          <h1 className="brand-name">{brand.brand}</h1>
+          <BrandDetailsList brand={brand} />
+        </div>
+      </header>
 
       <p className="brand-description">{brand.description}</p>
     </>

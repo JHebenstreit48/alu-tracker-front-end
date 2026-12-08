@@ -1,3 +1,5 @@
+/* Per-brand logo adjustments. The logo is clipped to its plate,
+   so a scale can't spill over the brand name. */
 [data-slug='devel'] .brand-list-logo {
-  transform: scale(2);
+  transform: scale(1.6);
 }

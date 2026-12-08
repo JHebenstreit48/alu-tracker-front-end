@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 
 import type { Brand } from '@/types/Brands';
-import { groupBrandsByCountryAndLetter } from '@/utils/brands/brandsByCountryAndLetter';
+import { groupBrandsByLetter } from '@/utils/brands/brandsByLetter';
 import { filterBrands } from '@/utils/brands/filterBrands';
 import { getAvailableCountries, getAvailableLetters } from '@/utils/brands/getAvailableFilters';
 
@@ -26,7 +26,7 @@ export default function BrandQuickList({ manufacturers }: BrandQuickListProps) {
     [manufacturers, country, search]
   );
 
-  const grouped = useMemo(() => groupBrandsByCountryAndLetter(filtered), [filtered]);
+  const grouped = useMemo(() => groupBrandsByLetter(filtered), [filtered]);
 
   const handleLetterJump = (targetLetter: string) => {
     if (!targetLetter) return;
