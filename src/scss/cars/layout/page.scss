@@ -1,22 +1,19 @@
 @use '@scss/globals/index' as *;
 
-/* ==============================
-   Cars Page Layout
-   ============================== */
+// =============================
+// Cars Page Layout
+// =============================
 .cars {
   min-height: 75vh;
   padding-bottom: 4rem;
 }
 
-/* ==============================
-   Desktop grid:
-   [ Account Progress ] [ toolbar ]
-   [ Car Filters      ] [ cards panel ]
-   [ Obtain Method    ] [ cards panel ]
-                        [ pagination  ]
-   The cards panel stretches to the filter column's height.
-   ============================== */
+// =============================
+// Desktop Grid (sidebar + cards)
+// =============================
 .carsLayout {
+  --layout-gap: 1.25rem;
+
   display: grid;
   grid-template-columns: 22rem minmax(0, 1fr);
   grid-template-rows: auto auto auto 1fr auto;
@@ -28,18 +25,20 @@
     '.       pagination';
   align-items: start;
   column-gap: 2rem;
-  row-gap: 1.25rem;
-  inline-size: calc(100% - 3rem);
-  max-inline-size: 120rem;
+  row-gap: 0;
+  width: calc(100% - 3rem);
+  max-width: 120rem;
   margin: 1.5rem auto 0;
 
   > .trackerSummaryLink {
     grid-area: account;
     align-self: center;
+    margin-bottom: var(--layout-gap);
   }
 
   > .carFilters {
     grid-area: filters;
+    margin-bottom: var(--layout-gap);
   }
 
   > .obtainMethodFilters {
@@ -49,6 +48,7 @@
   > .carsToolbar {
     grid-area: toolbar;
     align-self: center;
+    margin-bottom: var(--layout-gap);
   }
 
   > .carGrid {
@@ -58,25 +58,27 @@
 
   > .carsPaginationBottom {
     grid-area: pagination;
+    margin-top: var(--layout-gap);
   }
 
-  /* 27" 4K (150% scaling) */
+  // 27" 4K (150% scaling)
   @include desktop-1440p-up {
+    --layout-gap: 1.5rem;
+
     grid-template-columns: 26rem minmax(0, 1fr);
     column-gap: 2.5rem;
-    row-gap: 1.5rem;
-    inline-size: calc(100% - 5rem);
-    max-inline-size: 160rem;
+    width: calc(100% - 5rem);
+    max-width: 160rem;
     margin-top: 2rem;
   }
 
-  /* Laptops */
+  // Laptops
   @include maxw($small-laptop-max) {
     grid-template-columns: 20rem minmax(0, 1fr);
     column-gap: 1.5rem;
   }
 
-  /* Tablets and phones: everything stacks */
+  // Tablets and phones: everything stacks
   @include maxw($tablet-landscape) {
     grid-template-columns: 1fr;
     grid-template-rows: repeat(6, auto);
@@ -87,7 +89,11 @@
       'toolbar'
       'cards'
       'pagination';
-    max-inline-size: 46rem;
+    max-width: 46rem;
+
+    > .obtainMethodFilters {
+      margin-bottom: var(--layout-gap);
+    }
 
     > .carGrid {
       align-self: start;
@@ -95,8 +101,9 @@
   }
 
   @include maxw($cellphone-portrait) {
-    inline-size: calc(100% - 1.5rem);
-    row-gap: 1rem;
+    --layout-gap: 1rem;
+
+    width: calc(100% - 1.5rem);
     margin-top: 1rem;
   }
 }

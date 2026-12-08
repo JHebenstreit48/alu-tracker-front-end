@@ -21,7 +21,7 @@
         #0f0f10;
       color: #eee;
       transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.05s ease;
-      margin-inline: auto;
+      margin: 0 auto;
 
       &:hover { border-color: rgba($color-gold-glow, 0.45); }
 
@@ -51,7 +51,11 @@
     overflow-y: auto;
   }
 
-  .starFilter  { grid-area: star; }
+  .starFilter {
+    grid-area: star;
+    grid-column: 1 / -1;
+  }
+
   .classFilter { grid-area: class; }
   .rarityFilter { grid-area: rarity; }
   .brandFilter  { grid-area: brand; }
@@ -60,8 +64,6 @@
     grid-area: country;
     select { width: var(--ctrl-w); }
   }
-
-  .pageSizeFilter { grid-area: pageSize; }
 
   .rarityFilter select {
     option {

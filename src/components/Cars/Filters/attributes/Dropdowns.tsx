@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { DropdownsProps } from '@/types/Cars/Filters/DropdownsProps';
 import type { PageSizeProps } from '@/types/Cars/Filters/pageSizeProps';
-import PageSizeFilter from '@/components/Cars/Filters/selects/pageSizeFilter';
 
 const renderStars = (count: number) => '★'.repeat(count);
 
@@ -11,42 +10,31 @@ export default function Dropdowns({
   onRarityChange,
   onBrandChange,
   onCountryChange,
-  onPageSizeChange,
   selectedStars,
   selectedClass,
   selectedRarity,
   selectedBrand,
   selectedCountry,
-  carsPerPage,
   availableStars,
   availableBrands,
   availableCountries,
 }: DropdownsProps & PageSizeProps) {
-  // 🔠 Defensive, stable sorting for brands
+  // Stable, case-insensitive sorting
   const sortedBrands = useMemo(
     () =>
       [...availableBrands]
         .filter(Boolean)
         .map((b) => b.trim())
-        .sort((a, b) =>
-          a.localeCompare(b, undefined, {
-            sensitivity: 'base', // ignore case / accents
-          })
-        ),
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' })),
     [availableBrands]
   );
 
-  // 🔠 Same idea for countries (optional but nice)
   const sortedCountries = useMemo(
     () =>
       [...availableCountries]
         .filter(Boolean)
         .map((c) => c.trim())
-        .sort((a, b) =>
-          a.localeCompare(b, undefined, {
-            sensitivity: 'base',
-          })
-        ),
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' })),
     [availableCountries]
   );
 
@@ -54,11 +42,7 @@ export default function Dropdowns({
     <>
       <label className="DropdownLabel starFilter">
         Max Star Rank:
-        <select
-          className="starRanks"
-          value={selectedStars ?? 'All'}
-          onChange={onStarsChange}
-        >
+        <select className="starRanks" value={selectedStars ?? 'All'} onChange={onStarsChange}>
           <option value="All">All Stars</option>
           {availableStars.map((star) => (
             <option key={star} value={star}>
@@ -70,11 +54,7 @@ export default function Dropdowns({
 
       <label className="DropdownLabel classFilter">
         Class:
-        <select
-          className="classSelect"
-          value={selectedClass}
-          onChange={onClassChange}
-        >
+        <select className="classSelect" value={selectedClass} onChange={onClassChange}>
           <option value="All Classes">All Classes</option>
           {['D', 'C', 'B', 'A', 'S'].map((cls) => (
             <option key={cls} value={cls}>
@@ -100,9 +80,7 @@ export default function Dropdowns({
                   ? 'optionUncommon'
                   : rarity === 'Rare'
                   ? 'optionRare'
-                  : rarity === 'Epic'
-                  ? 'optionEpic'
-                  : ''
+                  : 'optionEpic'
               }
             >
               {rarity}
@@ -113,11 +91,7 @@ export default function Dropdowns({
 
       <label className="DropdownLabel brandFilter">
         Brand:
-        <select
-          className="scrollableDropdown"
-          value={selectedBrand || ''}
-          onChange={onBrandChange}
-        >
+        <select className="scrollableDropdown" value={selectedBrand || ''} onChange={onBrandChange}>
           <option value="">All Brands</option>
           {sortedBrands.map((brand) => (
             <option key={brand} value={brand}>
@@ -129,10 +103,7 @@ export default function Dropdowns({
 
       <label className="DropdownLabel countryFilter">
         Country:
-        <select
-          value={selectedCountry || ''}
-          onChange={onCountryChange}
-        >
+        <select value={selectedCountry || ''} onChange={onCountryChange}>
           <option value="">All Countries</option>
           {sortedCountries.map((country) => (
             <option key={country} value={country}>
@@ -141,8 +112,6 @@ export default function Dropdowns({
           ))}
         </select>
       </label>
-
-      <PageSizeFilter carsPerPage={carsPerPage} onPageSizeChange={onPageSizeChange} />
     </>
   );
 }
