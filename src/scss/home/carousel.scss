@@ -3,11 +3,11 @@
 
 /* ====================================
    Carousel Shell
+   (width and placement come from .home-layout)
    ==================================== */
 #asphalt-carousel-slides {
   position: relative;
-  max-inline-size: 90rem;
-  margin: 0 auto 2.25rem;
+  inline-size: 100%;
 
   border: 2px solid rgba($gold, 0.15);
   border-radius: 16px;
@@ -17,38 +17,18 @@
   background-color: #000;
   overflow: hidden;
 
-  @include maxw($tablet-portrait) {
-    max-inline-size: 38rem;
-  }
   @include maxw($cellphone-portrait) {
-    width: calc(100% - 2rem);
-    max-inline-size: 23rem;
     border-width: 1px;
     border-radius: 8px;
     box-shadow:
       0 0 8px 2px rgba($gold, 0.3),
       0 4px 16px rgba(0, 0, 0, 0.5);
   }
-  @include phone-landscape-short {
-    width: calc(100% - 2rem);
-    max-inline-size: 38rem;
-  }
 
   .carousel-inner {
     border-radius: inherit;
     overflow: hidden;
-    min-block-size: 37rem;
     background-color: #000;
-
-    @include maxw($tablet-portrait) {
-      min-block-size: 19rem;
-    }
-    @include maxw($cellphone-portrait) {
-      min-block-size: 9.16rem;
-    }
-    @include phone-landscape-short {
-      min-block-size: 15.5rem;
-    }
   }
 
   .carousel-track {
@@ -59,21 +39,17 @@
 
   .carousel-item {
     flex: 0 0 100%;
-    min-block-size: 37rem;
-    block-size: 37rem;
     position: relative;
+    aspect-ratio: 1436 / 592;
 
-    @include maxw($tablet-portrait) {
-      min-block-size: 19rem;
-      block-size: 19rem;
+    /* 24" monitor */
+    @include desktop-1080p-up {
+      aspect-ratio: 2.2 / 1;
     }
-    @include maxw($cellphone-portrait) {
-      min-block-size: 9.16rem;
-      block-size: 9.16rem;
-    }
-    @include phone-landscape-short {
-      min-block-size: 15.5rem;
-      block-size: 15.5rem;
+
+    /* 27" 4K monitor */
+    @include desktop-1440p-up {
+      aspect-ratio: 2 / 1;
     }
 
     > .carousel-image-box {
