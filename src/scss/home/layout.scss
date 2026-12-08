@@ -5,20 +5,36 @@
    Home page body
    Centers the content between header and footer
    so leftover space is split evenly above and below.
-   9.5rem ≈ header + footer height; adjust if needed.
+   9.5rem ≈ desktop header + footer height.
+   13.5rem ≈ phone header + footer height (footer wraps on phones).
+   Phone landscape: starts under the header (fits without scrolling).
    ==================================== */
 .home-body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-block-size: calc(100dvh - 9.5rem);
+  min-height: calc(100dvh - 9.5rem);
+
+  @include maxw($cellphone-portrait) {
+    justify-content: center;
+    min-height: calc(100dvh - 13.5rem);
+    padding: 1rem 0;
+  }
+
+  @include phone-landscape-short {
+    justify-content: flex-start;
+    min-height: auto;
+    padding: 0.75rem 0;
+  }
 }
 
 /* ====================================
    Home Layout
    Desktop: quick start | carousel | what's new
-   Laptop/tablet: carousel on top, panels below
-   Phone: everything stacked
+   Laptop/tablet: carousel on top, panels side by side below
+   Phone portrait: what's new | carousel | quick start (stacked)
+   Phone landscape: small quick start | carousel | small what's new
+   (side panels match the carousel's height)
    ==================================== */
 .home-layout {
   display: grid;
@@ -26,8 +42,8 @@
   grid-template-areas: 'quick carousel news';
   align-items: stretch;
   gap: 1.75rem;
-  inline-size: calc(100% - 3rem);
-  max-inline-size: 112rem;
+  width: calc(100% - 3rem);
+  max-width: 112rem;
   margin: 1.5rem auto;
 
   > #asphalt-carousel-slides {
@@ -47,53 +63,62 @@
   @include desktop-1080p-up {
     grid-template-columns: 19rem minmax(0, 1fr) 19rem;
     gap: 2rem;
-    inline-size: calc(100% - 4rem);
-    max-inline-size: 120rem;
+    width: calc(100% - 4rem);
+    max-width: 120rem;
   }
 
   /* 27" 4K at 150% scaling (reports 2560 wide) */
   @include desktop-1440p-up {
     grid-template-columns: 24rem minmax(0, 1fr) 24rem;
     gap: 2.5rem;
-    inline-size: calc(100% - 5rem);
-    max-inline-size: 160rem;
-    margin-block: 2rem;
+    width: calc(100% - 5rem);
+    max-width: 160rem;
+    margin: 2rem auto;
   }
 
   /* 4K at 100% scaling (reports 3840 wide) */
   @include desktop-4k-up {
     grid-template-columns: 32rem minmax(0, 1fr) 32rem;
     gap: 3rem;
-    max-inline-size: 230rem;
+    max-width: 230rem;
   }
 
+  /* Laptops and tablets: carousel on top, panels side by side */
   @include maxw($medium-laptop-max) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       'carousel carousel'
       'quick news';
-    max-inline-size: 64rem;
+    max-width: 64rem;
   }
 
   @include maxw($tablet-portrait) {
+    gap: 1.25rem;
+    max-width: 40rem;
+  }
+
+  /* Phone portrait: what's new on top, quick start under the carousel */
+  @include maxw($cellphone-portrait) {
     grid-template-columns: 1fr;
     grid-template-areas:
+      'news'
       'carousel'
-      'quick'
-      'news';
-    max-inline-size: 38rem;
+      'quick';
+    gap: 0.9rem;
+    width: calc(100% - 1.5rem);
+    max-width: none;
+    margin: 0 auto 0.9rem;
   }
 
-  @include maxw($cellphone-portrait) {
-    inline-size: calc(100% - 2rem);
-    max-inline-size: 23rem;
-    gap: 1.25rem;
-    margin-block: 1rem;
-  }
-
+  /* Phone landscape: small panels on both sides, same height as the carousel */
   @include phone-landscape-short {
-    max-inline-size: 38rem;
-    margin-block: 1rem;
+    grid-template-columns: 11rem minmax(0, 1fr) 11rem;
+    grid-template-areas: 'quick carousel news';
+    align-items: stretch;
+    gap: 0.9rem;
+    width: calc(100% - 2rem);
+    max-width: none;
+    margin: 0 auto 0.6rem;
   }
 }
 
@@ -104,8 +129,8 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  inline-size: fit-content;
-  max-inline-size: calc(100% - 3rem);
+  width: fit-content;
+  max-width: calc(100% - 3rem);
   margin: 0.5rem auto 2rem;
   padding: 0.75rem 1.4rem 0.75rem 0.75rem;
 
@@ -129,6 +154,16 @@
       padding: 0.35rem 1rem;
       font-size: 1.25rem;
     }
+
+    @include maxw($cellphone-portrait) {
+      padding: 0.15rem 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    @include phone-landscape-short {
+      padding: 0.15rem 0.6rem;
+      font-size: 0.95rem;
+    }
   }
 
   &__text {
@@ -149,6 +184,12 @@
 
     @include maxw($cellphone-portrait) {
       font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    @include phone-landscape-short {
+      font-size: 1rem;
+      line-height: 1.35;
     }
   }
 
@@ -157,16 +198,29 @@
     padding: 0.9rem 1.75rem 0.9rem 0.9rem;
   }
 
+  /* Text wraps to two lines here: rounded box instead of a pill */
   @include maxw($tablet-portrait) {
     border-radius: 16px;
   }
 
+  /* Phone portrait: badge beside the text, full width, compact */
   @include maxw($cellphone-portrait) {
-    flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
-    max-inline-size: 23rem;
-    inline-size: calc(100% - 2rem);
-    padding: 0.85rem 1rem;
+    gap: 0.6rem;
+    width: calc(100% - 1.5rem);
+    max-width: none;
+    margin: 0 auto;
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+  }
+
+  /* Phone landscape: full screen width under the carousel */
+  @include phone-landscape-short {
+    gap: 0.75rem;
+    width: calc(100% - 2rem);
+    max-width: none;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
   }
 }
