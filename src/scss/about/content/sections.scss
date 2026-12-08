@@ -1,29 +1,31 @@
 @use 'sass:color';
 @use '@scss/globals/index' as *;
-@use '../base/index' as *;
 
+// =============================
+// Sections
+// =============================
 .aboutSection {
-  max-width: 52rem;
+  max-width: $info-section-max-width;
   margin: 0 auto;
 
   & + & {
-    margin-top: clamp(1.1rem, 2vw, 1.8rem);
-    padding-top: clamp(1.1rem, 2vw, 1.8rem);
-    border-top: 1px solid rgba($gold, 0.12);
+    margin-top: $info-section-gap;
+    padding-top: $info-section-gap;
+    border-top: 1px solid rgba($gold-accent, 0.12);
   }
 
   h2 {
     margin: 0 0 0.65rem 0;
-    font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+    font-size: $info-heading-size;
     line-height: 1.25;
     color: $color-white;
-    text-shadow: 0 0 10px rgba($gold, 0.18);
+    text-shadow: 0 0 10px rgba($gold-accent, 0.18);
   }
 
   p {
     margin: 0;
-    font-size: clamp(1.05rem, 1.35vw, 1.2rem);
-    line-height: 1.65;
+    font-size: $info-text-size;
+    line-height: $info-text-line-height;
     letter-spacing: 0.1px;
 
     & + p {
@@ -32,17 +34,17 @@
   }
 
   strong {
-    color: color.scale($gold, $lightness: 10%);
-    text-shadow: 0 0 10px rgba($gold, 0.2);
+    color: color.scale($gold-accent, $lightness: 10%);
+    text-shadow: 0 0 10px rgba($gold-accent, 0.2);
   }
 
   a {
-    color: $gold;
+    color: $gold-accent;
     text-decoration: underline;
     text-underline-offset: 3px;
 
     &:hover {
-      color: color.scale($gold, $lightness: 15%);
+      color: color.scale($gold-accent, $lightness: 15%);
     }
   }
 
@@ -52,6 +54,6 @@
   }
 
   @include desktop-1440p-up {
-    max-width: 62rem;
+    max-width: $info-section-max-width-xl;
   }
 }

@@ -1,0 +1,53 @@
+@use 'sass:color';
+@use '@scss/globals/index' as *;
+
+// =============================
+// Sections
+// =============================
+.privacySection {
+  max-width: $info-section-max-width;
+  margin: 0 auto;
+
+  & + & {
+    margin-top: $info-section-gap;
+    padding-top: $info-section-gap;
+    border-top: 1px solid rgba($gold-accent, 0.12);
+  }
+
+  h2 {
+    margin: 0 0 0.65rem 0;
+    font-size: $info-heading-size;
+    line-height: 1.25;
+    color: $color-white;
+    text-shadow: 0 0 10px rgba($gold-accent, 0.18);
+  }
+
+  p {
+    margin: 0;
+    font-size: $info-text-size;
+    line-height: $info-text-line-height;
+    letter-spacing: 0.1px;
+
+    & + p {
+      margin-top: 0.85rem;
+    }
+  }
+
+  a {
+    color: $gold-accent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: color.scale($gold-accent, $lightness: 15%);
+    }
+  }
+
+  @include desktop-1440p-up {
+    max-width: $info-section-max-width-xl;
+  }
+}
+
+.privacyUpdated {
+  opacity: 0.8;
+}

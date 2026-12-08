@@ -9,6 +9,7 @@ export const FOOTER_LINKS: FooterLinkItem[] = [
   },
   { label: "Feedback", to: "/feedback" },
   { label: "About", to: "/about" },
+  { label: "Privacy Policy", to: "/privacy" },
   { label: "Submit Car Data", to: "/car-data-submission" },
 ];
 

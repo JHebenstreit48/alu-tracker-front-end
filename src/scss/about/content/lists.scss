@@ -9,8 +9,8 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  width: min(40rem, 100%);
-  margin: 0.75rem auto 0;
+  width: min($info-list-max-width, 100%);
+  margin: 0.75rem auto;
   padding: 0;
   list-style: none;
 
@@ -21,15 +21,15 @@
     gap: 0.75rem;
     width: 100%;
     margin: 0;
-    font-size: clamp(1.05rem, 1.35vw, 1.2rem);
-    line-height: 1.65;
+    font-size: $info-text-size;
+    line-height: $info-text-line-height;
     text-align: left;
   }
 
   li::before {
     content: '•';
     flex: 0 0 auto;
-    line-height: 1.65;
+    line-height: $info-text-line-height;
     color: color.scale($gold-accent, $lightness: 5%);
     text-shadow: 0 0 10px rgba($gold-accent, 0.18);
   }

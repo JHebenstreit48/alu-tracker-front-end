@@ -9,6 +9,7 @@ const LegendStorePrices = lazy(() => import('@/pages/MainPages/LegendStore/Legen
 const CarLab = lazy(() => import('@/pages/MainPages/carLab/CarLab'));
 const Feedback = lazy(() => import('@/pages/MainPages/Feedback/Feedback'));
 const QRCodePage = lazy(() => import('@/pages/Subpages/Miscellaneous/qrCode'));
+const PrivacyPolicy = lazy(() => import('@/pages/Subpages/Miscellaneous/PrivacyPolicy'));
 
 export const mainRoutes = [
   { index: true as const, element: <Home /> },
@@ -20,4 +21,5 @@ export const mainRoutes = [
   { path: '/car-lab', element: <CarLab /> },
   { path: '/feedback', element: <Feedback /> },
   { path: '/qrcode', element: <QRCodePage /> },
+  { path: '/privacy', element: <PrivacyPolicy /> },
 ];

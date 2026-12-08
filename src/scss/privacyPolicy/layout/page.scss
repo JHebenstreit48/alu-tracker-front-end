@@ -1,0 +1,56 @@
+@use '@scss/globals/index' as *;
+
+// =============================
+// Page Card
+// =============================
+.privacyPage {
+  position: relative;
+  box-sizing: border-box;
+  max-width: $info-card-max-width;
+  margin: 2.5rem auto 5rem;
+  padding: $info-card-padding;
+  text-align: center;
+  background: $panel-gradient;
+  color: $color-white;
+
+  @include panel-halo(16px, 2px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($gold-accent, 0.25) 30%,
+      rgba($gold-accent, 0.25) 70%,
+      transparent
+    );
+  }
+
+  @include maxw($tablet-portrait) {
+    width: calc(100% - 2rem);
+    padding: 1.25rem;
+  }
+
+  @include maxw($cellphone-portrait) {
+    max-width: 23rem;
+    margin: 1.25rem auto 3rem;
+    padding: 1rem;
+  }
+
+  @include phone-landscape-short {
+    width: calc(100% - 2rem);
+    max-width: 40rem;
+    margin: 1rem auto 1.5rem;
+    padding: 1.25rem;
+  }
+
+  @include desktop-1440p-up {
+    max-width: $info-card-max-width-xl;
+  }
+}
