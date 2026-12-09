@@ -1,4 +1,4 @@
-import type { BlueprintCurrency, StoreView } from "@/hooks/LegendStore/useLegendStoreView";
+import type { BlueprintCurrency, StoreView } from '@/hooks/LegendStore/filters/useLegendStoreView';
 
 interface Props {
   view: StoreView;
@@ -16,7 +16,7 @@ export default function StoreViewToggle({ view, currency, onSelectBlueprints, on
         </label>
         <select
           id="blueprintSelect"
-          className={`storeViewSelect ${view === "blueprints" ? "active" : ""}`}
+          className={`storeViewSelect ${view === 'blueprints' ? 'active' : ''}`}
           value={currency}
           onClick={() => onSelectBlueprints()}
           onChange={(e) => onSelectBlueprints(e.target.value as BlueprintCurrency)}
@@ -26,7 +26,7 @@ export default function StoreViewToggle({ view, currency, onSelectBlueprints, on
         </select>
       </div>
       <button
-        className={`storeViewBtn ${view === "imports" ? "active" : ""}`}
+        className={`storeViewBtn ${view === 'imports' ? 'active' : ''}`}
         onClick={onSelectImports}
       >
         Imports

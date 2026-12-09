@@ -1,41 +1,38 @@
-import { useState } from "react";
-import { useLegendStoreFilters } from "@/hooks/LegendStore/useLegendStoreFilters";
-import { useLegendStoreView } from "@/hooks/LegendStore/useLegendStoreView";
-import Header from "@/components/Shared/header/Header";
-import PageTab from "@/components/Shared/Navigation/PageTab";
-import Filters from "@/components/LegendStore/Filters";
-import Tables from "@/components/LegendStore/Tables";
-import TradeCoinTables from "@/components/LegendStore/TradeCoinTables";
-import ImportTables from "@/components/LegendStore/ImportTables";
-import MobileViewToggle, { type MobileView } from "@/components/LegendStore/MobileViewToggle";
-import StoreViewToggle from "@/components/LegendStore/StoreViewToggle";
-import "@/scss/legendStore/index.scss";
+import { useLegendStoreFilters } from '@/hooks/LegendStore/filters/useLegendStoreFilters';
+import { useLegendStoreView } from '@/hooks/LegendStore/filters/useLegendStoreView';
+import Header from '@/components/Shared/header/Header';
+import PageTab from '@/components/Shared/Navigation/PageTab';
+import FilterBar from '@/components/LegendStore/filters/filterBar';
+import BlueprintResults from '@/components/LegendStore/blueprints/results';
+import TradeCoinResults from '@/components/LegendStore/tradeCoins/results';
+import ImportResults from '@/components/LegendStore/imports/results';
+import '@/scss/legendStore/index.scss';
 
 export default function LegendStorePrices() {
   const { filters, setFilters, reset } = useLegendStoreFilters();
-  const [mobileView, setMobileView] = useState<MobileView>("card");
   const { view, currency, selectBlueprints, selectImports } = useLegendStoreView();
 
   const table =
-    view === "imports" ? (
-      <ImportTables filters={filters} mobileView={mobileView} />
-    ) : currency === "tradeCoins" ? (
-      <TradeCoinTables filters={filters} mobileView={mobileView} />
+    view === 'imports' ? (
+      <ImportResults filters={filters} />
+    ) : currency === 'tradeCoins' ? (
+      <TradeCoinResults filters={filters} />
     ) : (
-      <Tables filters={filters} mobileView={mobileView} />
+      <BlueprintResults filters={filters} />
     );
 
   return (
     <PageTab title="Legend Store Prices">
       <Header />
-      <Filters filters={filters} onChange={setFilters} onReset={reset} />
-      <StoreViewToggle
+      <FilterBar
+        filters={filters}
+        onChange={setFilters}
+        onReset={reset}
         view={view}
         currency={currency}
         onSelectBlueprints={selectBlueprints}
         onSelectImports={selectImports}
       />
-      <MobileViewToggle view={mobileView} onChange={setMobileView} />
       <div className="legendStoreGrid">{table}</div>
     </PageTab>
   );

@@ -10,11 +10,11 @@ interface StoreViewState {
 
 const defaultState: StoreViewState = { view: "blueprints", currency: "credits" };
 
-const LS_KEY = "legendStoreView";
+const STORAGE_KEY = "legendStoreView";
 
 function loadFromStorage(): StoreViewState {
   try {
-    const raw = localStorage.getItem(LS_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultState;
     const parsed = JSON.parse(raw) as Partial<StoreViewState>;
     return {
@@ -30,7 +30,7 @@ export function useLegendStoreView() {
   const [state, setState] = useState<StoreViewState>(loadFromStorage);
 
   useEffect(() => {
-    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }, [state]);
 
   const selectBlueprints = (currency?: BlueprintCurrency) =>

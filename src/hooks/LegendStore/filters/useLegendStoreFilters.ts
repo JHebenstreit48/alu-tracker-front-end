@@ -9,11 +9,11 @@ const defaultFilters: LegendStoreFilters = {
   selectedStarRank: null,
 };
 
-const LS_KEY = "legendStoreFilters";
+const STORAGE_KEY = "legendStoreFilters";
 
 function loadFromStorage(): LegendStoreFilters {
   try {
-    const raw = localStorage.getItem(LS_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultFilters;
     const parsed = JSON.parse(raw) as Partial<LegendStoreFilters>;
     return { ...defaultFilters, ...parsed };
@@ -26,7 +26,7 @@ export function useLegendStoreFilters() {
   const [filters, setFilters] = useState<LegendStoreFilters>(loadFromStorage);
 
   useEffect(() => {
-    localStorage.setItem(LS_KEY, JSON.stringify(filters));
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(filters));
   }, [filters]);
 
   const reset = () => setFilters(defaultFilters);

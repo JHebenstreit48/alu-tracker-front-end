@@ -1,0 +1,86 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+
+// =============================
+// Phone Card Layout
+// =============================
+@mixin card-mode {
+  display: block;
+
+  thead {
+    display: none;
+  }
+
+  tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+
+  .classDividerRow {
+    display: block;
+    grid-column: 1 / -1;
+
+    th {
+      display: block;
+    }
+  }
+
+  tbody tr:not(.classDividerRow) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: 0.25rem;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid $glass-divider;
+  }
+
+  tbody td {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.35rem;
+    font-size: 1.05rem;
+    border: 0 !important;
+
+    &::before {
+      content: attr(data-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: $text-muted;
+      text-shadow: none;
+    }
+
+    // Car name across the top
+    &:first-child {
+      grid-column: 1 / -1;
+      padding-bottom: 0.6rem;
+      font-size: 1.15rem;
+      border-bottom: 1px solid $glass-divider !important;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    // Total across the bottom
+    &[data-label='Total'] {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: space-between;
+      padding-top: 0.6rem;
+      border-top: 1px solid $glass-divider !important;
+    }
+  }
+}
+
+.responsiveTable {
+  @include maxw($cellphone-portrait) {
+    @include card-mode;
+  }
+
+  @include phone-landscape-short {
+    @include card-mode;
+  }
+}

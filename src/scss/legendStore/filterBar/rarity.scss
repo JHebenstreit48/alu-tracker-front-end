@@ -1,0 +1,20 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+
+// =============================
+// Rarity Dropdown
+// =============================
+.lsFilterBar select:has(.optionUncommon) {
+  option {
+    background-color: $color-black;
+    color: $rarity-text-neutral;
+  }
+
+  .optionUncommon { @include rarity-option-on-black($rarity-text-uncommon); }
+  .optionRare     { @include rarity-option-on-black($rarity-text-rare); }
+  .optionEpic     { @include rarity-option-on-black($rarity-text-epic); }
+
+  &:has(option:checked.optionUncommon) { @include rarity-select-outline($rarity-text-uncommon); }
+  &:has(option:checked.optionRare)     { @include rarity-select-outline($rarity-text-rare); }
+  &:has(option:checked.optionEpic)     { @include rarity-select-outline($rarity-text-epic); }
+}

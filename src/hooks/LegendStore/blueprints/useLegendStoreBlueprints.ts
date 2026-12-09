@@ -1,34 +1,37 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { dbTracker } from "@/Firebase/client";
-import type { LegendStoreImport } from "@/types/LegendStore";
+import type { LegendStoreBlueprint } from "@/types/LegendStore";
 
-type FSImport = {
+type FSBlueprint = {
   Class?: string;
   Brand?: string;
   Model?: string;
   GarageLevel?: number;
   StarRank?: number;
   CarRarity?: string;
-  ImportRarity?: string;
-  TradeCoinCost?: number;
-  DailyLimit?: number;
+  BlueprintPrices?: unknown;
 };
 
-export function useLegendStoreImports() {
-  const [items, setItems] = useState<LegendStoreImport[]>([]);
+export function useLegendStoreBlueprints() {
+  const [items, setItems] = useState<LegendStoreBlueprint[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const load = async () => {
       try {
-        const snap = await getDocs(
-          collection(dbTracker, "importTradeCoins")
-        );
+        const snap = await getDocs(collection(dbTracker, "blueprintCredits"));
 
-        const list: LegendStoreImport[] = snap.docs.map((doc) => {
-          const d = doc.data() as FSImport;
+        const list: LegendStoreBlueprint[] = snap.docs.map((doc) => {
+          const d = doc.data() as FSBlueprint;
+
+          const prices = Array.isArray(d.BlueprintPrices)
+            ? d.BlueprintPrices.map((v) => Number(v)).filter((n) =>
+                Number.isFinite(n)
+              )
+            : [];
+
           return {
             Class: String(d.Class || "").trim(),
             Brand: String(d.Brand || "").trim(),
@@ -37,16 +40,14 @@ export function useLegendStoreImports() {
               typeof d.GarageLevel === "number" ? d.GarageLevel : undefined,
             StarRank: Number(d.StarRank || 0),
             CarRarity: String(d.CarRarity || "").trim(),
-            ImportRarity: String(d.ImportRarity || "").trim(),
-            TradeCoinCost: Number(d.TradeCoinCost || 0),
-            DailyLimit: Number(d.DailyLimit || 1),
+            BlueprintPrices: prices,
           };
         });
 
         setItems(list);
       } catch (e) {
-        console.error("[useLegendStoreImports] load failed", e);
-        setError("Failed to load Import data.");
+        console.error("[useLegendStoreBlueprints] load failed", e);
+        setError("Failed to load Legend Store data.");
       } finally {
         setLoading(false);
       }

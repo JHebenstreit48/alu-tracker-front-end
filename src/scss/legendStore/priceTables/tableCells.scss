@@ -1,0 +1,56 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+
+// =============================
+// Rows & Cells
+// =============================
+.responsiveTable tbody {
+  tr {
+    transition: background $transition-fast;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    &:not(:last-child) td {
+      border-bottom: 1px solid $glass-divider;
+    }
+  }
+
+  td {
+    height: 1.8rem;
+    font-size: 1rem;
+    border-right: 1px solid $glass-divider;
+    color: #e8e8e8;
+
+    &:first-child {
+      color: $color-accent-blue;
+      font-weight: 600;
+      text-shadow: 0 0 8px rgba($color-accent-blue, 0.3);
+    }
+
+    &:last-child {
+      border-right: none;
+      color: $color-gold-glow;
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba($color-gold-glow, 0.4);
+    }
+  }
+}
+
+// =============================
+// Trade Coin / Import Tables
+// =============================
+.responsiveTable--tc tbody td {
+  &:nth-child(3) {
+    color: $trade-coin-gold;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba($trade-coin-gold, 0.4);
+  }
+
+  &:last-child {
+    color: #e8e8e8;
+    font-weight: 400;
+    text-shadow: none;
+  }
+}

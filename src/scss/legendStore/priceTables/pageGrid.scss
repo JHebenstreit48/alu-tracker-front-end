@@ -1,0 +1,20 @@
+@use '@scss/globals/index' as *;
+@use '@scss/legendStore/shared' as *;
+
+// =============================
+// Table Panel
+// =============================
+.legendStoreGrid {
+  @include glass-panel;
+  width: $ls-content-width;
+  max-width: $ls-content-max-width;
+  margin: 2rem auto 5rem;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  @include maxw($cellphone-portrait) {
+    width: calc(100% - 2rem);
+    margin: 1.5rem auto 3rem;
+  }
+}

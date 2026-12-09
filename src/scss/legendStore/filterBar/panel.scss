@@ -1,0 +1,66 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+@use '@scss/globals/spacing/legendStore' as *;
+@use '@scss/legendStore/shared' as *;
+
+// =============================
+// Filter Panel
+// =============================
+.lsFilterBar {
+  @include glass-panel;
+  width: $ls-content-width;
+  max-width: $ls-content-max-width;
+  margin: 3rem auto 0;
+  padding: 1.25rem 1.75rem 1.5rem;
+  color: $color-white;
+
+  @include maxw($cellphone-portrait) {
+    width: calc(100% - 2rem);
+    margin: 1.5rem auto 0;
+    padding: 0.85rem 1rem;
+  }
+
+  &__fold {
+    display: none;
+  }
+
+  &__heading {
+    display: block;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba($purple-glow, 0.5);
+
+    @include maxw($cellphone-portrait) {
+      margin-bottom: 0;
+      font-size: 1.35rem;
+      cursor: pointer;
+
+      &::after {
+        content: '\25BE';
+        display: inline-block;
+        margin-left: 0.5rem;
+        transition: transform $transition-base;
+      }
+    }
+  }
+
+  // Phone: collapsed until tapped
+  &__body {
+    @include maxw($cellphone-portrait) {
+      display: none;
+      margin-top: 1rem;
+    }
+  }
+
+  @include maxw($cellphone-portrait) {
+    .lsFilterBar__fold:checked ~ .lsFilterBar__body {
+      display: block;
+    }
+
+    .lsFilterBar__fold:checked + .lsFilterBar__heading::after {
+      transform: rotate(180deg);
+    }
+  }
+}
