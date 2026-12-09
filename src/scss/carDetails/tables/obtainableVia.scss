@@ -17,53 +17,6 @@
       .obtainable-badge {
         padding: 0.45rem 12px;
       }
-
-      .obtainable-areas {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-flow: row dense;
-
-        .obtainable-area,
-        .obtainable-methods-grid {
-          display: contents;
-        }
-
-        // Reset the default method dividers inside this layout
-        .obtainable-methods-grid > .obtainable-method {
-          border-top: none;
-          border-left: none;
-          grid-column: auto;
-        }
-
-        // Thin line between methods of the same area
-        .obtainable-methods-grid > .obtainable-method + .obtainable-method {
-          border-top: 1px solid $obtainable-border-color;
-        }
-
-        // Left column
-        .obtainable-area:nth-child(odd) > .obtainable-area-heading,
-        .obtainable-area:nth-child(odd) .obtainable-method {
-          grid-column: 1;
-        }
-
-        // Right column, with the divider between columns
-        .obtainable-area:nth-child(even) > .obtainable-area-heading,
-        .obtainable-area:nth-child(even) .obtainable-method {
-          grid-column: 2;
-          border-left: 1px solid $obtainable-border-color;
-        }
-
-        // Line above each pair of area headings after the first pair
-        .obtainable-area:nth-child(n + 3) > .obtainable-area-heading {
-          border-top: 1px solid $obtainable-border-color;
-        }
-
-        // Odd area left over at the end: full width
-        .obtainable-area:last-child:nth-child(odd) > .obtainable-area-heading,
-        .obtainable-area:last-child:nth-child(odd) .obtainable-method {
-          grid-column: 1 / -1;
-        }
-      }
     }
   }
 
@@ -120,8 +73,7 @@
   }
 
   // =============================
-  // Methods grid: 2 per row on desktop, 1 per row on phones
-  // (24" and 27": shared grid, see table block above)
+  // Methods grid: 2 per row, 1 per row on phones
   // =============================
   .obtainable-methods-grid {
     display: grid;
@@ -193,9 +145,7 @@
     }
   }
 
-  /* "(…)" part of a method name.
-     Smaller screens: inline, same as before.
-     24" and 27": its own line, slightly smaller and softer. */
+  // "(…)" part of a method name: own line on 24"+ screens
   .obtainable-method-note {
     @include desktop-1080p-up {
       display: block;
