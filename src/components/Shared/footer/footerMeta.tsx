@@ -9,7 +9,7 @@ export default function FooterMeta() {
       <span className="Footer__fineprint">© {YEAR} Asphalt Legends Tracker</span>
       <span className="Footer__fineprint">Unofficial fan project</span>
       <span className="Footer__fineprint">Not affiliated with Gameloft</span>
-      <span className="Footer__fineprint">v{__APP_VERSION__}</span>
+      <span className="Footer__fineprint Footer__version">v{__APP_VERSION__}</span>
 
       {/* Phones only (hidden on tablets/desktop by footerMeta.scss) */}
       <span className="Footer__qr">
