@@ -1,0 +1,104 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+
+// =============================
+// Phone Card Layout
+// =============================
+@mixin card-mode {
+  display: block;
+
+  thead {
+    display: none;
+  }
+
+  tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    column-gap: 1.25rem;
+    padding: 0 0.75rem 0.5rem;
+  }
+
+  // Class heading spans the full panel width
+  .classDividerRow {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0 -0.75rem 0.25rem;
+
+    th {
+      display: block;
+    }
+  }
+
+  // Values wrap three per row, leftovers centered
+  tbody tr:not(.classDividerRow) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem 0.5rem;
+    padding: 1.1rem 0.5rem 1.2rem;
+    border-bottom: 1px solid $glass-divider;
+  }
+
+  tbody td {
+    flex: 0 0 calc((100% - 1rem) / 3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    height: auto;
+    padding: 0;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    border: 0 !important;
+
+    &::before {
+      content: attr(data-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: $text-muted;
+      text-shadow: none;
+    }
+
+    // Car name across the top, rarity bar beside it
+    &:first-child {
+      flex-basis: 100%;
+      padding-bottom: 0.8rem;
+      font-size: 1.15rem;
+      border-bottom: 1px solid $glass-divider !important;
+
+      &::before {
+        content: none;
+      }
+
+      .storeCarName {
+        display: inline-flex;
+        justify-content: center;
+        gap: 0.6rem;
+        width: auto;
+      }
+    }
+
+    // Total across the bottom
+    &[data-label='Total'] {
+      flex-basis: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.8rem;
+      border-top: 1px solid $glass-divider !important;
+    }
+  }
+}
+
+.responsiveTable {
+  @include maxw($cellphone-portrait) {
+    @include card-mode;
+  }
+
+  @include phone-landscape-short {
+    @include card-mode;
+  }
+}

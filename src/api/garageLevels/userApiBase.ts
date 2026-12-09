@@ -1,0 +1,1 @@
+export const USER_API_BASE = (import.meta.env.VITE_USER_API_URL || "").trim().replace(/\/+$/, "");

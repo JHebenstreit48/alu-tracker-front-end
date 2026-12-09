@@ -1,0 +1,38 @@
+@use 'sass:color';
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+@use '@scss/globals/spacing/legendStore' as *;
+
+// =============================
+// Reset Button
+// =============================
+.lsFilterBar .resetButton {
+  height: $ls-control-height;
+  padding: 0 2rem;
+  border-radius: $ls-control-radius;
+  border: 1px solid rgba($color-gold-glow, 0.35);
+  background: linear-gradient(
+    to bottom,
+    $reset-btn-bg,
+    color.scale($reset-btn-bg, $lightness: -6%)
+  );
+  color: $color-white;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow:
+    0 0 0 2px rgba($color-gold-glow, 0.18) inset,
+    0 8px 18px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow $transition-fast, background $transition-base;
+
+  &:hover {
+    background: $table-border-color;
+    box-shadow:
+      0 0 0 2px rgba($color-gold-glow, 0.26) inset,
+      0 10px 22px rgba(0, 0, 0, 0.6);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}

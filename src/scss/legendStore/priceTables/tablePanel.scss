@@ -1,0 +1,68 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+@use '@scss/legendStore/shared' as *;
+
+// =============================
+// Table
+// =============================
+.responsiveTable {
+  width: 100% !important;
+  margin: 0;
+  border: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  background: transparent;
+
+  th,
+  td {
+    padding: 0.55rem 0.6rem;
+    text-align: center;
+  }
+
+  .tableHeaderRow {
+    background: rgba(0, 0, 0, 0.4);
+    color: $color-accent-blue;
+
+    th {
+      padding: 12px;
+      border-right: 1px solid $glass-divider;
+      border-bottom: 1px solid $glass-border;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      text-shadow: 0 0 8px rgba($color-accent-blue, 0.4);
+
+      @include maxw($tablet-landscape) {
+        white-space: normal;
+      }
+
+      &:first-child {
+        width: 26%;
+      }
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+
+  // =============================
+  // Class Divider
+  // =============================
+  .classDividerRow th {
+    @include glass-header;
+    font-size: 1.5rem;
+    border-top: 1px solid $glass-border;
+  }
+
+  tbody:first-of-type .classDividerRow th {
+    border-top: 0;
+  }
+
+  .no-results {
+    padding: 2rem;
+    font-size: 1.1rem;
+    color: $text-muted;
+  }
+}

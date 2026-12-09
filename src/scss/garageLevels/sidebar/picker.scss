@@ -1,0 +1,93 @@
+@use '@scss/globals/index' as *;
+
+// =============================
+// Level Picker
+// =============================
+.glPicker {
+  padding: 1rem;
+  border: 1px solid rgba($gold-accent, 0.25);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 8px 1px rgba($gold-accent, 0.2);
+}
+
+.glPicker__fold {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glPicker__heading {
+  display: block;
+  margin: 0 0 0.75rem;
+  color: $gold-accent;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+
+  @include maxw($tablet-landscape) {
+    margin: 0;
+    cursor: pointer;
+
+    &::after {
+      content: ' ▾';
+    }
+  }
+}
+
+.glPicker__fold:checked + .glPicker__heading::after {
+  content: ' ▴';
+}
+
+.glPicker__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+
+  @include maxw($tablet-landscape) {
+    display: none;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    margin-top: 0.75rem;
+  }
+
+  @include maxw($cellphone-portrait) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.glPicker__fold:checked ~ .glPicker__grid {
+  @include maxw($tablet-landscape) {
+    display: grid;
+  }
+}
+
+.glPicker__chip {
+  padding: 0.5rem 0;
+  border: 1px solid rgba($purple-glow, 0.35);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  color: $color-white;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color $transition-fast,
+    color $transition-fast;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $gold-accent;
+    color: $gold-accent;
+    outline: none;
+  }
+}
+
+.glPicker__empty {
+  grid-column: 1 / -1;
+  padding: 0.5rem 0;
+  color: $text-muted;
+  text-align: center;
+}

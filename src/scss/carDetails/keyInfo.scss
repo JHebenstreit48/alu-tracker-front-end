@@ -75,6 +75,7 @@
 
   /* =============================
      Key cars: image + key rows share ONE border and glow
+     Phones: full width of the hero, no margin
      ============================= */
   .carImageContainer.isKeyCar {
     width: $car-image-width;
@@ -83,7 +84,13 @@
     box-shadow: 0 0 7px 4px $car-image-shadow-color;
 
     @include maxw($cellphone-portrait) {
-      width: 23rem;
+      width: 100%;
+      margin: 0;
+    }
+
+    @include phone-landscape-short {
+      width: 100%;
+      margin: 0;
     }
 
     .carImage,

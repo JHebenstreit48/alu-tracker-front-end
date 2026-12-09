@@ -1,22 +1,29 @@
 @use '@scss/globals/index' as *;
 
 .carDetail {
-  /* right-side row above stats tables */
-  .statsToggleRow {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    margin: 0 0 2rem 12rem;
-  }
-
+  /* Full-width row above the stats tables, with space under Obtainable Via */
   .statsModeToggleRow {
     display: flex;
+    flex: 0 0 100%;
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin: 1.5rem 0;
+    margin: 2.25rem 0 1.5rem;
     padding: 0 2rem;
     box-sizing: border-box;
+
+    @include maxw($cellphone-portrait) {
+      margin: 1.5rem 0 1rem;
+      padding: 0 1rem;
+    }
+  }
+
+  /* Toggle + note, stacked and centered */
+  .statsToggleRow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .statsModeToggle {
@@ -24,7 +31,7 @@
     align-items: center;
     gap: 0.65rem;
     color: $color-white;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     user-select: none;
   }
 
@@ -36,6 +43,14 @@
   .statsModeToggle .label.active {
     opacity: 1;
     font-weight: 700;
+    color: $color-gold-glow;
+  }
+
+  .statsModeToggle__note {
+    margin: 0;
+    color: $color-white;
+    font-size: 0.9rem;
+    opacity: 0.65;
   }
 
   .statsModeToggle .toggle {
@@ -43,12 +58,15 @@
     width: 46px;
     height: 24px;
     border-radius: 999px;
-
     background: rgba(0, 0, 0, 0.75);
     border: 1px solid rgba(223, 190, 7, 0.55);
     cursor: pointer;
-
     padding: 0;
+
+    &:focus-visible {
+      outline: 2px solid $color-gold-glow;
+      outline-offset: 3px;
+    }
   }
 
   .statsModeToggle .toggle .knob {
@@ -60,6 +78,10 @@
     border-radius: 999px;
     background: rgba(223, 190, 7, 0.95);
     transition: transform 160ms ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .statsModeToggle .toggle.isOn .knob {

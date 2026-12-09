@@ -1,0 +1,67 @@
+@use '@scss/globals/index' as *;
+
+// =============================
+// Level Section + Heading
+// =============================
+.glLevel {
+  scroll-margin-top: 6.5rem;
+  padding: 1.25rem 0 1.75rem;
+
+  & + & {
+    border-top: 1px solid rgba($gold-accent, 0.12);
+  }
+
+  @include maxw($tablet-landscape) {
+    scroll-margin-top: 5rem;
+  }
+}
+
+.glLevel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  text-align: center;
+
+  @include maxw($cellphone-portrait) {
+    flex-direction: column;
+  }
+}
+
+.glLevel__title {
+  margin: 0;
+  color: $color-accent-blue;
+  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+
+  @include maxw($cellphone-portrait) {
+    font-size: 1.5rem;
+  }
+}
+
+// =============================
+// XP Badge
+// =============================
+.glLevel__xp {
+  margin: 0;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba($gold-accent, 0.45);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 8px rgba($gold-accent, 0.2);
+  color: $gold-accent;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  @include maxw($cellphone-portrait) {
+    font-size: 0.95rem;
+  }
+}
+
+.glLevel__empty {
+  margin: 0;
+  color: $text-muted;
+  text-align: center;
+}

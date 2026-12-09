@@ -36,7 +36,12 @@ export default function CarDataStatusCard({ updatedAt, status, inline = false }:
           <span className={chipClass}>
             {label}
           </span>
-          {status.message ? <span className="msg">— {status.message}</span> : null}
+          {status.message ? (
+            <span className="msg">
+              <span className="msg__dash" aria-hidden="true">— </span>
+              {status.message}
+            </span>
+          ) : null}
         </div>
       ) : null}
 

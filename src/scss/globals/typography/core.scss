@@ -9,3 +9,10 @@ $table-header-font-size-car-details: 1.8rem;
 
 // Cars
 $table-header-font-size-cars: 2.4rem;
+
+// =============================
+// Shared — Info Pages (About + Privacy)
+// =============================
+$info-heading-size: clamp(1.3rem, 1.8vw, 1.7rem);
+$info-text-size: clamp(1.05rem, 1.35vw, 1.2rem);
+$info-text-line-height: 1.65;

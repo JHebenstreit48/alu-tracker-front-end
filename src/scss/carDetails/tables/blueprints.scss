@@ -1,9 +1,37 @@
 @use "@scss/globals/index" as *;
 
+@mixin blueprints-compact {
+  thead .trackerHeaderRow th {
+    padding: 6px 2px;
+    font-size: 0.72rem;
+    letter-spacing: 0;
+  }
+
+  tbody td {
+    padding: 6px 2px;
+    font-size: 0.95rem;
+  }
+
+  .blueprintTotalLabel {
+    padding: 8px 6px;
+    font-size: 1rem;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  .starIcon {
+    width: 13px;
+    height: 13px;
+    margin: 1px;
+  }
+
+  .blueprintInputCell input {
+    width: 2.6rem;
+    font-size: 0.9rem;
+  }
+}
+
 .carDetail {
-  /* =============================
-     Blueprints Table (static + tracker)
-     ============================= */
   .blueprintsTable {
     table-layout: fixed;
 
@@ -14,39 +42,54 @@
 
     th,
     td {
-      overflow: hidden; /* prevents spillover (input/text) */
+      overflow: hidden;
     }
 
-    /* Body rows: one line, height set in globals/spacing/carDetails.scss */
     tbody td {
       padding: $blueprints-row-pad-y 10px;
       white-space: nowrap;
     }
 
-    /* Tracker secondary header row (STARS / REQUIRED / OWNED / INPUT) */
     thead .trackerHeaderRow th {
       background-color: rgba(0, 0, 0, 0.75);
       color: $color-accent-blue;
       padding-top: $blueprints-header-row-pad-y;
       padding-bottom: $blueprints-header-row-pad-y;
-
       font-weight: 500;
       text-transform: uppercase;
       font-size: 1.05rem;
-
       border-top: 1px solid rgba(255, 0, 255, 0.55);
       border-bottom: 1px solid rgba(255, 0, 255, 0.55);
-
-      /* vertical dividers between header cells */
       border-left: 1px solid rgba(255, 0, 255, 0.7);
     }
 
     thead .trackerHeaderRow th:last-child {
       border-right: 1px solid rgba(255, 0, 255, 0.7);
     }
+
+    @include desktop-1080p-up {
+      height: 100%;
+
+      thead th,
+      thead td {
+        height: 1px;
+      }
+
+      thead .trackerHeaderRow th {
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+      }
+    }
+
+    @include maxw($cellphone-portrait) {
+      @include blueprints-compact;
+    }
+
+    @include phone-landscape-short {
+      @include blueprints-compact;
+    }
   }
 
-  /* Column sizing (tracker mode: 4 columns) */
   .blueprintStarCell {
     width: 34%;
   }
@@ -64,21 +107,16 @@
     text-align: center;
   }
 
-  /* Tracker input */
   .blueprintInputCell input {
-    width: 3.25rem; /* good for 0–99 */
+    width: 3.25rem;
     max-width: 100%;
     box-sizing: border-box;
-
     padding: 0.25rem 0.35rem;
     border-radius: 6px;
-
     background: rgba(0, 0, 0, 0.75);
     color: $color-white;
-
     border: 1px solid rgba(223, 190, 7, 0.55);
     outline: none;
-
     font-size: 1rem;
     text-align: center;
     font-variant-numeric: tabular-nums;
@@ -91,9 +129,10 @@
 
   .starIconWrapper {
     display: flex;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    min-width: 0; /* avoids flex overflow in narrow cells */
+    min-width: 0;
   }
 
   .blueprintTotalLabel {
@@ -102,6 +141,10 @@
     padding: $blueprints-total-pad-y 10px;
     font-size: 1.4rem;
     color: white;
+
+    @include desktop-1080p-up {
+      font-size: 1.2rem;
+    }
   }
 
   .noBlueprintData {

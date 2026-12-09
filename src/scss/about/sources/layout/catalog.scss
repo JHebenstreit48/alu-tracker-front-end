@@ -1,0 +1,54 @@
+@use 'sass:color';
+@use '@scss/globals/index' as *;
+
+// =============================
+// Main Sources List
+// =============================
+.aboutSection.SourcesPage__catalog {
+  max-width: none;
+}
+
+.SourcesPage__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  width: min(54rem, 100%);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+
+  @include minw($tablet-landscape + 1px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+.SourcesPage__listItem {
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 0 0 1px rgba($gold-accent, 0.1) inset,
+    0 10px 26px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+
+.SourcesPage__listHeading {
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 650;
+
+  &::before {
+    content: '•';
+    display: inline-block;
+    margin-right: 0.6rem;
+    color: color.scale($gold-accent, $lightness: 5%);
+    text-shadow: 0 0 10px rgba($gold-accent, 0.18);
+  }
+}
+
+.SourcesPage__listText {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  opacity: 0.92;
+}

@@ -1,0 +1,44 @@
+@use '@scss/globals/index' as *;
+@use '@scss/legendStore/shared' as *;
+
+// =============================
+// Labels & Inputs
+// =============================
+.lsFilterBar .DropdownLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $text-muted;
+
+  select,
+  input {
+    @include ls-control;
+    width: 100%;
+    text-align: center;
+  }
+
+  select {
+    @include ls-select-arrow;
+    text-align-last: center;
+  }
+}
+
+// =============================
+// Search
+// =============================
+.lsFilterBar #searchInput {
+  width: 100%;
+  margin: 0;
+
+  &::placeholder {
+    text-align: center;
+    color: rgba(#fff, 0.45);
+  }
+
+  &:focus::placeholder {
+    color: transparent;
+  }
+}

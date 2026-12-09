@@ -2,19 +2,92 @@
 @use '@scss/globals/index' as *;
 
 .toolsRow {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 2rem 0.4rem 2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid color.change($car-image-shadow-color, $alpha: 0.45);
+
+  .trackerToggle .trackerButton {
+    white-space: nowrap;
+  }
+
+  @include maxw($cellphone-portrait) {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      'tracker unit'
+      'title   title';
     justify-content: space-between;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.6rem 0.75rem;
+    margin: 0.6rem 0.75rem 0.4rem;
+    padding-bottom: 0.5rem;
 
-    margin: 0.5rem 2rem 0.4rem 2rem;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid color.change($car-image-shadow-color, $alpha: 0.45);
+    .trackerToggle {
+      grid-area: tracker;
+      justify-content: flex-start;
+      margin: 0;
 
-    @include maxw($cellphone-portrait) {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.75rem;
-      margin: 0.5rem 1rem 0.4rem 1rem;
+      .trackerButton {
+        gap: 0.45rem;
+        padding: 0.4rem 0.85rem;
+        font-size: 0.95rem;
+
+        .circleIndicator {
+          width: 0.8rem;
+          height: 0.8rem;
+        }
+      }
+    }
+
+    .UnitToggle {
+      grid-area: unit;
+      justify-self: end;
+      margin: 0;
+    }
+
+    .CarDetailTitle {
+      grid-area: title;
+      padding: 0;
+      font-size: 1.9rem;
     }
   }
+
+  @include phone-landscape-short {
+    gap: 0.75rem;
+    margin: 0.5rem 1.5rem 0.4rem;
+
+    .trackerToggle {
+      flex-shrink: 0;
+      margin: 0;
+
+      .trackerButton {
+        gap: 0.45rem;
+        padding: 0.4rem 0.85rem;
+        font-size: 0.95rem;
+
+        .circleIndicator {
+          width: 0.8rem;
+          height: 0.8rem;
+        }
+      }
+    }
+
+    .UnitToggle {
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .CarDetailTitle {
+      min-width: 0;
+      padding: 0;
+      font-size: 1.8rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

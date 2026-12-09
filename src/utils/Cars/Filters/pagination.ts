@@ -14,10 +14,10 @@ export function usePaginatedCars<T>(
   return { paginated, total };
 }
 
-/* 12 / 24 / 48 divide evenly into rows of 1, 2, 3 and 4 cards */
-export const PAGE_SIZES = [12, 24, 48] as const;
+/* 12 fills rows of 1, 2, 3 and 4 cards */
+export const PAGE_SIZES = [12] as const;
 export type PageSize = (typeof PAGE_SIZES)[number];
-export const DEFAULT_PAGE_SIZE: PageSize = 24;
+export const DEFAULT_PAGE_SIZE: PageSize = 12;
 
 export const isPageSize = (n: number): n is PageSize =>
   (PAGE_SIZES as readonly number[]).includes(n);

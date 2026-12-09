@@ -10,3 +10,14 @@ $input-height: 2.2rem;
 // Shared — Tracker Toggle (Cars + GarageLevels via Shared/TrackerToggle.scss)
 // =============================
 $tracker-btn-padding: 0.7rem;
+
+// =============================
+// Shared — Info Pages (About + Privacy)
+// =============================
+$info-card-max-width: 64rem;
+$info-card-max-width-xl: 76rem;
+$info-card-padding: clamp(1.25rem, 2.2vw, 2.25rem);
+$info-section-max-width: 52rem;
+$info-section-max-width-xl: 62rem;
+$info-section-gap: clamp(1.1rem, 2vw, 1.8rem);
+$info-list-max-width: 40rem;

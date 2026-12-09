@@ -15,6 +15,19 @@
     margin: 0.6rem 1rem 0.75rem 1rem;
     justify-content: flex-start;
   }
+
+  /* Phones, in the hero: right-aligned beside Back */
+  .carHero & {
+    @include maxw($cellphone-portrait) {
+      align-items: flex-end;
+      margin: 0;
+    }
+
+    @include phone-landscape-short {
+      align-items: flex-end;
+      margin: 0;
+    }
+  }
 }
 
 .car-status-card {
@@ -75,5 +88,43 @@
 
     .updated { padding: 0; }
     .status-row { margin-top: 0; }
+  }
+
+  .carHero & {
+    @include minw($tablet-landscape + 1px) {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+      font-size: 1rem;
+
+      .status-row { flex-wrap: nowrap; justify-content: flex-end; white-space: nowrap; }
+      .updated { justify-content: flex-end; white-space: nowrap; }
+    }
+
+    @include desktop-1440p-up {
+      font-size: 1.15rem;
+    }
+
+    @include maxw($cellphone-portrait) {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      text-align: right;
+
+      .status-row { justify-content: flex-end; gap: 0.35rem; }
+      .chip { padding: 0.15rem 0.55rem; }
+      .updated { flex-wrap: wrap; justify-content: flex-end; gap: 0.3rem; }
+    }
+
+    @include phone-landscape-short {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35rem;
+      font-size: 0.95rem;
+
+      .status-row { justify-content: flex-end; }
+      .updated { justify-content: flex-end; }
+    }
   }
 }

@@ -2,13 +2,11 @@ import { useState } from 'react';
 
 import Header from '@/components/Shared/header/Header';
 import PageTab from '@/components/Shared/Navigation/PageTab';
-import GarageLevelsDropDown from '@/components/GarageLevels/Dropdown';
-import TrackerToggle from '@/components/Tracking/shared/TrackerToggle';
-import GarageLevelTracker from '@/components/GarageLevels/Tracker';
-import BackToTop from '@/components/Shared/Navigation/BackToTopButton';
+import GLSidebar from '@/components/GarageLevels/Sidebar/GLSidebar';
+import LevelList from '@/components/GarageLevels/Levels/LevelList';
 import { useGarageLevels } from '@/hooks/GarageLevels/useGarageLevels';
 
-import '@/scss/garageLevels/GarageLevels.scss';
+import '@/scss/garageLevels/index.scss';
 
 export default function GarageLevels() {
   const { levels, loading, error } = useGarageLevels();
@@ -21,30 +19,26 @@ export default function GarageLevels() {
     localStorage.setItem('garageLevelTrackerMode', String(value));
   };
 
+  const ready = !loading && !error;
+
   return (
     <div className="garageLevelsPage">
       <PageTab title="Garage Levels">
-        <Header
-          className="garageLevelsHeader"
-        />
+        <Header className="garageLevelsHeader" />
 
-        <div className="glTrackerToggle">
-          <TrackerToggle
-            isEnabled={isTrackerMode}
+        <main className="glLayout">
+          <GLSidebar
+            levels={levels}
+            ready={ready}
+            isTrackerMode={isTrackerMode}
             onToggle={handleToggle}
           />
-        </div>
 
-        {error && <p className="error">{error}</p>}
-
-        {!loading && !error && (
-          <>
-            {isTrackerMode && <GarageLevelTracker levels={levels} />}
-            <GarageLevelsDropDown levels={levels} />
-          </>
-        )}
-
-        <BackToTop />
+          <div className="glMain">
+            {error && <p className="error">{error}</p>}
+            {ready && <LevelList levels={levels} />}
+          </div>
+        </main>
       </PageTab>
     </div>
   );

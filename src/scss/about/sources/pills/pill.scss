@@ -1,0 +1,72 @@
+@use '@scss/globals/index' as *;
+
+// =============================
+// Dataset Pills
+// =============================
+.SourcesPage__pillList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  width: min(60rem, 100%);
+  margin: 1rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.SourcesPage__pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.SourcesPage__pillButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+  box-shadow: 0 0 0 1px rgba($gold-accent, 0.12) inset;
+  color: $color-white;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(0, 0, 0, 0.48);
+    box-shadow:
+      0 0 0 1px rgba($gold-accent, 0.28) inset,
+      0 0 8px 2px rgba($gold-accent, 0.18);
+    outline: none;
+  }
+
+  &[aria-expanded='true'] {
+    background: rgba(0, 0, 0, 0.52);
+    box-shadow:
+      0 0 0 1px rgba($gold-accent, 0.36) inset,
+      0 0 10px 3px rgba($gold-accent, 0.22);
+  }
+}
+
+.SourcesPage__pillLabel {
+  font-size: 1rem;
+  opacity: 0.95;
+}
+
+.SourcesPage__pillCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.55rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: rgba($gold-accent, 0.14);
+  box-shadow: 0 0 0 1px rgba($gold-accent, 0.1) inset;
+  font-size: 0.9rem;
+}

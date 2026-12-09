@@ -1,0 +1,81 @@
+@use 'sass:color';
+@use '@scss/globals/index' as *;
+
+// =============================
+// Source Car Dropdown (portal)
+// =============================
+.SourceCarDropdown {
+  min-width: 16rem;
+  max-width: 22rem;
+  overflow-y: auto;
+  padding: 0.6rem 0.75rem 0.75rem;
+  border-radius: 14px;
+  background: rgba(15, 8, 20, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 0 1px rgba($gold-accent, 0.22) inset,
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 12px 2px rgba($gold-accent, 0.12);
+
+  &__close {
+    display: flex;
+    margin-left: auto;
+    margin-bottom: 0.4rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid rgba($gold-accent, 0.2);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba($color-white, 0.7);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-white;
+      border-color: rgba($gold-accent, 0.45);
+      outline: none;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    text-align: left;
+  }
+
+  &__link {
+    display: block;
+    padding: 0.35rem 0.4rem;
+    border-radius: 8px;
+    color: color.scale($gold-accent, $lightness: 12%);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba($gold-accent, 0.1);
+      color: $color-white;
+      outline: none;
+    }
+  }
+
+  &__empty {
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+    text-align: center;
+    opacity: 0.7;
+  }
+}

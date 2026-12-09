@@ -1,9 +1,6 @@
 @use 'sass:color';
 @use '@scss/globals/index' as *;
 
-/* =============================
-   Car name between toggles
-   ============================= */
 .carDetail {
   .CarDetailTitle {
     flex: 1 1 auto;
@@ -37,9 +34,6 @@
     border-bottom: none;
   }
 
-  /* =============================
-     Car Name
-     ============================= */
   .carName {
     display: flex;
     justify-content: center;
@@ -49,35 +43,44 @@
     margin-bottom: $car-name-margin-bottom;
   }
 
-  /* =============================
-     Car Image — unchanged, preserves original sizing
-     ============================= */
   .carImage {
     display: flex;
     justify-content: center;
     align-items: center;
+    box-sizing: border-box;
     width: $car-image-width;
-
-    /* runtime margin (key vs non-key), fallback to Sass default */
     margin: var(--car-image-margin, #{$car-image-margin});
-
-    border: 3px solid $car-image-border-color;
+    border: 2px solid $car-image-border-color;
+    border-radius: 12px;
     box-shadow: 0 0 7px 4px $car-image-shadow-color;
+    overflow: hidden;
+
+    img {
+      display: block;
+      border-radius: 0;
+    }
 
     @include maxw($cellphone-portrait) {
-      width: 23rem;
-      margin: var(--car-image-margin, #{$car-image-margin});
+      width: 100%;
+      margin: 0;
+      border-radius: 10px;
+    }
+
+    @include phone-landscape-short {
+      width: 100%;
+      margin: 0;
+      border-radius: 10px;
     }
   }
 
-  /* =============================
-     Placeholder — only shown when image is missing
-     ============================= */
   .carImagePlaceholder {
+    box-sizing: border-box;
     width: $car-image-width;
     margin: var(--car-image-margin, #{$car-image-margin});
-    border: 3px solid $car-image-border-color;
+    border: 2px solid $car-image-border-color;
+    border-radius: 12px;
     box-shadow: 0 0 7px 4px $car-image-shadow-color;
+    overflow: hidden;
     aspect-ratio: 16 / 9;
     display: flex;
     align-items: center;
@@ -85,8 +88,15 @@
     background-color: #000;
 
     @include maxw($cellphone-portrait) {
-      width: 23rem;
-      margin: var(--car-image-margin, #{$car-image-margin});
+      width: 100%;
+      margin: 0;
+      border-radius: 10px;
+    }
+
+    @include phone-landscape-short {
+      width: 100%;
+      margin: 0;
+      border-radius: 10px;
     }
   }
 

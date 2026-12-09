@@ -1,0 +1,49 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+@use '@scss/globals/spacing/legendStore' as *;
+
+// =============================
+// Control Base
+// =============================
+@mixin ls-control {
+  height: $ls-control-height;
+  padding: 0 0.9rem;
+  border-radius: $ls-control-radius;
+  border: 1px solid rgba(#fff, 0.15);
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.2)),
+    #0f0f10;
+  color: #eee;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: border-color $transition-fast, box-shadow $transition-fast, color $transition-fast;
+
+  &:hover {
+    border-color: rgba($color-gold-glow, 0.45);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba($color-gold-glow, 0.8);
+    box-shadow: 0 0 0 2px rgba($color-gold-glow, 0.3);
+  }
+}
+
+// =============================
+// Select Arrow
+// =============================
+@mixin ls-select-arrow($fill: 'aaaaaa') {
+  appearance: none;
+  padding-right: 2.2rem;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.2)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23#{$fill}'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 0 0, right 0.75rem center;
+  background-size: 100% 100%, 10px 6px;
+
+  option {
+    background-color: #0f0f10;
+    color: #eee;
+  }
+}

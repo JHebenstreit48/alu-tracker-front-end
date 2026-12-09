@@ -23,6 +23,15 @@
   white-space: nowrap;
 }
 
+// =============================
+// Version Tag
+// =============================
+.Footer__version {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
 /* Digital Card (QR code): phones only, portrait and landscape.
    Hidden on tablets, laptops and desktop. */
 .Footer__qr {

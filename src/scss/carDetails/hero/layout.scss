@@ -1,0 +1,97 @@
+@use '@scss/globals/index' as *;
+
+.carDetail .carHero {
+  @include minw($tablet-landscape + 1px) {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 46rem) minmax(21rem, 1fr);
+    grid-template-areas: 'back image status';
+    align-items: start;
+    column-gap: 2rem;
+    width: calc(100% - 4rem);
+    margin: 1rem auto 2.5rem;
+
+    .cdetail-top {
+      display: contents;
+    }
+
+    .backBtn {
+      grid-area: back;
+      justify-self: start;
+    }
+
+    .cdetail-status {
+      grid-area: status;
+      justify-self: end;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .carImageContainer,
+    .carImageContainer.isKeyCar {
+      grid-area: image;
+      width: 100%;
+      margin: 0;
+    }
+
+    .carImage,
+    .carImagePlaceholder {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  /* 24" monitor: wider, a little shorter */
+  @include desktop-1080p-up {
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 72rem) minmax(22rem, 1fr);
+
+    .carImage,
+    .carImagePlaceholder {
+      aspect-ratio: 2.5 / 1;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  /* 27" 4K */
+  @include desktop-1440p-up {
+    grid-template-columns: minmax(11rem, 1fr) minmax(0, 88rem) minmax(26rem, 1fr);
+    column-gap: 3rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Phone portrait: [ Back | status ] then the image */
+  @include maxw($cellphone-portrait) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'back  status'
+      'image image';
+    align-items: start;
+    gap: 0.9rem 0.75rem;
+    width: calc(100% - 1.5rem);
+    margin: 0.75rem auto 1.5rem;
+
+    .cdetail-top { display: contents; }
+    .backBtn { grid-area: back; justify-self: start; }
+    .cdetail-status { grid-area: status; justify-self: end; }
+    .carImageContainer { grid-area: image; }
+  }
+
+  /* Phone landscape: same arrangement, a little more side room */
+  @include phone-landscape-short {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'back  status'
+      'image image';
+    align-items: start;
+    gap: 0.75rem 1rem;
+    width: calc(100% - 3rem);
+    margin: 0.75rem auto 1.5rem;
+
+    .cdetail-top { display: contents; }
+    .backBtn { grid-area: back; justify-self: start; }
+    .cdetail-status { grid-area: status; justify-self: end; }
+    .carImageContainer { grid-area: image; }
+  }
+}

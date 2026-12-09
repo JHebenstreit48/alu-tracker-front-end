@@ -1,0 +1,55 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/legendStore' as *;
+@use '@scss/legendStore/shared' as *;
+
+// =============================
+// Credits / Imports
+// =============================
+.lsFilterBar .storeViewToggle {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid $glass-divider;
+
+  @include maxw($cellphone-portrait) {
+    gap: 0.85rem;
+  }
+
+  .storeViewGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+
+    &__label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: $text-muted;
+    }
+  }
+
+  .storeViewSelect,
+  .storeViewBtn {
+    @include ls-control;
+    min-width: 9rem;
+    color: #aaa;
+    cursor: pointer;
+
+    &.active {
+      border-color: rgba($color-gold-glow, 0.8);
+      color: $color-white;
+      box-shadow: 0 0 0 2px rgba($color-gold-glow, 0.25) inset;
+    }
+  }
+
+  .storeViewSelect {
+    @include ls-select-arrow;
+
+    &.active {
+      @include ls-select-arrow('ffffff');
+    }
+  }
+}
