@@ -11,9 +11,7 @@ interface Props {
   methods: ObtainableMethod[];
 }
 
-/** Methods grouped by area. Desktop (24"+): areas two per row,
-    methods stacked inside each, "(…)" notes on their own line.
-    Smaller screens: areas stacked, notes inline. */
+/** Areas stacked full width, methods two per row inside each. */
 const ObtainableViaMethods: React.FC<Props> = ({ methods }) => {
   if (methods.length === 0) {
     return <div className="obtainable-methods-empty">—</div>;
