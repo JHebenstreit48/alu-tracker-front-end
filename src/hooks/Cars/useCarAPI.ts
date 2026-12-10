@@ -84,6 +84,7 @@ function toCar(docId: string, raw: AnyObj): CarWithMeta | null {
   const rarity = (pickString(raw, "Rarity", "rarity") || "Unknown").trim();
   const stars = pickNumber(raw, "Stars", "stars") ?? 0;
   const id = pickNumber(raw, "Id", "id") ?? 0;
+  const garageOrder = pickNumber(raw, "GarageOrder", "garageOrder");
 
   const country = (pickString(raw, "Country", "country") || "").trim() || undefined;
   const obtainableVia = pickObtainableVia(raw, "ObtainableVia", "obtainableVia") ?? null;
@@ -106,6 +107,7 @@ function toCar(docId: string, raw: AnyObj): CarWithMeta | null {
     obtainableVia,
     keyCar,
     normalizedKey,
+    garageOrder,
   };
 
   return {

@@ -1,18 +1,22 @@
+import { useMemo } from 'react';
 import { useCarAPI, useCarFilters, useCarHandlers, useCarPagination } from '@/hooks/Cars';
 import { useCarToggles } from '@/hooks/Cars/useCarToggles';
+import { useCarSort } from '@/hooks/Cars/ViewMode/useCarSort';
 import { useObtainMethodFilters } from '@/hooks/Cars/useObtainMethodFilters';
 import { useObtainFilteredCars } from '@/hooks/Cars/useObtainFilteredCars';
 import { useRemovedFilteredCars } from '@/hooks/Cars/useRemovedFilteredCars';
 import { useTrackerMode } from '@/hooks/shared/useTrackerMode';
 import { getAllCarTrackingData } from '@/utils/shared/StorageUtils';
+import { applyCarSort } from '@/utils/Cars/ViewMode/sortByGarageOrder';
 
-/** Loads, filters and paginates cars for the Cars page. */
+/** Loads, filters, sorts and paginates cars for the Cars page. */
 export function useCarPageData() {
   const handlers = useCarHandlers();
   const { searchTerm, selectedStars, selectedBrand, selectedCountry, selectedClass, selectedRarity } =
     handlers;
   const toggles = useCarToggles();
   const { showOwned, showKeyCars, showRemoved, clearRemoved } = toggles;
+  const sort = useCarSort();
 
   const { trackerMode } = useTrackerMode();
   const tracking = getAllCarTrackingData();
@@ -33,7 +37,11 @@ export function useCarPageData() {
   });
 
   const visibleCars = useRemovedFilteredCars(attributeFilteredCars, showRemoved);
-  const filteredCars = useObtainFilteredCars(visibleCars, obtainMethod.values);
+  const sortedCars = useMemo(
+    () => applyCarSort(visibleCars, sort.sortMode),
+    [visibleCars, sort.sortMode]
+  );
+  const filteredCars = useObtainFilteredCars(sortedCars, obtainMethod.values);
 
   const filtersKey = JSON.stringify([
     searchTerm,
@@ -46,6 +54,7 @@ export function useCarPageData() {
     showKeyCars,
     showRemoved,
     obtainMethod.values,
+    sort.sortMode,
   ]);
 
   const pagination = useCarPagination(filteredCars, filtersKey);
@@ -58,6 +67,7 @@ export function useCarPageData() {
   return {
     handlers,
     toggles,
+    sort,
     trackerMode,
     cars,
     loading,

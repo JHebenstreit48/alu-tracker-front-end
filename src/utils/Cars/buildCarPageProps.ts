@@ -3,7 +3,7 @@ import type { CarPageData } from '@/types/Cars/carPageData';
 
 /** Turns the Cars page data into the props PageBody expects. */
 export function buildCarPageProps(data: CarPageData): CarDataProps {
-  const { handlers, toggles, obtainMethod, pagination } = data;
+  const { handlers, toggles, sort, obtainMethod, pagination } = data;
 
   return {
     loading: data.loading,
@@ -39,6 +39,10 @@ export function buildCarPageProps(data: CarPageData): CarDataProps {
       values: obtainMethod.values,
       onChange: obtainMethod.setValue,
       onReset: obtainMethod.reset,
+    },
+    viewMode: {
+      sortMode: sort.sortMode,
+      onSortModeChange: sort.setSortMode,
     },
     cars: pagination.paginatedCars,
     selectedClass: handlers.selectedClass,

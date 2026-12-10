@@ -12,6 +12,7 @@ export default function CarData({
   error,
   filterProps,
   obtainMethodProps,
+  viewMode,
   cars,
   selectedClass,
   pagination,
@@ -37,6 +38,7 @@ export default function CarData({
           <CarsResults
             loading={loading}
             trackerMode={trackerMode}
+            viewMode={viewMode}
             cars={cars}
             selectedClass={selectedClass}
             pagination={pagination}

@@ -1,6 +1,7 @@
 import type { Car } from '@/types/shared/car';
 import type { PageSize } from '@/utils/Cars/Filters/pagination';
 import type { ObtainMethodFiltersProps } from '@/types/Cars/Filters/ObtainMethodFiltersProps';
+import type { SortToggleProps } from '@/types/Cars/ViewMode/sortToggleProps';
 
 export interface CarFilterProps {
   searchTerm: string;
@@ -43,6 +44,7 @@ export interface CarDataProps {
   error?: string | null;
   filterProps: CarFilterProps;
   obtainMethodProps: ObtainMethodFiltersProps;
+  viewMode: SortToggleProps;
   cars: Car[];
   selectedClass: string;
   pagination: CarPaginationProps;
