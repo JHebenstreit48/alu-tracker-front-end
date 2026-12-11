@@ -1,10 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import type { Car } from '@/types/shared/car';
 import type { ObtainMethodFilterValues } from '@/types/Cars/Filters/ObtainMethodFiltersProps';
-import {
-  useFilteredCarsContext,
-  setLocalFilteredCars,
-} from '@/context/Cars/filteredCarsContext';
+import { useFilteredCarsContext } from '@/hooks/Cars/useFilteredCarsContext';
+import { setLocalFilteredCars } from '@/utils/Cars/Filters/localFilteredCars';
 import { matchesObtainMethod } from '@/utils/Cars/Filters/matchObtainMethod';
 
 /** Applies the Obtain Method filter, then shares the result with the filtered-cars context. */

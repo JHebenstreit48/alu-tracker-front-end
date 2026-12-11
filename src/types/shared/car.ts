@@ -25,11 +25,6 @@ export interface NewStatsFormat {
   gold?: { gold?: StatBlock };
 }
 
-/**
- * Structured method: dates as ISO strings, e.g. "2026-09-15".
- * debut: the car's first source, still running (also counts as "original" in filters).
- * objective: a cup objective (win with another car), not a pack.
- */
 export type ObtainableMethodObject = {
   area?: string;
   section?: string;
@@ -43,10 +38,6 @@ export type ObtainableMethodObject = {
   end?: string;
 };
 
-/**
- * A method is either the current string format, e.g. "Legend Pass (Sep 15 - Oct 14, 2026)",
- * or the structured object format. Both render the same way.
- */
 export type ObtainableMethod = string | ObtainableMethodObject;
 
 /** Single group in the obtainableVia array — groups methods by status */
@@ -68,11 +59,6 @@ export interface Car {
   model: string;
   country?: string;
   rarity: string;
-  /**
-   * New format: array of { status, methods[] } objects grouped by status
-   * Legacy format: array of strings or a single string
-   * Empty array or null = no data yet
-   */
   obtainableVia?: ObtainableViaEntry[] | string[] | string | null;
   class: string;
   stars: number;
@@ -80,13 +66,9 @@ export interface Car {
   normalizedKey?: string;
   sources?: string[];
   addedDate?: string;
+  garageOrder?: number | null;
 }
 
-/**
- * Transitional FullCar:
- * - Keeps OLD flat fields via StockStats/GoldMaxStats/MaxStarStats
- * - Adds NEW nested fields via NewStatsFormat
- */
 export type FullCar = Car &
   GoldMaxStats &
   Blueprints &

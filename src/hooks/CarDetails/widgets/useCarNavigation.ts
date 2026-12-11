@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { normalizeString } from "@/utils/shared/StorageUtils";
-import { getLocalFilteredCars } from "@/context/Cars/filteredCarsContext";
+import { getLocalFilteredCars } from "@/utils/Cars/Filters/localFilteredCars";
 import type { CarsLocationState } from "@/types/shared/car";
 
 export function useCarNavigation(slug: string | undefined) {
@@ -9,6 +9,8 @@ export function useCarNavigation(slug: string | undefined) {
   const location = useLocation();
   const [trackerMode, setTrackerMode] = useState(false);
 
+  // slug is intentional: re-read the saved list whenever the car changes
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const filteredCars = useMemo(() => getLocalFilteredCars(), [slug]);
 
   const unitPreference = useMemo<"metric" | "imperial">(

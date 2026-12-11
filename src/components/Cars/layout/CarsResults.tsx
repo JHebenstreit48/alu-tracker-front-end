@@ -4,17 +4,19 @@ import ClassTables from '@/components/Cars/ClassTables/ClassTables';
 import DataNotice from '@/components/Cars/DataNotice/DataNotice';
 import CarCount from '@/components/Cars/Filters/pagination/carCount';
 import Pagination from '@/components/Cars/Filters/pagination/pagination';
+import SortToggle from '@/components/Cars/ViewMode/SortToggle';
 import type { CarDataProps } from '@/types/Cars/Filters/carPageProps';
 
 type CarsResultsProps = Pick<
   CarDataProps,
-  'loading' | 'trackerMode' | 'cars' | 'selectedClass' | 'pagination'
+  'loading' | 'trackerMode' | 'viewMode' | 'cars' | 'selectedClass' | 'pagination'
 >;
 
 /** Right column pieces; each is placed by .carsLayout's grid. */
 export default function CarsResults({
   loading,
   trackerMode,
+  viewMode,
   cars,
   selectedClass,
   pagination,
@@ -30,23 +32,27 @@ export default function CarsResults({
   return (
     <>
       <div ref={toolbarRef} className="carsToolbar">
-        <div className="carsToolbar__info">
-          <CarCount
-            rangeStart={pagination.rangeStart}
-            rangeEnd={pagination.rangeEnd}
-            totalFiltered={pagination.totalFiltered}
-          />
-          <DataNotice />
-        </div>
+        <SortToggle sortMode={viewMode.sortMode} onSortModeChange={viewMode.onSortModeChange} />
 
-        {showPagination && (
-          <Pagination
-            currentPage={pagination.currentPage}
-            totalPages={pagination.totalPages}
-            onPageChange={changePage}
-            position="top"
-          />
-        )}
+        <div className="carsToolbar__end">
+          <div className="carsToolbar__info">
+            <CarCount
+              rangeStart={pagination.rangeStart}
+              rangeEnd={pagination.rangeEnd}
+              totalFiltered={pagination.totalFiltered}
+            />
+            <DataNotice />
+          </div>
+
+          {showPagination && (
+            <Pagination
+              currentPage={pagination.currentPage}
+              totalPages={pagination.totalPages}
+              onPageChange={changePage}
+              position="top"
+            />
+          )}
+        </div>
       </div>
 
       <ClassTables
