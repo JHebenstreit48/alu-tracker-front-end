@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useSourcesDataset } from "@/hooks/About/sources/useSourcesDataset";
-import SourcePill from "@/components/About/Sources/SourcePill";
+import SourcePill from "@/components/about/sources/sourcePill";
 
 export default function SourcesDetected() {
   const { state, cars, error, derived } = useSourcesDataset();
