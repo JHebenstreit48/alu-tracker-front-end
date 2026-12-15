@@ -1,5 +1,5 @@
-import CarsResults from '@/components/Cars/layout/CarsResults';
-import CarsSidebar from '@/components/Cars/layout/CarsSidebar';
+import CarsResults from '@/components/cars/layout/CarsResults';
+import CarsSidebar from '@/components/cars/layout/CarsSidebar';
 import Header from '@/components/Shared/header/Header';
 import PageTab from '@/components/Shared/Navigation/PageTab';
 

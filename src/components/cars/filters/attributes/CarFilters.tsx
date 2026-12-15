@@ -1,8 +1,8 @@
 import { CarFiltersProps } from '@/types/Cars/Filters/CarFiltersProps';
 
-import Dropdowns from '@/components/Cars/Filters/attributes/Dropdowns';
-import Checkboxes from '@/components/Cars/Filters/attributes/Checkboxes';
-import SearchBar from '@/components/Cars/Filters/attributes/SearchBar';
+import Dropdowns from '@/components/cars/filters/attributes/Dropdowns';
+import Checkboxes from '@/components/cars/filters/attributes/Checkboxes';
+import SearchBar from '@/components/cars/filters/attributes/SearchBar';
 
 import '@/scss/cars/index.scss';
 

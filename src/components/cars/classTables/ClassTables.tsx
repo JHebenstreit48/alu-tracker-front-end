@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { generateCarKey } from '@/utils/shared/StorageUtils';
 import { getRemovedInfo } from '@/utils/Cars/getRemovedInfo';
-import OwnedGoldHighlighter from '@/components/Cars/ClassTables/OwnedGoldHighlighter';
-import RemovedTag from '@/components/Cars/ClassTables/RemovedTag';
-import KeyCarIcon from '@/components/Cars/ClassTables/KeyCarIcon';
+import OwnedGoldHighlighter from '@/components/cars/classTables/OwnedGoldHighlighter';
+import RemovedTag from '@/components/cars/classTables/RemovedTag';
+import KeyCarIcon from '@/components/cars/classTables/KeyCarIcon';
 import { FavoriteHeart } from '@/components/Shared/CarsAndBrands';
-import { CarImageCell } from '@/components/Cars/ClassTables/CarImageCell';
+import { CarImageCell } from '@/components/cars/classTables/CarImageCell';
 import { useCarListTracking } from '@/hooks/Cars/useCarListTracking';
 import type { ClassTablesProps } from '@/types/Cars/Tables/classTables';
 

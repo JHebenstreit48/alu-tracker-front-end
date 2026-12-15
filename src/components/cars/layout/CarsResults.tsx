@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 
-import ClassTables from '@/components/Cars/ClassTables/ClassTables';
-import DataNotice from '@/components/Cars/DataNotice/DataNotice';
-import CarCount from '@/components/Cars/Filters/pagination/carCount';
-import Pagination from '@/components/Cars/Filters/pagination/pagination';
-import SortToggle from '@/components/Cars/ViewMode/SortToggle';
+import ClassTables from '@/components/cars/classTables/ClassTables';
+import DataNotice from '@/components/cars/dataNotice/DataNotice';
+import CarCount from '@/components/cars/filters/pagination/carCount';
+import Pagination from '@/components/cars/filters/pagination/pagination';
+import SortToggle from '@/components/cars/viewMode/SortToggle';
 import type { CarDataProps } from '@/types/Cars/Filters/carPageProps';
 
 type CarsResultsProps = Pick<
