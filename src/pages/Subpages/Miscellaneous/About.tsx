@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from '@/components/Shared/header/Header';
 import PageTab from '@/components/Shared/Navigation/PageTab';
-import AboutTabs from '@/components/About/AboutTabs';
+import AboutTabs from '@/components/about/aboutTabs';
 
 import '@/scss/about/index.scss';
 
