@@ -1,13 +1,6 @@
 @use '@scss/globals/index' as *;
 @use 'tokens' as *;
 
-/* ====================================
-   Shared side panel shell (transparent)
-   Stretches to the carousel's height so
-   both sides line up top and bottom.
-   Phone landscape: compact, headings hidden visually
-   (still read by screen readers).
-   ==================================== */
 .home-panel {
   display: flex;
   flex-direction: column;
@@ -47,18 +40,11 @@
     gap: 1.25rem;
   }
 
-  /* Landscape: no gap (heading is hidden), keeps height: 100% */
   @include phone-landscape-short {
     gap: 0;
   }
 }
 
-/* ====================================
-   Quick start (left)
-   Three cards share the column height evenly.
-   Phone landscape: three buttons, names only,
-   sharing the carousel's height.
-   ==================================== */
 .home-quick {
   &__list {
     display: flex;
@@ -208,12 +194,6 @@
   }
 }
 
-/* ====================================
-   What's new (right)
-   Card fills the column height.
-   Phone landscape: compact card (date, headline, link),
-   stretched to the carousel's height, content centered.
-   ==================================== */
 .home-news {
   &__card {
     display: flex;
@@ -291,7 +271,13 @@
     }
 
     @include phone-landscape-short {
-      display: none;
+      display: -webkit-box;
+      overflow: hidden;
+      font-size: 0.85rem;
+      line-height: 1.3;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
   }
 

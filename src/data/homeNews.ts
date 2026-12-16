@@ -2,9 +2,9 @@ import type { HomeNewsItem } from "@/types/Home/home";
 
 export const homeNews: HomeNewsItem = {
   date: "December 2026",
-  headline: "New season update",
+  headline: "Shell & Snow Season",
   summary:
-    "New cars arrive with the next update. Their data will be added as soon as it's confirmed.",
+    "Turtles, Drive Syndicate 18 and Christmas take over until Jan 7, with 8 new cars including the Sadair's Spear and TMNT Ford GT.",
   path: "/cars",
   linkText: "Browse all cars",
 };
