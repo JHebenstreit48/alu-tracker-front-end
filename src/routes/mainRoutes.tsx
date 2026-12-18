@@ -1,13 +1,13 @@
 import { lazy } from 'react';
 
-const Home = lazy(() => import('@/pages/MainPages/Home/Home'));
-const Brands = lazy(() => import('@/pages/MainPages/Brands/Brands'));
+const Home = lazy(() => import('@/pages/mainPages/home/Home'));
+const Brands = lazy(() => import('@/pages/mainPages/brands/Brands'));
 const BrandInfo = lazy(() => import('@/pages/Subpages/Miscellaneous/BrandInfo'));
-const Cars = lazy(() => import('@/pages/MainPages/CarInfo/Cars'));
-const GarageLevels = lazy(() => import('@/pages/MainPages/GarageLevels/GarageLevels'));
-const LegendStorePrices = lazy(() => import('@/pages/MainPages/LegendStore/LegendStore'));
-const CarLab = lazy(() => import('@/pages/MainPages/carLab/CarLab'));
-const Feedback = lazy(() => import('@/pages/MainPages/Feedback/Feedback'));
+const Cars = lazy(() => import('@/pages/mainPages/carInfo/Cars'));
+const GarageLevels = lazy(() => import('@/pages/mainPages/garageLevels/GarageLevels'));
+const LegendStorePrices = lazy(() => import('@/pages/mainPages/legendStore/LegendStore'));
+const CarLab = lazy(() => import('@/pages/mainPages/carLab/CarLab'));
+const Feedback = lazy(() => import('@/pages/mainPages/feedback/Feedback'));
 const QRCodePage = lazy(() => import('@/pages/Subpages/Miscellaneous/qrCode'));
 const PrivacyPolicy = lazy(() => import('@/pages/Subpages/Miscellaneous/PrivacyPolicy'));
 

@@ -4,16 +4,13 @@ import { resolve } from 'path';
 import { execSync } from 'child_process';
 import { readFileSync } from 'fs';
 
-// =============================
-// App Version (git tag + commits since)
-// =============================
 function getAppVersion(): string {
   const run = (cmd: string) =>
     execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
 
   try {
     const tag = run('git describe --tags --abbrev=0');
-    const count = run(`git rev-list ${tag}..HEAD --count`);
+    const count = run(`git rev-list ${tag}..HEAD --count --no-merges`);
     return `${tag.replace(/^v/, '')}.${count}`;
   } catch {
     const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8'));
@@ -48,9 +45,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          // Core React
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          // Firebase
           'vendor-firebase': [
             'firebase/app',
             'firebase/auth',

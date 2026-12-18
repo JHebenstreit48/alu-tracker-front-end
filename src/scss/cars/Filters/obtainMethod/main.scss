@@ -1,10 +1,5 @@
 @use '@scss/globals/index' as *;
 
-/* ==============================
-   Obtain Method (tightened spacing)
-   Sidebar: 2 per row | Tablet: 3 per row | Phone: 2 per row
-   Phones (portrait and landscape): tighter spacing
-   ============================== */
 .obtainMethodFilters {
   box-sizing: border-box;
   width: 100%;
@@ -60,7 +55,7 @@
     align-items: end;
 
     @include maxw($tablet-landscape) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       column-gap: 1.25rem;
     }
 
@@ -94,6 +89,30 @@
 
     @include phone-landscape-short {
       gap: 0.2rem;
+    }
+
+    &--full {
+      grid-column: 1 / -1;
+
+      .obtainMethodSelect {
+        width: calc((100% - 0.8rem) / 2);
+
+        @include maxw($tablet-landscape) {
+          width: calc((100% - 3 * 1.25rem) / 4);
+        }
+
+        @include maxw($tablet-portrait) {
+          width: calc((100% - 1.25rem) / 2);
+        }
+
+        @include maxw($cellphone-portrait) {
+          width: calc((100% - 0.6rem) / 2);
+        }
+
+        @include maxw(360px) {
+          width: 100%;
+        }
+      }
     }
   }
 
@@ -153,7 +172,6 @@
     padding-right: 1.5rem;
   }
 
-  /* Phone portrait: tighter padding, text stays 1rem */
   @include maxw($cellphone-portrait) {
     padding: 0.7rem 0.75rem;
     font-size: 1rem;
@@ -162,7 +180,6 @@
       0 6px 16px rgba(0, 0, 0, 0.5);
   }
 
-  /* Phone landscape: tighter padding */
   @include phone-landscape-short {
     padding: 0.7rem 1rem;
     font-size: 1rem;

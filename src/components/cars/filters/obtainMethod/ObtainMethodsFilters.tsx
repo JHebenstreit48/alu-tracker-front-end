@@ -13,6 +13,7 @@ type SelectConfig = {
   label: string;
   allLabel: string;
   allLast?: boolean;
+  full?: boolean;
   options: SelectOption[];
 };
 
@@ -23,6 +24,14 @@ const ObtainMethodFilters = ({ cars, values, onChange, onReset }: ObtainMethodFi
   const options = useMemo(() => getObtainMethodOptions(cars, values), [cars, values]);
 
   const selects: SelectConfig[] = [
+    {
+      key: 'status',
+      label: 'Status',
+      allLabel: 'All (past and current)',
+      allLast: true,
+      full: true,
+      options: options.statuses.map((status) => ({ value: status, label: formatStatus(status) })),
+    },
     { key: 'area', label: 'Area', allLabel: 'All Areas', options: toOptions(options.areas) },
     { key: 'section', label: 'Section', allLabel: 'All Sections', options: toOptions(options.sections) },
     {
@@ -37,19 +46,10 @@ const ObtainMethodFilters = ({ cars, values, onChange, onReset }: ObtainMethodFi
       allLabel: 'All Packs',
       options: options.packs.map((pack) => ({ value: pack, label: `${pack} pack` })),
     },
-    {
-      key: 'status',
-      label: 'Status',
-      allLabel: 'All (past and current)',
-      allLast: true,
-      options: options.statuses.map((status) => ({ value: status, label: formatStatus(status) })),
-    },
   ];
 
   return (
     <section className="obtainMethodFilters">
-      {/* Phones only: CSS uses this to fold the box (unticked = folded).
-          Turned off on tablets/desktop. */}
       <input type="checkbox" id="obtainMethodFold" className="obtainMethodFold" />
 
       <h2 className="obtainMethodHeading">
@@ -65,10 +65,13 @@ const ObtainMethodFilters = ({ cars, values, onChange, onReset }: ObtainMethodFi
       </p>
 
       <div className="obtainMethodBody">
-        {selects.map(({ key, label, allLabel, allLast, options: list }) => {
+        {selects.map(({ key, label, allLabel, allLast, full, options: list }) => {
           const allOption = <option value="">{allLabel}</option>;
           return (
-            <label key={key} className="obtainMethodField">
+            <label
+              key={key}
+              className={`obtainMethodField${full ? ' obtainMethodField--full' : ''}`}
+            >
               <span className="obtainMethodLabel">{label}:</span>
               <select
                 className="obtainMethodSelect"

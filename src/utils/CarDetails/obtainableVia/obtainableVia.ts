@@ -14,13 +14,12 @@ export type MethodAreaGroup = {
 
 /** Display order: what's available now first, history last. */
 const STATUS_ORDER: readonly ObtainableStatus[] = [
-  'current',
   'upcoming',
-  'recent',
-  'original',
+  'current',
   'inactive',
-  'obsolete',
   'removed',
+  'obsolete',
+  'original',
 ];
 
 /** Display order for areas inside a status group; legacy methods last. */

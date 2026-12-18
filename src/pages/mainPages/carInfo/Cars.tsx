@@ -1,4 +1,4 @@
-import CarData from '@/components/Cars/PageBody';
+import CarData from '@/components/cars/pageBody';
 import { FilteredCarsProvider } from '@/context/Cars/filteredCarsContext';
 import { useCarPageData } from '@/hooks/Cars/useCarPageData';
 import { buildCarPageProps } from '@/utils/Cars/buildCarPageProps';

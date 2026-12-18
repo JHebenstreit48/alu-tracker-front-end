@@ -2,10 +2,10 @@ import { lazy } from 'react';
 import { Navigate } from 'react-router-dom';
 
 const About = lazy(() => import('@/pages/Subpages/Miscellaneous/About'));
-const AboutContent = lazy(() => import('@/components/About/AboutContent'));
-const AboutCommunity = lazy(() => import('@/components/About/AboutCommunity'));
-const GameInfo = lazy(() => import('@/components/About/GameInfo'));
-const SourcesContent = lazy(() => import('@/components/About/Sources/SourcesContent'));
+const AboutContent = lazy(() => import('@/components/about/aboutContent'));
+const AboutCommunity = lazy(() => import('@/components/about/aboutCommunity'));
+const GameInfo = lazy(() => import('@/components/about/gameInfo'));
+const SourcesContent = lazy(() => import('@/components/about/sources/sourcesContent'));
 
 export const aboutRoutes = [
   {
