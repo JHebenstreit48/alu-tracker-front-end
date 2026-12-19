@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent } from 'react';
 
 type UseCarouselOpts = {
   length: number;
@@ -6,70 +6,77 @@ type UseCarouselOpts = {
   pauseOnHover?: boolean;
 };
 
-export function useCarousel({
-  length,
-  intervalMs = 2500,
-  pauseOnHover = true,
-}: UseCarouselOpts) {
+const TOUCH_RESUME_MS = 6000;
+
+const prefersReducedMotion = (): boolean =>
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+
+export function useCarousel({ length, intervalMs = 5000, pauseOnHover = true }: UseCarouselOpts) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [userPaused, setUserPaused] = useState(prefersReducedMotion);
   const last = useMemo(() => Math.max(0, length - 1), [length]);
+  const touchTimer = useRef<number | undefined>(undefined);
 
-  const pausedRef = useRef(paused);
+  const pausedRef = useRef(false);
   useEffect(() => {
-    pausedRef.current = paused;
-  }, [paused]);
+    pausedRef.current = held || userPaused;
+  }, [held, userPaused]);
 
-  // Auto-advance with tab visibility reset
+  // Auto-advance; restarts on tab return so it never fires a backlog of slides.
   useEffect(() => {
     if (length <= 1) return;
-
-    let id: number;
-
+    let id: number | undefined;
     const start = () => {
       id = window.setInterval(() => {
         if (pausedRef.current) return;
         setActive((i) => (i >= last ? 0 : i + 1));
       }, Math.max(1200, intervalMs));
     };
-
     const onVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        // Tab came back into focus — clear old stale interval and
-        // start a fresh one so it doesn't fire immediately
-        window.clearInterval(id);
-        start();
-      } else {
-        // Tab hidden — clear interval entirely to avoid throttled catchup
-        window.clearInterval(id);
-      }
+      window.clearInterval(id);
+      if (document.visibilityState === 'visible') start();
     };
-
-    document.addEventListener("visibilitychange", onVisibilityChange);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     start();
-
     return () => {
       window.clearInterval(id);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, [length, last, intervalMs]);
 
-  const prev = useCallback(
-    () => setActive((i) => (i <= 0 ? last : i - 1)),
-    [last]
-  );
+  useEffect(() => () => window.clearTimeout(touchTimer.current), []);
 
-  const next = useCallback(
-    () => setActive((i) => (i >= last ? 0 : i + 1)),
-    [last]
-  );
+  const prev = useCallback(() => setActive((i) => (i <= 0 ? last : i - 1)), [last]);
+  const next = useCallback(() => setActive((i) => (i >= last ? 0 : i + 1)), [last]);
 
-  const hoverProps = pauseOnHover
+  // Phones have no hover, so a tap holds the current car for a few seconds.
+  const holdAfterTouch = () => {
+    setHeld(true);
+    window.clearTimeout(touchTimer.current);
+    touchTimer.current = window.setTimeout(() => setHeld(false), TOUCH_RESUME_MS);
+  };
+
+  const pauseProps = pauseOnHover
     ? {
-        onMouseEnter: () => setPaused(true),
-        onMouseLeave: () => setPaused(false),
+        onMouseEnter: () => setHeld(true),
+        onMouseLeave: () => setHeld(false),
+        onFocus: () => setHeld(true),
+        onBlur: (event: FocusEvent<HTMLElement>) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false);
+        },
+        onTouchStart: holdAfterTouch,
       }
     : {};
 
-  return { active, setActive, prev, next, hoverProps };
+  return {
+    active,
+    setActive,
+    prev,
+    next,
+    userPaused,
+    togglePause: () => setUserPaused((paused) => !paused),
+    pauseProps,
+  };
 }

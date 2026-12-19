@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ImageCarouselType } from "@/data/imagesForCarousel";
-import { useCarousel } from "@/hooks/home/useCarousel";
-import { Slide } from "@/components/home/slide";
-import { getCarImageUrl } from "@/utils/shared/imageUrl";
+import { useEffect, useMemo } from 'react';
+import type { ImageCarouselType } from '@/types/home/carousel';
+import CarouselControls from '@/components/home/carouselControls';
+import { Slide } from '@/components/home/slide';
+import { useCarousel, useCarouselTrack } from '@/hooks/home';
+import { getCarImageUrl } from '@/utils/shared/imageUrl';
+import { shuffleAfterFirst } from '@/utils/shared/shuffle';
 
 type Props = {
   project: ImageCarouselType[];
@@ -10,69 +12,23 @@ type Props = {
   pauseOnHover?: boolean;
 };
 
-export default function ImageCarousel({
-  project,
-  intervalMs = 2500,
-  pauseOnHover = true,
-}: Props) {
-  const slides = useMemo<ImageCarouselType[]>(() => project ?? [], [project]);
-
-  const slidesPlus = useMemo<ImageCarouselType[]>(
+export default function ImageCarousel({ project, intervalMs = 5000, pauseOnHover = true }: Props) {
+  // The first car always leads; the rest shuffle once per visit.
+  const slides = useMemo(() => shuffleAfterFirst(project ?? []), [project]);
+  const slidesPlus = useMemo(
     () => (slides.length > 0 ? [...slides, slides[0]] : slides),
     [slides]
   );
 
-  const { active, setActive, hoverProps } = useCarousel({
-    length: slides.length,
-    intervalMs,
-    pauseOnHover,
-  });
+  const carousel = useCarousel({ length: slides.length, intervalMs, pauseOnHover });
+  const { active } = carousel;
+  const track = useCarouselTrack(active, slides.length);
 
-  const prevActiveRef = useRef(0);
-  const [displayIndex, setDisplayIndex] = useState(0);
-  const [txEnabled, setTxEnabled] = useState(true);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const n = slides.length;
-    const prev = prevActiveRef.current;
-    if (n === 0) return;
-    if (prev === n - 1 && active === 0) {
-      setDisplayIndex(n);
-    } else {
-      setDisplayIndex(active);
-    }
-    prevActiveRef.current = active;
-  }, [active, slides.length]);
-
-  const displayIndexRef = useRef(displayIndex);
-  useEffect(() => {
-    displayIndexRef.current = displayIndex;
-  }, [displayIndex]);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const onEnd = (): void => {
-      const n = slides.length;
-      if (n > 0 && displayIndexRef.current === n) {
-        setTxEnabled(false);
-        setDisplayIndex(0);
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => setTxEnabled(true))
-        );
-      }
-    };
-    el.addEventListener("transitionend", onEnd);
-    return () => el.removeEventListener("transitionend", onEnd);
-  }, [slides.length]);
-
-  // NEW: only preload the upcoming slide, not all 26
+  // Preloads only the next car, not all of them.
   useEffect(() => {
     if (slides.length <= 1) return;
-    const nextIndex = (active + 1) % slides.length;
     const img = new Image();
-    img.src = getCarImageUrl(slides[nextIndex].path);
+    img.src = getCarImageUrl(slides[(active + 1) % slides.length].path);
   }, [active, slides]);
 
   if (slides.length === 0) return null;
@@ -83,30 +39,30 @@ export default function ImageCarousel({
       className="carousel slide"
       aria-roledescription="carousel"
       aria-label="Featured cars"
-      {...hoverProps}
+      {...carousel.pauseProps}
     >
-      <div className="carousel-inner" onFocus={() => setActive(active)}>
-        <div
-          ref={trackRef}
-          className="carousel-track"
-          style={{
-            transform: `translateX(-${displayIndex * 100}%)`,
-            transition: txEnabled ? "transform 600ms ease-in-out" : "none",
-            display: "flex",
-            width: "100%",
-          }}
-        >
-          {slidesPlus.map((image, i) => (
+      <div className="carousel-inner">
+        <div ref={track.trackRef} className="carousel-track" style={track.style}>
+          {slidesPlus.map((car, i) => (
             <Slide
               key={i}
-              src={getCarImageUrl(image.path)}
-              alt={image.name}
+              src={getCarImageUrl(car.path)}
+              name={car.name}
+              href={car.slug ? `/cars/${car.slug}` : undefined}
               isActive={i === active}
               eager={i === 0}
             />
           ))}
         </div>
       </div>
+      {slides.length > 1 && (
+        <CarouselControls
+          paused={carousel.userPaused}
+          onPrev={carousel.prev}
+          onNext={carousel.next}
+          onToggle={carousel.togglePause}
+        />
+      )}
     </div>
   );
 }

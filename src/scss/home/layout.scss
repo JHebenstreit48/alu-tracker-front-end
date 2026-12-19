@@ -3,11 +3,6 @@
 
 /* ====================================
    Home page body
-   Centers the content between header and footer
-   so leftover space is split evenly above and below.
-   9.5rem ≈ desktop header + footer height.
-   13.5rem ≈ phone header + footer height (footer wraps on phones).
-   Phone landscape: starts under the header (fits without scrolling).
    ==================================== */
 .home-body {
   display: flex;
@@ -29,12 +24,7 @@
 }
 
 /* ====================================
-   Home Layout
-   Desktop: quick start | carousel | what's new
-   Laptop/tablet: carousel on top, panels side by side below
-   Phone portrait: what's new | carousel | quick start (stacked)
-   Phone landscape: small quick start | carousel | small what's new
-   (side panels match the carousel's height)
+   Home layout
    ==================================== */
 .home-layout {
   display: grid;
@@ -59,7 +49,7 @@
     grid-area: news;
   }
 
-  /* 24" monitor — 1920 × 1080 */
+  /* 24" monitor */
   @include desktop-1080p-up {
     grid-template-columns: 19rem minmax(0, 1fr) 19rem;
     gap: 2rem;
@@ -67,7 +57,7 @@
     max-width: 120rem;
   }
 
-  /* 27" 4K at 150% scaling (reports 2560 wide) */
+  /* 27" 4K at 150% scaling */
   @include desktop-1440p-up {
     grid-template-columns: 24rem minmax(0, 1fr) 24rem;
     gap: 2.5rem;
@@ -76,7 +66,7 @@
     margin: 2rem auto;
   }
 
-  /* 4K at 100% scaling (reports 3840 wide) */
+  /* 4K at 100% scaling */
   @include desktop-4k-up {
     grid-template-columns: 32rem minmax(0, 1fr) 32rem;
     gap: 3rem;
@@ -97,7 +87,7 @@
     max-width: 40rem;
   }
 
-  /* Phone portrait: what's new on top, quick start under the carousel */
+  /* Phone portrait: what's new, carousel, quick start */
   @include maxw($cellphone-portrait) {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -110,7 +100,7 @@
     margin: 0 auto 0.9rem;
   }
 
-  /* Phone landscape: small panels on both sides, same height as the carousel */
+  /* Phone landscape: small panels either side of the carousel */
   @include phone-landscape-short {
     grid-template-columns: 11rem minmax(0, 1fr) 11rem;
     grid-template-areas: 'quick carousel news';
@@ -123,7 +113,7 @@
 }
 
 /* ====================================
-   Tip pill under the layout
+   Tip pill
    ==================================== */
 .home-note {
   display: flex;
@@ -198,12 +188,12 @@
     padding: 0.9rem 1.75rem 0.9rem 0.9rem;
   }
 
-  /* Text wraps to two lines here: rounded box instead of a pill */
+  /* Text wraps to two lines: rounded box instead of a pill */
   @include maxw($tablet-portrait) {
     border-radius: 16px;
   }
 
-  /* Phone portrait: badge beside the text, full width, compact */
+  /* Phone portrait: full width, compact */
   @include maxw($cellphone-portrait) {
     align-items: flex-start;
     gap: 0.6rem;
@@ -214,7 +204,7 @@
     border-radius: 12px;
   }
 
-  /* Phone landscape: full screen width under the carousel */
+  /* Phone landscape: full width under the carousel */
   @include phone-landscape-short {
     gap: 0.75rem;
     width: calc(100% - 2rem);
