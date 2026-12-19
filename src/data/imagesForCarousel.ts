@@ -1,12 +1,10 @@
-export type ImageCarouselType = {
-  path: string;
-  name: string;
-};
+import type { ImageCarouselType } from '@/types/home/carousel';
 
 const Carousel: ImageCarouselType[] = [
-  { path: '/images/cars/P/Pagani/huayrabc.webp', name: 'Pagani Huayra BC' },
-  { path: '/images/cars/K/Koenigsegg/jesko.webp', name: 'Koenigsegg Jesko' },
-  { path: '/images/cars/D/Devel/sixteen.webp', name: 'Devel Sixteen' },
+  { path: '/images/cars/P/Pagani/huayrabc.webp', name: 'Pagani Huayra BC', slug: 'pagani_huayra_bc' },
+  { path: '/images/cars/K/Koenigsegg/jesko.webp', name: 'Koenigsegg Jesko', slug: 'koenigsegg_jesko' },
+  { path: '/images/cars/K/Koenigsegg/sadairsspear.webp', name: 'Koenigsegg Sadair\'s Spear', slug: 'koenigsegg_sadairs_spear' },
+  { path: '/images/cars/D/Devel/sixteen.webp', name: 'Devel Sixteen', slug: 'devel_sixteen' },
   { path: '/images/cars/L/Lamborghini/huracanevospyder.webp', name: 'Lamborghini Huracán EVO Spyder' },
   { path: '/images/cars/M/McLaren/speedtail.webp', name: 'McLaren Speedtail' },
   { path: '/images/cars/L/Lamborghini/sianfkp37.webp', name: 'Lamborghini Sián FKP 37' },

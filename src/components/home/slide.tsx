@@ -21,11 +21,6 @@ function SlideBase({ src, name, href, isActive, eager = false }: SlideProps) {
       />
       <div className="carousel-caption">
         <p>{name}</p>
-        {href && (
-          <span className="carousel-hint" aria-hidden="true">
-            View details →
-          </span>
-        )}
       </div>
     </div>
   );
@@ -37,6 +32,7 @@ function SlideBase({ src, name, href, isActive, eager = false }: SlideProps) {
           to={href}
           className="carousel-link"
           tabIndex={isActive ? 0 : -1}
+          title={`View ${name} details`}
           aria-label={`View ${name} details`}
         >
           {body}

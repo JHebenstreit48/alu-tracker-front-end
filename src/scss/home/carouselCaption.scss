@@ -10,6 +10,7 @@
     bottom: 0;
     inset-inline: 0;
     background: rgba(0, 0, 0, 0.75);
+    border-top: 1px solid transparent;
     color: $gold-text;
     padding: 1rem 1.25rem;
     text-align: center;
@@ -17,10 +18,13 @@
     letter-spacing: 1.5px;
     z-index: 2;
     text-shadow: 0 0 8px rgba($gold, 0.5);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 
     p {
       margin: 0;
       font-weight: 600;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 2px;
     }
 
     @include maxw($tablet-portrait) {
@@ -39,48 +43,13 @@
     }
   }
 
-  .carousel-link .carousel-caption {
-    padding-inline: 9rem;
+  .carousel-link:hover .carousel-caption,
+  .carousel-link:focus-visible .carousel-caption {
+    background: rgba(0, 0, 0, 0.88);
+    border-top-color: rgba($gold, 0.6);
 
-    @include maxw($tablet-portrait) {
-      padding-inline: 0.75rem;
+    p {
+      text-decoration: underline;
     }
-
-    @include maxw($cellphone-portrait) {
-      padding-inline: 0.5rem;
-    }
-
-    @include phone-landscape-short {
-      padding-inline: 0.75rem;
-    }
-  }
-
-  .carousel-hint {
-    position: absolute;
-    top: 50%;
-    right: 1.25rem;
-    transform: translateY(-50%);
-    font-size: 0.6em;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-
-    @include maxw($tablet-portrait) {
-      display: none;
-    }
-
-    @include phone-landscape-short {
-      display: none;
-    }
-
-    @media (hover: none) {
-      display: none;
-    }
-  }
-
-  .carousel-link:hover .carousel-hint,
-  .carousel-link:focus-visible .carousel-hint {
-    opacity: 1;
   }
 }
