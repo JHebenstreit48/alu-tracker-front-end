@@ -5,7 +5,9 @@ import ObtainableViaMethods from '@/components/CarDetails/Tables/ObtainableVia/O
 import useCollapsedGroups, {
   isOpenByDefault,
 } from '@/hooks/CarDetails/obtainableVia/useCollapsedGroups';
+
 import {
+  applyRemovedOrder,
   getAutoOpenStatus,
   getLegacyMethods,
   isGroupedObtainableVia,
@@ -18,15 +20,14 @@ interface Props {
 }
 
 const ObtainableVia: React.FC<Props> = ({ obtainableVia }) => {
-  const sorted = isGroupedObtainableVia(obtainableVia)
-    ? sortObtainableGroups(obtainableVia)
-    : null;
+  const sorted = isGroupedObtainableVia(obtainableVia) ? sortObtainableGroups(obtainableVia) : null;
   const legacyMethods = isGroupedObtainableVia(obtainableVia)
     ? []
     : getLegacyMethods(obtainableVia);
 
   const autoOpenStatus = sorted ? getAutoOpenStatus(sorted) : null;
-  const groups = sorted ? promoteStatus(sorted, autoOpenStatus) : null;
+  // Removed cars get their own order after promotion so "removed" always leads.
+  const groups = sorted ? applyRemovedOrder(promoteStatus(sorted, autoOpenStatus)) : null;
 
   const { isOpen, toggle } = useCollapsedGroups(autoOpenStatus);
 
@@ -42,8 +43,7 @@ const ObtainableVia: React.FC<Props> = ({ obtainableVia }) => {
         {groups ? (
           groups.map((group, i) => {
             const key = `${group.status}-${i}`;
-            const alwaysOpen =
-              isOpenByDefault(group.status) || group.status === autoOpenStatus;
+            const alwaysOpen = isOpenByDefault(group.status) || group.status === autoOpenStatus;
             return (
               <ObtainableViaGroup
                 key={key}
