@@ -3,7 +3,7 @@ import { lazy } from 'react';
 const Home = lazy(() => import('@/pages/mainPages/home/Home'));
 const Brands = lazy(() => import('@/pages/mainPages/brands/Brands'));
 const BrandInfo = lazy(() => import('@/pages/Subpages/Miscellaneous/BrandInfo'));
-const Cars = lazy(() => import('@/pages/mainPages/carInfo/Cars'));
+const Cars = lazy(() => import('@/pages/mainPages/carInfo/cars'));
 const GarageLevels = lazy(() => import('@/pages/mainPages/garageLevels/GarageLevels'));
 const LegendStorePrices = lazy(() => import('@/pages/mainPages/legendStore/LegendStore'));
 const CarLab = lazy(() => import('@/pages/mainPages/carLab/CarLab'));
