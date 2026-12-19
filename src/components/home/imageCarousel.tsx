@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ImageCarouselType } from "@/data/ImagesForCarousel";
+import { ImageCarouselType } from "@/data/imagesForCarousel";
 import { useCarousel } from "@/hooks/home/useCarousel";
-import { Slide } from "@/components/home/Slide";
+import { Slide } from "@/components/home/slide";
 import { getCarImageUrl } from "@/utils/shared/imageUrl";
 
 type Props = {
