@@ -4,7 +4,7 @@ import Header from '@/components/Shared/header/Header';
 import PageTab from '@/components/Shared/Navigation/PageTab';
 
 import '@/scss/cars/index.scss';
-import type { CarDataProps } from '@/types/Cars/Filters/carPageProps';
+import type { CarDataProps } from '@/types/cars/Filters/carPageProps';
 
 export default function CarData({
   loading,

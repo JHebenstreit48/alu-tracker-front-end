@@ -1,4 +1,4 @@
-import { CheckboxesProps } from '@/types/Cars/Filters/CheckboxesProps';
+import { CheckboxesProps } from '@/types/cars/Filters/CheckboxesProps';
 
 export default function Checkboxes({
   showOwned,

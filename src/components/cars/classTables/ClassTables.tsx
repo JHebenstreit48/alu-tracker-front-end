@@ -7,7 +7,7 @@ import KeyCarIcon from '@/components/cars/classTables/KeyCarIcon';
 import { FavoriteHeart } from '@/components/Shared/CarsAndBrands';
 import { CarImageCell } from '@/components/cars/classTables/CarImageCell';
 import { useCarListTracking } from '@/hooks/cars/useCarListTracking';
-import type { ClassTablesProps } from '@/types/Cars/Tables/classTables';
+import type { ClassTablesProps } from '@/types/cars/Tables/classTables';
 
 export default function ClassTables({
   cars,

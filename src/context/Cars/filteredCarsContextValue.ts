@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type { FilteredCarsContextValue } from '@/types/Cars/Filters/filteredCarsContext';
+import type { FilteredCarsContextValue } from '@/types/cars/Filters/filteredCarsContext';
 
 export const FilteredCarsContext = createContext<FilteredCarsContextValue>({
   filteredCars: [],

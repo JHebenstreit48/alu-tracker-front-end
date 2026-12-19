@@ -1,5 +1,5 @@
 import type { Car } from '@/types/shared/car';
-import type { CarSortMode } from '@/types/Cars/ViewMode/sortMode';
+import type { CarSortMode } from '@/types/cars/ViewMode/sortMode';
 
 const hasGarageOrder = (car: Car): car is Car & { garageOrder: number } =>
   typeof car.garageOrder === 'number';

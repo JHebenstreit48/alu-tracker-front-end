@@ -1,2 +1,2 @@
-export * from '@/types/Cars/Tables/classTables';
-export * from '@/types/Cars/Tables/removedTag';
+export * from '@/types/cars/Tables/classTables';
+export * from '@/types/cars/Tables/removedTag';

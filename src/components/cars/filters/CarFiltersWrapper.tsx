@@ -1,6 +1,6 @@
 import CarFilters from "@/components/cars/filters/attributes/CarFilters";
 import { useCarFilterLogic } from "@/utils/Cars/Filters/useCarFilterLogic";
-import { CarFiltersProps } from "@/types/Cars/Filters/CarFiltersProps";
+import { CarFiltersProps } from "@/types/cars/Filters/CarFiltersProps";
 import { Car } from "@/types/shared/car";
 
 interface CarFiltersWrapperProps extends Omit<CarFiltersProps, "availableBrands" | "availableCountries"> {

@@ -1,4 +1,4 @@
-import type { PageSizeProps } from '@/types/Cars/Filters/pageSizeProps';
+import type { PageSizeProps } from '@/types/cars/Filters/pageSizeProps';
 import { PAGE_SIZES, isPageSize } from '@/utils/Cars/Filters/pagination';
 
 export default function PageSizeFilter({ carsPerPage, onPageSizeChange }: PageSizeProps) {

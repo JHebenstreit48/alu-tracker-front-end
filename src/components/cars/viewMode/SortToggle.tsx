@@ -1,4 +1,4 @@
-import type { SortToggleProps } from '@/types/Cars/ViewMode/sortToggleProps';
+import type { SortToggleProps } from '@/types/cars/ViewMode/sortToggleProps';
 
 export default function SortToggle({ sortMode, onSortModeChange }: SortToggleProps) {
   const isGarageOrder = sortMode === 'garageOrder';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { formatRemovedDate } from '@/utils/Cars/getRemovedInfo';
-import type { RemovedTagProps } from '@/types/Cars/Tables';
+import type { RemovedTagProps } from '@/types/cars/Tables';
 
 /** "Removed" tag; hover, focus or tap shows when and why. */
 export default function RemovedTag({ info }: RemovedTagProps) {

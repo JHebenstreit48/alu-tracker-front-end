@@ -1,4 +1,4 @@
-import type { CarSortMode } from '@/types/Cars/ViewMode/sortMode';
+import type { CarSortMode } from '@/types/cars/ViewMode/sortMode';
 
 export interface SortToggleProps {
   sortMode: CarSortMode;
