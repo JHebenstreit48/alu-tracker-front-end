@@ -1,6 +1,9 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, type KeyboardEvent } from 'react';
 import type { CarLabListItem } from '@/types/CarLab/carLab';
 import type { Slot } from '@/types/CarLab/compare';
+import PickerFilters from '@/components/CarLab/compare/cars/pickerFilters';
+import PickerList from '@/components/CarLab/compare/cars/pickerList';
+import { useCarPicker } from '@/hooks/carLab/compare/useCarPicker';
 
 interface Props {
   slot?: Slot;
@@ -12,44 +15,84 @@ interface Props {
 }
 
 export default function CarPicker({ slot = 'a', label, items, value, exclude, onChange }: Props) {
-  const [query, setQuery] = useState('');
   const id = useId();
   const heading = label ?? (slot === 'a' ? 'Car A' : 'Car B');
+  const picker = useCarPicker(items, value, exclude);
+  const { results, active, open } = picker;
+  const listId = `${id}-list`;
 
-  const options = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return items.filter(
-      (item) =>
-        item.slug !== exclude && (item.slug === value || !q || item.name.toLowerCase().includes(q))
-    );
-  }, [items, query, value, exclude]);
+  const pick = (slug: string) => {
+    onChange(slug);
+    picker.close();
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      picker.move(event.key === 'ArrowDown' ? 1 : -1);
+    } else if (event.key === 'Enter' && open && results[active]) {
+      event.preventDefault();
+      pick(results[active].slug);
+    } else if (event.key === 'Escape') {
+      picker.close();
+    }
+  };
 
   return (
-    <div className="carLabField">
-      <label className="carLabFieldLabel" htmlFor={`${id}-select`}>
+    <div className="carLabField carLabPicker">
+      <label className="carLabFieldLabel" htmlFor={`${id}-search`}>
         {heading}
       </label>
-      <input
-        className="carLabSelect"
-        type="search"
-        placeholder="Search cars"
-        aria-label={`Search ${heading}`}
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
+      <PickerFilters
+        filters={picker.filters}
+        options={picker.options}
+        filtered={picker.filtered}
+        onChange={picker.setFilter}
+        onReset={picker.resetFilters}
       />
-      <select
-        id={`${id}-select`}
-        className="carLabSelect"
-        value={value ?? ''}
-        onChange={(event) => onChange(event.target.value || null)}
-      >
-        <option value="">Select a car</option>
-        {options.map((item) => (
-          <option key={item.slug} value={item.slug}>
-            {item.name} ({item.carClass})
-          </option>
-        ))}
-      </select>
+      <div className="carLabPickerBox">
+        <input
+          id={`${id}-search`}
+          className="carLabSelect carLabPickerInput"
+          type="text"
+          role="combobox"
+          autoComplete="off"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={open && results[active] ? `${listId}-${active}` : undefined}
+          placeholder="Search by brand, model or both"
+          value={picker.inputText}
+          onFocus={picker.openList}
+          onBlur={picker.close}
+          onChange={(event) => picker.search(event.target.value)}
+          onKeyDown={onKeyDown}
+        />
+        {value && (
+          <button
+            type="button"
+            className="carLabPickerClear"
+            aria-label={`Clear ${heading}`}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => onChange(null)}
+          >
+            ×
+          </button>
+        )}
+        {open && (
+          <PickerList
+            id={listId}
+            results={results}
+            active={active}
+            value={value}
+            onPick={pick}
+            onHover={picker.setActive}
+          />
+        )}
+      </div>
+      <p className="carLabPickerCount">
+        {results.length} of {picker.total} cars
+      </p>
     </div>
   );
 }
