@@ -4,7 +4,7 @@ import { useCarToggles } from '@/hooks/cars/toggles/useCarToggles';
 import { useCarSort } from '@/hooks/cars/viewMode/useCarSort';
 import { useObtainMethodFilters } from '@/hooks/cars/filters/obtainMethod/useObtainMethodFilters';
 import { useObtainFilteredCars } from '@/hooks/cars/filters/obtainMethod/useObtainFilteredCars';
-import { useRemovedFilteredCars } from '@/hooks/cars/useRemovedFilteredCars';
+import { useRemovedFilteredCars } from '@/hooks/cars/filters/useRemovedFilteredCars';
 import { useTrackerMode } from '@/hooks/shared/useTrackerMode';
 import { getAllCarTrackingData } from '@/utils/shared/StorageUtils';
 import { applyCarSort } from '@/utils/Cars/ViewMode/sortByGarageOrder';
