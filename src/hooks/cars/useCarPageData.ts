@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { useCarAPI, useCarFilters, useCarHandlers, useCarPagination } from '@/hooks/Cars';
-import { useCarToggles } from '@/hooks/Cars/useCarToggles';
-import { useCarSort } from '@/hooks/Cars/ViewMode/useCarSort';
-import { useObtainMethodFilters } from '@/hooks/Cars/useObtainMethodFilters';
-import { useObtainFilteredCars } from '@/hooks/Cars/useObtainFilteredCars';
-import { useRemovedFilteredCars } from '@/hooks/Cars/useRemovedFilteredCars';
+import { useCarToggles } from '@/hooks/cars/useCarToggles';
+import { useCarSort } from '@/hooks/cars/ViewMode/useCarSort';
+import { useObtainMethodFilters } from '@/hooks/cars/useObtainMethodFilters';
+import { useObtainFilteredCars } from '@/hooks/cars/useObtainFilteredCars';
+import { useRemovedFilteredCars } from '@/hooks/cars/useRemovedFilteredCars';
 import { useTrackerMode } from '@/hooks/shared/useTrackerMode';
 import { getAllCarTrackingData } from '@/utils/shared/StorageUtils';
 import { applyCarSort } from '@/utils/Cars/ViewMode/sortByGarageOrder';

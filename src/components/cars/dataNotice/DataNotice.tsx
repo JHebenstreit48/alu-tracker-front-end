@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
-import { useDataNoticeToggle } from '@/hooks/Cars/useDataNoticeToggle';
+import { useDataNoticeToggle } from '@/hooks/cars/useDataNoticeToggle';
 
 const DataNotice = () => {
   const { open, toggle, close, containerRef } = useDataNoticeToggle();

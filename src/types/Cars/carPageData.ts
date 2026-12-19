@@ -1,3 +1,3 @@
-import type { useCarPageData } from '@/hooks/Cars/useCarPageData';
+import type { useCarPageData } from '@/hooks/cars/useCarPageData';
 
 export type CarPageData = ReturnType<typeof useCarPageData>;
