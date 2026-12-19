@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 
-const Home = lazy(() => import('@/pages/mainPages/home/Home'));
+const Home = lazy(() => import('@/pages/mainPages/home/home'));
 const Brands = lazy(() => import('@/pages/mainPages/brands/Brands'));
 const BrandInfo = lazy(() => import('@/pages/Subpages/Miscellaneous/BrandInfo'));
 const Cars = lazy(() => import('@/pages/mainPages/carInfo/cars'));

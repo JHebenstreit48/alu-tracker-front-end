@@ -1,4 +1,4 @@
-import type { HomeNewsItem } from "@/types/Home/home";
+import type { HomeNewsItem } from "@/types/home/home";
 
 export const homeNews: HomeNewsItem = {
   date: "December 2026",
