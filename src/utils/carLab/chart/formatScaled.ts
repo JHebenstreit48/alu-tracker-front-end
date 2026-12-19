@@ -1,5 +1,5 @@
 import type { ScaleMode, StatKey } from '@/types/CarLab/carLab';
-import { formatDelta, formatPercent, formatStat } from '@/utils/carLab/values';
+import { formatDelta, formatPercent, formatStat } from '@/utils/carLab/compare/values';
 
 export function formatScaled(key: StatKey, value: number, scale: ScaleMode): string {
   if (scale === 'gain') return formatDelta(key, value);

@@ -1,5 +1,5 @@
 import type { StatRow } from '@/types/CarLab/compare';
-import { STAT_LABELS, formatDelta, formatStat } from '@/utils/carLab/values';
+import { STAT_LABELS, formatDelta, formatStat } from '@/utils/carLab/compare/values';
 
 interface Props {
   nameA: string;

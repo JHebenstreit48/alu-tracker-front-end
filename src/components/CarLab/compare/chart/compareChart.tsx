@@ -3,9 +3,9 @@ import type { CarLabCar, ScaleMode, StatKey } from '@/types/CarLab/carLab';
 import type { ChartView } from '@/types/CarLab/compare';
 import BarChartSvg from '@/components/CarLab/compare/svg/barChartSvg';
 import LineChartSvg from '@/components/CarLab/compare/svg/lineChartSvg';
-import { layoutBars } from '@/utils/carLab/barLayout';
-import { layoutLine } from '@/utils/carLab/lineLayout';
-import { STAT_LABELS } from '@/utils/carLab/values';
+import { layoutBars } from '@/utils/carLab/chart/barLayout';
+import { layoutLine } from '@/utils/carLab/chart/lineLayout';
+import { STAT_LABELS } from '@/utils/carLab/compare/values';
 
 interface Props {
   a: CarLabCar;

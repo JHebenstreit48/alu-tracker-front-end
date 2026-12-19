@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { useCarLabCar } from '@/hooks/carLab/useCarLabCar';
-import { useCarLabData } from '@/hooks/carLab/useCarLabData';
+import { useCarLabCar } from '@/hooks/carLab/data/useCarLabCar';
+import { useCarLabData } from '@/hooks/carLab/data/useCarLabData';
 import type { CarLabPoint } from '@/types/CarLab/carLab';
-import { buildPoints, sharedPoints } from '@/utils/carLab/points';
+import { buildPoints, sharedPoints } from '@/utils/carLab/compare/points';
 
 function resolvePoint(shared: CarLabPoint[], requested: string | null): CarLabPoint | undefined {
   return (

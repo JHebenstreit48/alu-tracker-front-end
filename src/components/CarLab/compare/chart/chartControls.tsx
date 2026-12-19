@@ -1,6 +1,6 @@
 import type { ScaleMode, StatKey } from '@/types/CarLab/carLab';
 import type { ChartView } from '@/types/CarLab/compare';
-import { STAT_KEYS, STAT_LABELS } from '@/utils/carLab/values';
+import { STAT_KEYS, STAT_LABELS } from '@/utils/carLab/compare/values';
 
 interface Props {
   stat: StatKey;

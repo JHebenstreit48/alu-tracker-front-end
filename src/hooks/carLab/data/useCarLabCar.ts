@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fetchCarDetail } from '@/api/carDetails';
 import type { CarLabCar } from '@/types/CarLab/carLab';
-import { mapFullCar } from '@/utils/carLab/mapCar';
+import { mapFullCar } from '@/utils/carLab/data/mapCar';
 
 interface CarLabCarState {
   car: CarLabCar | null;

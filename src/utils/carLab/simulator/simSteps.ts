@@ -1,4 +1,4 @@
-import { GOLD_X, STAGE_AT_STAR, starForBoundaryStage } from '@/utils/carLab/getStageCaps';
+import { GOLD_X, STAGE_AT_STAR, starForBoundaryStage } from '@/utils/carLab/simulator/getStageCaps';
 
 export function stepPos(id: string): number {
   if (id === 'stock') return 0;

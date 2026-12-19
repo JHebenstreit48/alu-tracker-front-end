@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { carsAdapter } from '@/lib/Firebase/carsAdapter';
 import type { CarLabListItem } from '@/types/CarLab/carLab';
-import { mapListItem } from '@/utils/carLab/mapCar';
+import { mapListItem } from '@/utils/carLab/data/mapCar';
 
 interface CarLabListState {
   items: CarLabListItem[];

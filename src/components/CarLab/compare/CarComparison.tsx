@@ -6,11 +6,11 @@ import DataNotice from '@/components/CarLab/compare/notice/dataNotice';
 import CompareSummary from '@/components/CarLab/compare/results/compareSummary';
 import PointSelect from '@/components/CarLab/compare/results/pointSelect';
 import ResultsTable from '@/components/CarLab/compare/results/resultsTable';
-import { useComparePair } from '@/hooks/carLab/useComparePair';
-import { useCompareState } from '@/hooks/carLab/useCompareState';
-import { compareStats } from '@/utils/carLab/compareRows';
-import { findPoint } from '@/utils/carLab/points';
-import { buildVerdict } from '@/utils/carLab/verdict';
+import { useComparePair } from '@/hooks/carLab/compare/useComparePair';
+import { useCompareState } from '@/hooks/carLab/compare/useCompareState';
+import { compareStats } from '@/utils/carLab/compare/compareRows';
+import { findPoint } from '@/utils/carLab/compare/points';
+import { buildVerdict } from '@/utils/carLab/compare/verdict';
 
 export default function CarComparison() {
   const state = useCompareState();

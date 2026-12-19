@@ -1,6 +1,6 @@
 import type { CarLabPoint } from '@/types/CarLab/carLab';
 import type { Leader, StatRow } from '@/types/CarLab/compare';
-import { STAT_KEYS } from '@/utils/carLab/values';
+import { STAT_KEYS } from '@/utils/carLab/compare/values';
 
 const EPSILON = 1e-9;
 

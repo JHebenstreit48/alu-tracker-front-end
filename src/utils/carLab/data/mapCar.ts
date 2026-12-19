@@ -1,6 +1,6 @@
 import type { Car, FullCar } from '@/types/shared/car';
 import type { CarLabCar, CarLabListItem, StatKey, StatSet } from '@/types/CarLab/carLab';
-import { STAT_KEYS } from '@/utils/carLab/values';
+import { STAT_KEYS } from '@/utils/carLab/compare/values';
 import { getCarImageUrl } from '@/utils/shared/imageUrl';
 
 type Raw = Record<string, unknown>;

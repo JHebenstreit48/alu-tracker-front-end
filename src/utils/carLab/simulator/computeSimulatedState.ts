@@ -1,8 +1,8 @@
 import type { CarLabCar, StatSet } from '@/types/CarLab/carLab';
 import type { SimStep, SimulatedState } from '@/types/CarLab/simulator';
-import { buildLadder, buildPoints } from '@/utils/carLab/points';
-import { stepLabel, stepPos } from '@/utils/carLab/simSteps';
-import { STAT_KEYS } from '@/utils/carLab/values';
+import { buildLadder, buildPoints } from '@/utils/carLab/compare/points';
+import { stepLabel, stepPos } from '@/utils/carLab/simulator/simSteps';
+import { STAT_KEYS } from '@/utils/carLab/compare/values';
 
 function interpolate(pos: number, anchors: SimStep[]): StatSet | null {
   const before = anchors.filter((a) => a.pos <= pos).pop();

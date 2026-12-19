@@ -1,8 +1,8 @@
 import SimControls from '@/components/CarLab/simulator/controls/simControls';
 import StatChartGrid from '@/components/CarLab/simulator/charts/statChartGrid';
 import SimNotice from '@/components/CarLab/simulator/notice/simNotice';
-import { useSimulation } from '@/hooks/carLab/useSimulation';
-import { useSimulatorState } from '@/hooks/carLab/useSimulatorState';
+import { useSimulation } from '@/hooks/carLab/simulator/useSimulation';
+import { useSimulatorState } from '@/hooks/carLab/simulator/useSimulatorState';
 
 export default function UpgradeSimulator() {
   const ui = useSimulatorState();

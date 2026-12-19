@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { ScaleMode, StatKey } from '@/types/CarLab/carLab';
 import type { ChartView, Slot } from '@/types/CarLab/compare';
-import { STAT_KEYS } from '@/utils/carLab/values';
+import { STAT_KEYS } from '@/utils/carLab/compare/values';
 
 const SCALES: readonly ScaleMode[] = ['abs', 'gain', 'pct'];
 const VIEWS: readonly ChartView[] = ['line', 'bar'];

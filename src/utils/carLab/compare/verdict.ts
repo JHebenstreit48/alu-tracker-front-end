@@ -1,7 +1,7 @@
 import type { CarLabCar, CarLabPoint } from '@/types/CarLab/carLab';
 import type { Verdict } from '@/types/CarLab/compare';
-import { compareStats, tallyRows } from '@/utils/carLab/compareRows';
-import { findPoint, sharedPoints } from '@/utils/carLab/points';
+import { compareStats, tallyRows } from '@/utils/carLab/compare/compareRows';
+import { findPoint, sharedPoints } from '@/utils/carLab/compare/points';
 
 interface Milestone {
   id: string;

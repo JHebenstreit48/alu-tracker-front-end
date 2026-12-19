@@ -1,6 +1,6 @@
 import type { SimulatedState } from '@/types/CarLab/simulator';
 import StatChart from '@/components/CarLab/simulator/charts/statChart';
-import { STAT_KEYS } from '@/utils/carLab/values';
+import { STAT_KEYS } from '@/utils/carLab/compare/values';
 
 interface Props {
   state: SimulatedState;

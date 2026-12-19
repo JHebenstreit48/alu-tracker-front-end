@@ -1,7 +1,7 @@
 import type { CarLabPoint, ScaleMode, StatKey } from '@/types/CarLab/carLab';
 import type { AxisTick, Slot } from '@/types/CarLab/compare';
-import { GOLD_X } from '@/utils/carLab/getStageCaps';
-import { formatScaled } from '@/utils/carLab/formatScaled';
+import { GOLD_X } from '@/utils/carLab/simulator/getStageCaps';
+import { formatScaled } from '@/utils/carLab/chart/formatScaled';
 
 export const CHART = { width: 640, height: 320, left: 64, right: 16, top: 16, bottom: 36 } as const;
 

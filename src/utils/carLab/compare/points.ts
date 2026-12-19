@@ -5,7 +5,7 @@ import {
   getLastStage,
   getStageCaps,
   starForBoundaryStage,
-} from '@/utils/carLab/getStageCaps';
+} from '@/utils/carLab/simulator/getStageCaps';
 
 export const stagePointId = (stage: number): string => `stage-${stage}`;
 export const starPointId = (star: number): string => `star-${star}`;

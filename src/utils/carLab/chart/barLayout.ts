@@ -1,9 +1,9 @@
 import type { CarLabCar, ScaleMode, StatKey } from '@/types/CarLab/carLab';
 import type { AxisTick, BarLayout, ChartBar } from '@/types/CarLab/compare';
-import { CHART, niceDomain, plotWidth, shortLabel, yFor, yTicksFor } from '@/utils/carLab/chartGeometry';
-import { formatScaled } from '@/utils/carLab/formatScaled';
-import { buildPoints, findPoint, sharedPoints } from '@/utils/carLab/points';
-import { scaledValue } from '@/utils/carLab/values';
+import { CHART, niceDomain, plotWidth, shortLabel, yFor, yTicksFor } from '@/utils/carLab/chart/chartGeometry';
+import { formatScaled } from '@/utils/carLab/chart/formatScaled';
+import { buildPoints, findPoint, sharedPoints } from '@/utils/carLab/compare/points';
+import { scaledValue } from '@/utils/carLab/compare/values';
 
 export function layoutBars(
   a: CarLabCar,

@@ -1,8 +1,8 @@
 import type { StatKey } from '@/types/CarLab/carLab';
 import type { SimChartLayout, SimulatedState } from '@/types/CarLab/simulator';
-import { niceDomain } from '@/utils/carLab/chartGeometry';
-import { GOLD_X } from '@/utils/carLab/getStageCaps';
-import { formatStat } from '@/utils/carLab/values';
+import { niceDomain } from '@/utils/carLab/chart/chartGeometry';
+import { GOLD_X } from '@/utils/carLab/simulator/getStageCaps';
+import { formatStat } from '@/utils/carLab/compare/values';
 
 export const SIM = { width: 320, height: 190, left: 52, right: 12, top: 14, bottom: 26 } as const;
 

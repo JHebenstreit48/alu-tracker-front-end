@@ -1,9 +1,9 @@
 import type { CarLabCar, ScaleMode, StatKey } from '@/types/CarLab/carLab';
 import type { ChartDot, ChartSegment, LineLayout, LineSeries, Slot } from '@/types/CarLab/compare';
-import { niceDomain, stageTicks, xForStage, yFor, yTicksFor } from '@/utils/carLab/chartGeometry';
-import { formatScaled } from '@/utils/carLab/formatScaled';
-import { buildLadder, buildPoints, isNextStep } from '@/utils/carLab/points';
-import { scaledValue } from '@/utils/carLab/values';
+import { niceDomain, stageTicks, xForStage, yFor, yTicksFor } from '@/utils/carLab/chart/chartGeometry';
+import { formatScaled } from '@/utils/carLab/chart/formatScaled';
+import { buildLadder, buildPoints, isNextStep } from '@/utils/carLab/compare/points';
+import { scaledValue } from '@/utils/carLab/compare/values';
 
 interface Sample {
   id: string;

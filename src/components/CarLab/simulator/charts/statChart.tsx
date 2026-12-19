@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import type { StatKey } from '@/types/CarLab/carLab';
 import type { SimulatedState } from '@/types/CarLab/simulator';
 import SimSvg from '@/components/CarLab/simulator/charts/simSvg';
-import { layoutSimStat } from '@/utils/carLab/simLayout';
-import { STAT_LABELS, formatStat } from '@/utils/carLab/values';
+import { layoutSimStat } from '@/utils/carLab/simulator/simLayout';
+import { STAT_LABELS, formatStat } from '@/utils/carLab/compare/values';
 
 interface Props {
   statKey: StatKey;

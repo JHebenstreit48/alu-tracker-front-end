@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useCarLabCar } from '@/hooks/carLab/useCarLabCar';
-import { useCarLabData } from '@/hooks/carLab/useCarLabData';
-import { computeSimulatedState } from '@/utils/carLab/computeSimulatedState';
+import { useCarLabCar } from '@/hooks/carLab/data/useCarLabCar';
+import { useCarLabData } from '@/hooks/carLab/data/useCarLabData';
+import { computeSimulatedState } from '@/utils/carLab/simulator/computeSimulatedState';
 
 export function useSimulation(slug: string | null, stepId: string | null, onlyLogged: boolean) {
   const list = useCarLabData();

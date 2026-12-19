@@ -1,5 +1,5 @@
 import type { LineLayout } from '@/types/CarLab/compare';
-import { CHART, seriesClass } from '@/utils/carLab/chartGeometry';
+import { CHART, seriesClass } from '@/utils/carLab/chart/chartGeometry';
 import ChartAxes from '@/components/CarLab/compare/svg/chartAxes';
 
 interface Props {
