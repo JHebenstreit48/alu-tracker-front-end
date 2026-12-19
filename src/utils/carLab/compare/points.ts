@@ -34,10 +34,11 @@ export function buildPoints(car: CarLabCar): CarLabPoint[] {
     const star = Number(key);
     const stage = STAGE_AT_STAR[star];
     if (stage === undefined) return;
+    // Half a step after its boundary stage so it never sits on top of the before-imports point.
     points.push({
       id: starPointId(star),
       kind: 'star',
-      x: stage,
+      x: stage + 0.5,
       order: stage + 0.5,
       label: star === 6 ? '\u26056 (no EIPs)' : `\u2605${star}`,
       stats,

@@ -1,0 +1,39 @@
+@use '@scss/globals/breakpoints/breakpoints' as *;
+@use '@scss/globals/colors' as *;
+@use '@scss/globals/spacing' as *;
+@use '@scss/globals/typography' as *;
+
+.carLab {
+  .carLabStatGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $carlab-stack-gap;
+
+    // One column on portrait phones and tablets; landscape keeps two.
+    @media (max-width: $tablet-landscape) and (orientation: portrait) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .carLabMiniChart {
+    margin: 0;
+    min-width: 0;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .carLabAxisText {
+      font-size: $carlab-mini-axis-size;
+    }
+  }
+
+  .carLabMiniTitle {
+    margin-bottom: $carlab-field-gap;
+    font-size: $carlab-mini-title-size;
+    font-weight: $carlab-bold;
+    color: $carlab-control-text;
+  }
+}

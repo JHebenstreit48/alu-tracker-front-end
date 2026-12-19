@@ -1,7 +1,8 @@
-import type { CarLabCar, ScaleMode, StatKey } from '@/types/CarLab/carLab';
+import type { CarLabCar, PointFilter, ScaleMode, StatKey } from '@/types/CarLab/carLab';
 import type { AxisTick, BarLayout, ChartBar } from '@/types/CarLab/compare';
 import { CHART, niceDomain, plotWidth, shortLabel, yFor, yTicksFor } from '@/utils/carLab/chart/chartGeometry';
 import { formatScaled } from '@/utils/carLab/chart/formatScaled';
+import { filterPoints } from '@/utils/carLab/compare/pointFilter';
 import { buildPoints, findPoint, sharedPoints } from '@/utils/carLab/compare/points';
 import { scaledValue } from '@/utils/carLab/compare/values';
 
@@ -9,10 +10,11 @@ export function layoutBars(
   a: CarLabCar,
   b: CarLabCar,
   key: StatKey,
-  scale: ScaleMode
+  scale: ScaleMode,
+  filter: PointFilter = 'all'
 ): BarLayout | null {
-  const pointsA = buildPoints(a);
-  const pointsB = buildPoints(b);
+  const pointsA = filterPoints(buildPoints(a), filter);
+  const pointsB = filterPoints(buildPoints(b), filter);
   const shared = sharedPoints(pointsA, pointsB);
 
   const groups = shared.flatMap((shown) => {

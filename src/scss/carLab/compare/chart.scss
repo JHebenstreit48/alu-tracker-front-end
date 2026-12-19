@@ -9,7 +9,7 @@
     flex-wrap: wrap;
     gap: $carlab-legend-gap;
     margin: $carlab-chart-margin;
-    font-size: $carlab-small-size;
+    font-size: $carlab-legend-size;
     color: $carlab-text-muted;
   }
 
@@ -35,6 +35,14 @@
     &.keyDashed::before {
       border-top-style: dashed;
     }
+
+    &.keyRing::before {
+      width: 8px;
+      height: 8px;
+      border: 2px solid $carlab-control-text;
+      border-radius: 50%;
+      background: $carlab-text-muted;
+    }
   }
 
   .carLabChart {
@@ -51,7 +59,8 @@
   .carLabNotes {
     margin: 0;
     padding-left: $carlab-notes-indent;
-    font-size: $carlab-small-size;
+    font-size: $carlab-notes-size;
+    line-height: $carlab-line-height;
     color: $carlab-text-muted;
   }
 

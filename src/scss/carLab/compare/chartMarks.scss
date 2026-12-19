@@ -43,15 +43,30 @@
   }
 
   .carLabMark {
+    stroke: $carlab-panel-bg;
+    stroke-width: 1.5;
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.15s ease;
+
     &.seriesA {
       fill: $carlab-series-a;
-      stroke: $carlab-panel-bg;
     }
 
     &.seriesB {
-      fill: $carlab-panel-bg;
-      stroke: $carlab-series-b;
+      fill: $carlab-series-b;
+    }
+
+    // Star max and gold keep the same dot but get a light ring.
+    &.isStar,
+    &.isGold {
+      stroke: $carlab-control-text;
       stroke-width: 2;
+    }
+
+    &:hover {
+      transform: scale(1.6);
     }
   }
 

@@ -1,7 +1,5 @@
 export type StageStatLine = {
-  // stage number for display + ordering
   stage?: number;
-
   rank?: number;
   topSpeed?: number;
   acceleration?: number;
@@ -17,13 +15,7 @@ export type StarKey =
   | "fiveStar"
   | "sixStar";
 
-/**
- * You can store stages either as:
- * 1) array: [{ stage: 3, ... }, { stage: 4, ... }]
- * 2) map: { "3": { ... }, "4": { ... } }
- *
- * Both support partial data while you migrate.
- */
+// Each tier can be an array of rows or a map keyed by stage number; both allow partial data.
 export type StarStagesValue =
   | StageStatLine[]
   | Partial<Record<number | string, StageStatLine>>;

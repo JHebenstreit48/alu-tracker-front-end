@@ -1,6 +1,7 @@
 import type { Car, FullCar } from '@/types/shared/car';
 import type { CarLabCar, CarLabListItem, StatKey, StatSet } from '@/types/CarLab/carLab';
 import { STAT_KEYS } from '@/utils/carLab/compare/values';
+import { readStages } from '@/utils/carLab/data/readStages';
 import { getCarImageUrl } from '@/utils/shared/imageUrl';
 
 type Raw = Record<string, unknown>;
@@ -46,19 +47,6 @@ function readCheckpoints(raw: Raw, maxStars: number): Record<number, StatSet> {
   return out;
 }
 
-function readStages(raw: Raw): Record<number, StatSet> {
-  const out: Record<number, StatSet> = {};
-  const list = raw.stages;
-  if (!Array.isArray(list)) return out;
-  list.forEach((item: unknown) => {
-    if (typeof item !== 'object' || item === null) return;
-    const row = item as Raw;
-    const set = readSet(row, (stat) => stat);
-    if (typeof row.stage === 'number' && set) out[row.stage] = set;
-  });
-  return out;
-}
-
 export function mapListItem(car: Car): CarLabListItem | null {
   if (!car.normalizedKey) return null;
   return {
@@ -87,6 +75,6 @@ export function mapFullCar(slug: string, car: FullCar): CarLabCar {
     stock: readSet(raw, (stat) => `stock${SUFFIX[stat]}`),
     gold: readSet(raw, (stat) => (stat === 'rank' ? 'goldMaxRank' : `gold${SUFFIX[stat]}`)),
     checkpoints: readCheckpoints(raw, maxStars),
-    stages: readStages(raw),
+    stages: readStages(raw, maxStars),
   };
 }

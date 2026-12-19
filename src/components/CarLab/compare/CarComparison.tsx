@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import CarSlotPanel from '@/components/CarLab/compare/cars/carSlotPanel';
-import ChartControls from '@/components/CarLab/compare/chart/chartControls';
-import CompareChart from '@/components/CarLab/compare/chart/compareChart';
+import ChartPanel from '@/components/CarLab/compare/chart/chartPanel';
 import DataNotice from '@/components/CarLab/compare/notice/dataNotice';
 import CompareSummary from '@/components/CarLab/compare/results/compareSummary';
 import PointSelect from '@/components/CarLab/compare/results/pointSelect';
@@ -18,11 +17,6 @@ export default function CarComparison() {
   const { carA, carB, active, pointsA, pointsB } = pair;
   const a = carA.car;
   const b = carB.car;
-
-  const canGain = Boolean(a?.stock && b?.stock);
-  const canPct = canGain && Boolean(a?.gold && b?.gold);
-  const blocked = (state.scale === 'gain' && !canGain) || (state.scale === 'pct' && !canPct);
-  const scale = blocked ? 'abs' : state.scale;
 
   const verdict = useMemo(
     () => (a && b ? buildVerdict(a, b, pointsA, pointsB) : null),
@@ -86,19 +80,7 @@ export default function CarComparison() {
               )}
               <CompareSummary verdict={verdict} />
             </section>
-            <section className="carLabPanel">
-              <ChartControls
-                stat={state.stat}
-                scale={scale}
-                view={state.view}
-                canGain={canGain}
-                canPct={canPct}
-                onStat={state.setStat}
-                onScale={state.setScale}
-                onView={state.setView}
-              />
-              <CompareChart a={a} b={b} stat={state.stat} scale={scale} view={state.view} />
-            </section>
+            <ChartPanel a={a} b={b} state={state} />
           </>
         )}
       </div>

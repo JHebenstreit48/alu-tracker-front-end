@@ -1,53 +1,24 @@
-import type { ScaleMode, StatKey } from '@/types/CarLab/carLab';
+import type { PointFilter, ScaleMode, StatChoice } from '@/types/CarLab/carLab';
 import type { ChartView } from '@/types/CarLab/compare';
-import { STAT_KEYS, STAT_LABELS } from '@/utils/carLab/compare/values';
+import Segment from '@/components/CarLab/compare/chart/segment';
+import { POINT_FILTERS, POINT_FILTER_LABELS } from '@/utils/carLab/compare/pointFilter';
+import { STAT_CHOICES, choiceLabel } from '@/utils/carLab/compare/statChoices';
 
 interface Props {
-  stat: StatKey;
+  stat: StatChoice;
   scale: ScaleMode;
   view: ChartView;
+  show: PointFilter;
   canGain: boolean;
   canPct: boolean;
-  onStat: (stat: StatKey) => void;
+  onStat: (stat: StatChoice) => void;
   onScale: (scale: ScaleMode) => void;
   onView: (view: ChartView) => void;
-}
-
-interface Option<T extends string> {
-  id: T;
-  label: string;
-  disabled?: boolean;
-}
-
-function Segment<T extends string>(props: {
-  label: string;
-  value: T;
-  options: Option<T>[];
-  onChange: (id: T) => void;
-}) {
-  return (
-    <div className="carLabField">
-      <span className="carLabFieldLabel">{props.label}</span>
-      <div className="carLabSegment" role="group" aria-label={props.label}>
-        {props.options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className="carLabSegmentButton"
-            aria-pressed={props.value === option.id}
-            disabled={option.disabled}
-            onClick={() => props.onChange(option.id)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+  onShow: (show: PointFilter) => void;
 }
 
 export default function ChartControls(props: Props) {
-  const { stat, scale, view, canGain, canPct, onStat, onScale, onView } = props;
+  const { stat, scale, view, show, canGain, canPct } = props;
   return (
     <div className="carLabToolbar">
       <div className="carLabField">
@@ -58,11 +29,11 @@ export default function ChartControls(props: Props) {
           id="carLabStat"
           className="carLabSelect"
           value={stat}
-          onChange={(event) => onStat(event.target.value as StatKey)}
+          onChange={(event) => props.onStat(event.target.value as StatChoice)}
         >
-          {STAT_KEYS.map((key) => (
-            <option key={key} value={key}>
-              {STAT_LABELS[key]}
+          {STAT_CHOICES.map((choice) => (
+            <option key={choice} value={choice}>
+              {choiceLabel(choice)}
             </option>
           ))}
         </select>
@@ -70,20 +41,27 @@ export default function ChartControls(props: Props) {
       <Segment<ScaleMode>
         label="Values"
         value={scale}
-        onChange={onScale}
+        onChange={props.onScale}
         options={[
           { id: 'abs', label: 'Actual' },
           { id: 'gain', label: 'Gain vs stock', disabled: !canGain },
           { id: 'pct', label: '% of stock → gold', disabled: !canPct },
         ]}
       />
+      <Segment<PointFilter>
+        label="Show"
+        value={show}
+        onChange={props.onShow}
+        options={POINT_FILTERS.map((id) => ({ id, label: POINT_FILTER_LABELS[id] }))}
+      />
       <Segment<ChartView>
         label="Chart"
         value={view}
-        onChange={onView}
+        onChange={props.onView}
         options={[
           { id: 'line', label: 'Line' },
           { id: 'bar', label: 'Bar' },
+          { id: 'table', label: 'Table' },
         ]}
       />
     </div>
