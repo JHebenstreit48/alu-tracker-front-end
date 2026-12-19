@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FocusEvent } from 'react';
 
 type UseCarouselOpts = {
-  length: number;
+  count: number;
+  onTick: () => void;
   intervalMs?: number;
   pauseOnHover?: boolean;
 };
@@ -12,71 +13,74 @@ const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
-export function useCarousel({ length, intervalMs = 5000, pauseOnHover = true }: UseCarouselOpts) {
-  const [active, setActive] = useState(0);
-  const [held, setHeld] = useState(false);
+export function useCarousel({ count, onTick, intervalMs = 5000, pauseOnHover = true }: UseCarouselOpts) {
   const [userPaused, setUserPaused] = useState(prefersReducedMotion);
-  const last = useMemo(() => Math.max(0, length - 1), [length]);
+  const userPausedRef = useRef(userPaused);
+  const heldRef = useRef(false);
+  const tickRef = useRef(onTick);
+  const intervalRef = useRef<number | undefined>(undefined);
   const touchTimer = useRef<number | undefined>(undefined);
 
-  const pausedRef = useRef(false);
   useEffect(() => {
-    pausedRef.current = held || userPaused;
-  }, [held, userPaused]);
+    tickRef.current = onTick;
+  }, [onTick]);
 
-  // Auto-advance; restarts on tab return so it never fires a backlog of slides.
+  const stop = useCallback(() => window.clearInterval(intervalRef.current), []);
+
+  // Starts a fresh countdown; each tick moves only when nothing is pausing it.
+  const start = useCallback(() => {
+    window.clearInterval(intervalRef.current);
+    if (count <= 1) return;
+    intervalRef.current = window.setInterval(() => {
+      if (!heldRef.current && !userPausedRef.current) tickRef.current();
+    }, Math.max(1200, intervalMs));
+  }, [count, intervalMs]);
+
+  // Hidden tab: no timer at all. Back on the tab: a fresh countdown, never a backlog.
   useEffect(() => {
-    if (length <= 1) return;
-    let id: number | undefined;
-    const start = () => {
-      id = window.setInterval(() => {
-        if (pausedRef.current) return;
-        setActive((i) => (i >= last ? 0 : i + 1));
-      }, Math.max(1200, intervalMs));
-    };
-    const onVisibilityChange = () => {
-      window.clearInterval(id);
-      if (document.visibilityState === 'visible') start();
-    };
+    const onVisibilityChange = () => (document.visibilityState === 'visible' ? start() : stop());
     document.addEventListener('visibilitychange', onVisibilityChange);
-    start();
+    if (document.visibilityState === 'visible') start();
     return () => {
-      window.clearInterval(id);
+      stop();
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [length, last, intervalMs]);
+  }, [start, stop]);
 
   useEffect(() => () => window.clearTimeout(touchTimer.current), []);
 
-  const prev = useCallback(() => setActive((i) => (i <= 0 ? last : i - 1)), [last]);
-  const next = useCallback(() => setActive((i) => (i >= last ? 0 : i + 1)), [last]);
+  const togglePause = () => {
+    userPausedRef.current = !userPausedRef.current;
+    setUserPaused(userPausedRef.current);
+    start();
+  };
 
   // Phones have no hover, so a tap holds the current car for a few seconds.
   const holdAfterTouch = () => {
-    setHeld(true);
+    heldRef.current = true;
     window.clearTimeout(touchTimer.current);
-    touchTimer.current = window.setTimeout(() => setHeld(false), TOUCH_RESUME_MS);
+    touchTimer.current = window.setTimeout(() => {
+      heldRef.current = false;
+    }, TOUCH_RESUME_MS);
   };
 
   const pauseProps = pauseOnHover
     ? {
-        onMouseEnter: () => setHeld(true),
-        onMouseLeave: () => setHeld(false),
-        onFocus: () => setHeld(true),
+        onMouseEnter: () => {
+          heldRef.current = true;
+        },
+        onMouseLeave: () => {
+          heldRef.current = false;
+        },
+        onFocus: () => {
+          heldRef.current = true;
+        },
         onBlur: (event: FocusEvent<HTMLElement>) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false);
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) heldRef.current = false;
         },
         onTouchStart: holdAfterTouch,
       }
     : {};
 
-  return {
-    active,
-    setActive,
-    prev,
-    next,
-    userPaused,
-    togglePause: () => setUserPaused((paused) => !paused),
-    pauseProps,
-  };
+  return { userPaused, togglePause, restart: start, pauseProps };
 }
