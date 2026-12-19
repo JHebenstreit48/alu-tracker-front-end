@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useCarAPI, useCarFilters, useCarHandlers, useCarPagination } from '@/hooks/cars';
-import { useCarToggles } from '@/hooks/cars/useCarToggles';
+import { useCarToggles } from '@/hooks/cars/toggles/useCarToggles';
 import { useCarSort } from '@/hooks/cars/viewMode/useCarSort';
 import { useObtainMethodFilters } from '@/hooks/cars/useObtainMethodFilters';
 import { useObtainFilteredCars } from '@/hooks/cars/useObtainFilteredCars';
