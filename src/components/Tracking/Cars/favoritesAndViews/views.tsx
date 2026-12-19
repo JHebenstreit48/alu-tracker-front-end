@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useCarAPI } from '@/hooks/Cars';
+import { useCarAPI } from '@/hooks/cars';
 import { useViewCounts } from '@/hooks/Tracking/useViewCounts';
 import { generateCarKey } from '@/utils/shared/StorageUtils';
 import type { ViewedBrand, ViewedCar } from '@/types/Tracking/viewedItems';

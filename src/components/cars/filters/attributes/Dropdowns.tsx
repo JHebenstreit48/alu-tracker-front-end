@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { DropdownsProps } from '@/types/Cars/Filters/DropdownsProps';
-import type { PageSizeProps } from '@/types/Cars/Filters/pageSizeProps';
+import { DropdownsProps } from '@/types/cars/filters/DropdownsProps';
+import type { PageSizeProps } from '@/types/cars/filters/pageSizeProps';
 
 const renderStars = (count: number) => '★'.repeat(count);
 

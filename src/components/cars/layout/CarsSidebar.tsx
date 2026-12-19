@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 
 import CarFilters from '@/components/cars/filters/attributes/CarFilters';
 import ObtainMethodFilters from '@/components/cars/filters/obtainMethod/ObtainMethodsFilters';
-import type { CarDataProps } from '@/types/Cars/Filters/carPageProps';
+import type { CarDataProps } from '@/types/cars/filters/carPageProps';
 
 type CarsSidebarProps = Pick<CarDataProps, 'filterProps' | 'obtainMethodProps'>;
 

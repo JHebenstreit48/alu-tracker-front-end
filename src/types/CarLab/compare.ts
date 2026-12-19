@@ -4,7 +4,7 @@ export type Slot = 'a' | 'b';
 
 export type Leader = Slot | 'tie';
 
-export type ChartView = 'line' | 'bar';
+export type ChartView = 'line' | 'bar' | 'table';
 
 export interface StatRow {
   key: StatKey;
@@ -12,6 +12,21 @@ export interface StatRow {
   b: number;
   delta: number;
   leader: Leader;
+}
+
+export interface ProgressRow {
+  id: string;
+  label: string;
+  a: string;
+  b: string;
+  delta: string;
+  leader: Leader | null;
+}
+
+export interface CarStatsRow {
+  id: string;
+  label: string;
+  cells: string[];
 }
 
 export interface Verdict {

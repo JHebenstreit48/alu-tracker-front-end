@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import CarComparison from '@/components/CarLab/CarComparison';
+import CarComparison from '@/components/CarLab/compare/CarComparison';
 import UpgradeSimulator from '@/components/CarLab/UpgradeSimulator';
 
 const TABS = [

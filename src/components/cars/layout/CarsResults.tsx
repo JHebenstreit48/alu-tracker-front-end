@@ -5,7 +5,7 @@ import DataNotice from '@/components/cars/dataNotice/DataNotice';
 import CarCount from '@/components/cars/filters/pagination/carCount';
 import Pagination from '@/components/cars/filters/pagination/pagination';
 import SortToggle from '@/components/cars/viewMode/SortToggle';
-import type { CarDataProps } from '@/types/Cars/Filters/carPageProps';
+import type { CarDataProps } from '@/types/cars/filters/carPageProps';
 
 type CarsResultsProps = Pick<
   CarDataProps,

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { useCarAPI } from '@/hooks/Cars';
+import { useCarAPI } from '@/hooks/cars';
 import { useLocalFavorites } from '@/hooks/Tracking/useLocalFavorites';
 import { generateCarKey } from '@/utils/shared/StorageUtils';
 

@@ -1,0 +1,121 @@
+@use '@scss/globals/breakpoints/breakpoints' as *;
+@use '@scss/globals/breakpoints/mixins' as *;
+@use '@scss/globals/borders' as *;
+@use '@scss/globals/colors' as *;
+@use '@scss/globals/spacing' as *;
+@use '@scss/globals/typography' as *;
+
+.carLab {
+  .carLabPickerFilters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $carlab-picker-filter-gap;
+
+    @include maxw(360px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .carLabPickerReset {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $carlab-text-muted;
+    font-size: $carlab-small-size;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+      color: $carlab-control-text;
+    }
+  }
+
+  .carLabPickerBox {
+    position: relative;
+  }
+
+  .carLabPickerInput {
+    padding-right: 2rem;
+  }
+
+  .carLabPickerClear {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    transform: translateY(-50%);
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: $carlab-text-muted;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: $carlab-control-text;
+    }
+  }
+
+  .carLabPickerList,
+  .carLabPickerEmpty {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: $carlab-picker-list-height;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    border: $carlab-control-border;
+    border-radius: $carlab-control-radius;
+    background: $carlab-panel-bg;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+
+    // Short landscape phones: keep the list inside the screen.
+    @include phone-landscape-short {
+      max-height: 45vh;
+    }
+  }
+
+  .carLabPickerEmpty {
+    padding: $carlab-picker-option-padding;
+    color: $carlab-text-muted;
+    font-size: $carlab-small-size;
+  }
+
+  .carLabPickerOption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: $carlab-picker-option-padding;
+    cursor: pointer;
+
+    &.isActive {
+      background: $carlab-segment-active-bg;
+    }
+
+    &[aria-selected='true'] .carLabPickerName {
+      font-weight: $carlab-bold;
+    }
+  }
+
+  .carLabPickerName {
+    color: $carlab-control-text;
+    font-size: $carlab-text-size;
+  }
+
+  .carLabPickerMeta {
+    color: $carlab-text-muted;
+    font-size: $carlab-small-size;
+  }
+
+  .carLabPickerCount {
+    margin: 0;
+    color: $carlab-text-muted;
+    font-size: $carlab-small-size;
+  }
+}

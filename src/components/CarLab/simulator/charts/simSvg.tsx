@@ -1,5 +1,5 @@
 import type { SimChartLayout } from '@/types/CarLab/simulator';
-import { SIM } from '@/utils/carLab/simLayout';
+import { SIM } from '@/utils/carLab/simulator/simLayout';
 
 interface Props {
   layout: SimChartLayout;

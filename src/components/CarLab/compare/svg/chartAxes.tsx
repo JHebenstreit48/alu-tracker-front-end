@@ -1,5 +1,5 @@
 import type { AxisTick } from '@/types/CarLab/compare';
-import { CHART } from '@/utils/carLab/chartGeometry';
+import { CHART } from '@/utils/carLab/chart/chartGeometry';
 
 interface Props {
   xTicks: AxisTick[];

@@ -1,0 +1,37 @@
+@use '@scss/globals/colors' as *;
+@use '@scss/globals/spacing' as *;
+@use '@scss/globals/typography' as *;
+
+.carLab {
+  .carLabProgressTable {
+    font-size: $carlab-table-text-size;
+
+    td {
+      white-space: nowrap;
+    }
+
+    // Star max and gold rows get a light edge, matching the ringed chart dots.
+    tbody tr.isCheckpoint {
+      box-shadow: inset 3px 0 0 $carlab-control-text;
+    }
+  }
+
+  .carLabTableStack {
+    display: flex;
+    flex-direction: column;
+    gap: $carlab-stack-gap;
+  }
+
+  .carLabCarStatsTitle {
+    margin: 0 0 $carlab-field-gap;
+    font-size: $carlab-name-size;
+
+    &.seriesA {
+      color: $carlab-series-a;
+    }
+
+    &.seriesB {
+      color: $carlab-series-b;
+    }
+  }
+}
