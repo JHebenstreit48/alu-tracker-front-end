@@ -2,8 +2,7 @@
 @use 'tokens' as *;
 
 /* ====================================
-   Carousel Shell
-   (width and placement come from .home-layout)
+   Carousel shell
    ==================================== */
 #asphalt-carousel-slides {
   position: relative;
@@ -51,13 +50,43 @@
     @include desktop-1440p-up {
       aspect-ratio: 2 / 1;
     }
+  }
 
-    > .carousel-image-box {
-      inline-size: 100%;
-      block-size: 100%;
-      border-radius: inherit;
-      overflow: hidden;
-      line-height: 0;
+  .carousel-image-box {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .carousel-link {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    color: inherit;
+    text-decoration: none;
+
+    img {
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+      transform: scale(1.02);
+      filter: brightness(1.08);
+    }
+
+    &:focus-visible {
+      outline: 3px solid $gold-text;
+      outline-offset: -3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &:hover img,
+      &:focus-visible img {
+        transform: none;
+      }
     }
   }
 
@@ -75,6 +104,82 @@
     block-size: 100%;
     object-fit: cover;
     border-radius: inherit;
+  }
+}
+
+/* ====================================
+   Carousel controls
+   ==================================== */
+#asphalt-carousel-slides {
+  .carousel-controls {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    display: flex;
+    gap: 0.4rem;
+
+    @include desktop-1440p-up {
+      top: 1rem;
+      right: 1rem;
+      gap: 0.5rem;
+    }
+
+    @include maxw($cellphone-portrait) {
+      top: 0.4rem;
+      right: 0.4rem;
+      gap: 0.3rem;
+    }
+
+    @include phone-landscape-short {
+      top: 0.4rem;
+      right: 0.4rem;
+      gap: 0.3rem;
+    }
+  }
+
+  .carousel-control {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid rgba($gold, 0.5);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: $color-white;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+
+    &:hover {
+      border-color: $gold;
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    &:focus-visible {
+      outline: 3px solid $gold-text;
+      outline-offset: 2px;
+    }
+
+    @include desktop-1440p-up {
+      width: 2.75rem;
+      height: 2.75rem;
+      font-size: 1.35rem;
+    }
+
+    @include maxw($cellphone-portrait) {
+      width: 1.85rem;
+      height: 1.85rem;
+      font-size: 0.95rem;
+    }
+
+    @include phone-landscape-short {
+      width: 1.85rem;
+      height: 1.85rem;
+      font-size: 0.95rem;
+    }
   }
 }
 

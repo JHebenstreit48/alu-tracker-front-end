@@ -1,4 +1,4 @@
-import type { HomeQuickLink } from "@/types/Home/home";
+import type { HomeQuickLink } from "@/types/home/home";
 
 export const homeQuickLinks: HomeQuickLink[] = [
   {

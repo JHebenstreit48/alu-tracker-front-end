@@ -1,9 +1,7 @@
 import Header from "@/components/Shared/header/Header";
 import PageTab from "@/components/Shared/Navigation/PageTab";
-import ImageCarousel from "@/components/HomePage/ImageCarousel";
-import QuickStart from "@/components/HomePage/QuickStart";
-import WhatsNew from "@/components/HomePage/WhatsNew";
-import Carousel from "@/data/ImagesForCarousel";
+import { ImageCarousel, QuickStart, WhatsNew } from "@/components/home";
+import Carousel from "@/data/imagesForCarousel";
 
 import "@/scss/home/index.scss";
 

@@ -2,7 +2,7 @@
 @use 'tokens' as *;
 
 /* ====================================
-   Carousel Caption (car name bar)
+   Carousel caption
    ==================================== */
 #asphalt-carousel-slides {
   .carousel-caption {
@@ -10,6 +10,7 @@
     bottom: 0;
     inset-inline: 0;
     background: rgba(0, 0, 0, 0.75);
+    border-top: 1px solid transparent;
     color: $gold-text;
     padding: 1rem 1.25rem;
     text-align: center;
@@ -17,10 +18,13 @@
     letter-spacing: 1.5px;
     z-index: 2;
     text-shadow: 0 0 8px rgba($gold, 0.5);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 
     p {
       margin: 0;
       font-weight: 600;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 2px;
     }
 
     @include maxw($tablet-portrait) {
@@ -36,6 +40,16 @@
     @include phone-landscape-short {
       font-size: 1rem;
       padding: 0.5rem 0.75rem;
+    }
+  }
+
+  .carousel-link:hover .carousel-caption,
+  .carousel-link:focus-visible .carousel-caption {
+    background: rgba(0, 0, 0, 0.88);
+    border-top-color: rgba($gold, 0.6);
+
+    p {
+      text-decoration: underline;
     }
   }
 }
