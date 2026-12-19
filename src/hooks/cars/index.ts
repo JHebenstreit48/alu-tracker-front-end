@@ -1,4 +1,4 @@
-export { useCarAPI } from "@/hooks/cars/useCarAPI";
+export { useCarAPI } from "@/hooks/cars/api/useCarAPI";
 export { useCarFilters } from "@/hooks/cars/useCarFilters";
 export { useCarHandlers } from "@/hooks/cars/useCarHandlers";
 export { useCarPagination } from "@/hooks/cars/usePagination";
