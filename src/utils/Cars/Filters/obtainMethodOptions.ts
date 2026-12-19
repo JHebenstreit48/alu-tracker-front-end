@@ -1,5 +1,5 @@
 import type { Car, ObtainableStatus } from '@/types/shared/car';
-import type { ObtainMethodFilterValues } from '@/types/cars/Filters/ObtainMethodFiltersProps';
+import type { ObtainMethodFilterValues } from '@/types/cars/filters/ObtainMethodFiltersProps';
 import { collectObtainMethods, statusMatches } from '@/utils/Cars/Filters/matchObtainMethod';
 
 const PACK_ORDER = ['D', 'D+', 'C', 'C+', 'B', 'B+', 'A', 'A+', 'S', 'S+'];

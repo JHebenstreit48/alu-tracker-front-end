@@ -1,5 +1,5 @@
 import type { Car, ObtainableMethodObject, ObtainableStatus } from '@/types/shared/car';
-import type { ObtainMethodFilterValues } from '@/types/cars/Filters/ObtainMethodFiltersProps';
+import type { ObtainMethodFilterValues } from '@/types/cars/filters/ObtainMethodFiltersProps';
 import { isGroupedObtainableVia } from '@/utils/CarDetails/obtainableVia';
 
 export type StatusMethod = {

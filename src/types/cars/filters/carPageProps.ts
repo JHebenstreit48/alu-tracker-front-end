@@ -1,7 +1,7 @@
 import type { Car } from '@/types/shared/car';
 import type { PageSize } from '@/utils/Cars/Filters/pagination';
-import type { ObtainMethodFiltersProps } from '@/types/cars/Filters/ObtainMethodFiltersProps';
-import type { SortToggleProps } from '@/types/cars/ViewMode/sortToggleProps';
+import type { ObtainMethodFiltersProps } from '@/types/cars/filters/ObtainMethodFiltersProps';
+import type { SortToggleProps } from '@/types/cars/viewMode/sortToggleProps';
 
 export interface CarFilterProps {
   searchTerm: string;

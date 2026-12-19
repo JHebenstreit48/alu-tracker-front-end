@@ -1,4 +1,4 @@
-import type { CarDataProps } from '@/types/cars/Filters/carPageProps';
+import type { CarDataProps } from '@/types/cars/filters/carPageProps';
 import type { CarPageData } from '@/types/cars/carPageData';
 
 /** Turns the Cars page data into the props PageBody expects. */

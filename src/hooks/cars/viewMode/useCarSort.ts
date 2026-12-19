@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import type { CarSortMode } from '@/types/cars/ViewMode/sortMode';
+import type { CarSortMode } from '@/types/cars/viewMode/sortMode';
 
 const STORAGE_KEY = 'carSortMode';
 

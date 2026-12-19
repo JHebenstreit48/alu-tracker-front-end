@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import type {
   ObtainMethodFilterKey,
   ObtainMethodFiltersProps,
-} from '@/types/cars/Filters/ObtainMethodFiltersProps';
+} from '@/types/cars/filters/ObtainMethodFiltersProps';
 import { cupLabel, getObtainMethodOptions } from '@/utils/Cars/Filters/obtainMethodOptions';
 import { formatStatus } from '@/utils/CarDetails/obtainableVia';
 

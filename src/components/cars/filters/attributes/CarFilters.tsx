@@ -1,4 +1,4 @@
-import { CarFiltersProps } from '@/types/cars/Filters/CarFiltersProps';
+import { CarFiltersProps } from '@/types/cars/filters/CarFiltersProps';
 
 import Dropdowns from '@/components/cars/filters/attributes/Dropdowns';
 import Checkboxes from '@/components/cars/filters/attributes/Checkboxes';

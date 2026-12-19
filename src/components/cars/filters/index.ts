@@ -1,2 +1,2 @@
-export * from "@/types/cars/Filters";
+export * from "@/types/cars/filters";
 export * from "@/utils/Cars/Filters";

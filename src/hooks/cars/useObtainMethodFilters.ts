@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type {
   ObtainMethodFilterKey,
   ObtainMethodFilterValues,
-} from '@/types/cars/Filters/ObtainMethodFiltersProps';
+} from '@/types/cars/filters/ObtainMethodFiltersProps';
 
 const STORAGE_KEY = 'obtainMethodFilters:v3';
 

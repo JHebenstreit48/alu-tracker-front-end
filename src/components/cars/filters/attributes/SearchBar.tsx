@@ -1,4 +1,4 @@
-import { SearchBarProps } from '@/types/cars/Filters/SearchBarProps';
+import { SearchBarProps } from '@/types/cars/filters/SearchBarProps';
 
 export default function SearchBar({ searchTerm, onSearch }: SearchBarProps) {
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import type { Car } from '@/types/shared/car';
-import type { ObtainMethodFilterValues } from '@/types/cars/Filters/ObtainMethodFiltersProps';
+import type { ObtainMethodFilterValues } from '@/types/cars/filters/ObtainMethodFiltersProps';
 import { useFilteredCarsContext } from '@/hooks/cars/useFilteredCarsContext';
 import { setLocalFilteredCars } from '@/utils/Cars/Filters/localFilteredCars';
 import { matchesObtainMethod } from '@/utils/Cars/Filters/matchObtainMethod';
