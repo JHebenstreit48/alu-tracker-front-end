@@ -1,9 +1,9 @@
 import type { CarDataProps } from '@/types/cars/filters/carPageProps';
 import type { CarPageData } from '@/types/cars/carPageData';
 
-/** Turns the Cars page data into the props PageBody expects. */
+// Turns the Cars page data into the props PageBody expects
 export function buildCarPageProps(data: CarPageData): CarDataProps {
-  const { handlers, toggles, sort, obtainMethod, pagination } = data;
+  const { handlers, toggles, sort, obtainMethod, currentStar, pagination } = data;
 
   return {
     loading: data.loading,
@@ -19,6 +19,7 @@ export function buildCarPageProps(data: CarPageData): CarDataProps {
       showOwned: toggles.showOwned,
       showKeyCars: toggles.showKeyCars,
       showRemoved: toggles.showRemoved,
+      currentStarRank: currentStar.currentStarRank,
       availableBrands: data.filteredBrands,
       availableCountries: data.availableCountries,
       carsPerPage: pagination.carsPerPage,
@@ -29,9 +30,10 @@ export function buildCarPageProps(data: CarPageData): CarDataProps {
       onBrandChange: handlers.handleBrandChange,
       onCountryChange: handlers.handleCountryChange,
       onPageSizeChange: pagination.handlePageSizeChange,
-      onToggleOwned: toggles.toggleOwned,
+      onToggleOwned: data.handleToggleOwned,
       onToggleKeyCars: toggles.toggleKeyCars,
       onToggleRemoved: toggles.toggleRemoved,
+      onCurrentStarChange: currentStar.setCurrentStarRank,
       onReset: data.handleReset,
     },
     obtainMethodProps: {

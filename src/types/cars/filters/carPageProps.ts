@@ -1,9 +1,10 @@
 import type { Car } from '@/types/shared/car';
 import type { PageSize } from '@/utils/Cars/Filters/pagination';
+import type { CurrentStarFilterProps } from '@/types/cars/filters/CarFiltersProps';
 import type { ObtainMethodFiltersProps } from '@/types/cars/filters/ObtainMethodFiltersProps';
 import type { SortToggleProps } from '@/types/cars/viewMode/sortToggleProps';
 
-export interface CarFilterProps {
+export interface CarFilterProps extends CurrentStarFilterProps {
   searchTerm: string;
   selectedStars: number | null;
   selectedBrand: string;

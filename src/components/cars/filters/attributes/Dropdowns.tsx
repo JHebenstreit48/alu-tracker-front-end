@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
 import { DropdownsProps } from '@/types/cars/filters/DropdownsProps';
 import type { PageSizeProps } from '@/types/cars/filters/pageSizeProps';
 
@@ -18,7 +19,8 @@ export default function Dropdowns({
   availableStars,
   availableBrands,
   availableCountries,
-}: DropdownsProps & PageSizeProps) {
+  children,
+}: PropsWithChildren<DropdownsProps & PageSizeProps>) {
   // Stable, case-insensitive sorting
   const sortedBrands = useMemo(
     () =>
@@ -40,17 +42,22 @@ export default function Dropdowns({
 
   return (
     <>
-      <label className="DropdownLabel starFilter">
-        Max Star Rank:
-        <select className="starRanks" value={selectedStars ?? 'All'} onChange={onStarsChange}>
-          <option value="All">All Stars</option>
-          {availableStars.map((star) => (
-            <option key={star} value={star}>
-              {renderStars(star)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="starFilters">
+        <label className="DropdownLabel starFilter">
+          Max Star Rank:
+          <select className="starRanks" value={selectedStars ?? 'All'} onChange={onStarsChange}>
+            <option value="All">All Stars</option>
+            {availableStars.map((star) => (
+              <option key={star} value={star}>
+                {renderStars(star)}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        {/* Current Star Rank goes here when Owned is checked */}
+        {children}
+      </div>
 
       <label className="DropdownLabel classFilter">
         Class:

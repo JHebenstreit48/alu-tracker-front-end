@@ -51,10 +51,15 @@
     overflow-y: auto;
   }
 
-  .starFilter {
+  /* ===== Max Star Rank, with Current Star Rank under it when Owned is checked ===== */
+  .starFilters {
     grid-area: star;
     grid-column: 1 / -1;
+    display: grid;
+    gap: 0.8rem;
   }
+
+  .currentStarFilter select { width: var(--search-w, 100%); }
 
   .classFilter { grid-area: class; }
   .rarityFilter { grid-area: rarity; }
