@@ -1,6 +1,7 @@
-import MaxStarTables from "@/components/Tracking/Cars/MaxStarRank/UI/MaxStarTables";
-import { Car } from "@/types/shared/car";
-import { CarTracking } from "@/types/shared/tracking";
+import MaxStarTables from '@/components/Tracking/Cars/MaxStarRank/UI/MaxStarTables';
+import type { Car } from '@/types/shared/car';
+import type { CarTracking } from '@/types/shared/tracking';
+import { getTierStats, mapTrackingByKey } from '@/utils/carTracker';
 
 interface Props {
   allCars: Car[];
@@ -8,50 +9,10 @@ interface Props {
   totalCars: number;
 }
 
-function isOwned(t?: any): boolean {
-  if (!t) return false;
-  return Boolean(t.owned ?? t.isOwned ?? t.hasCar ?? t.hasOwned);
-}
-
-function getTrackedStars(t?: any): number | undefined {
-  if (!t) return undefined;
-  const v =
-    (typeof t.stars === "number" ? t.stars : undefined) ??
-    (typeof t.currentStars === "number" ? t.currentStars : undefined) ??
-    (typeof t.starCount === "number" ? t.starCount : undefined);
-  return typeof v === "number" ? v : undefined;
-}
-
-function isMaxStars(car: Car, t?: any): boolean {
-  if (!t) return false;
-
-  const trackedStars = getTrackedStars(t);
-  if (typeof trackedStars === "number") return trackedStars >= car.stars;
-
-  // fallback ONLY if you truly store a boolean for “max stars reached”
-  return Boolean(t.maxed ?? t.isMaxed);
-}
+const MAX_STAR_RANKS = [3, 4, 5, 6] as const;
 
 export default function MaxStarRank({ allCars, trackedCars, totalCars }: Props) {
-  // Build lookup by normalizedKey (stable) + fallback by id
-  const trackingByKey = new Map<string, CarTracking>();
-  const trackingById = new Map<number, CarTracking>();
-
-  for (const t of trackedCars) {
-    if (typeof t.normalizedKey === "string" && t.normalizedKey.length > 0) {
-      trackingByKey.set(t.normalizedKey, t);
-    }
-    if (typeof t.id === "number") {
-      trackingById.set(t.id, t);
-    }
-  }
-
-  const getTracking = (car: Car): CarTracking | undefined => {
-    if (car.normalizedKey && trackingByKey.has(car.normalizedKey)) {
-      return trackingByKey.get(car.normalizedKey);
-    }
-    return trackingById.get(car.id);
-  };
+  const trackingByKey = mapTrackingByKey(trackedCars);
 
   return (
     <div className="maxStarSection">
@@ -59,26 +20,10 @@ export default function MaxStarRank({ allCars, trackedCars, totalCars }: Props) 
 
       <div className="maxStarGridWrapper">
         <div className="maxStarGrid">
-          {[3, 4, 5, 6].map((rank) => {
-            const carsOfRank = allCars.filter((c) => c.stars === rank);
-            const totalInGame = carsOfRank.length;
-
-            const ownedCars = carsOfRank.filter((c) => isOwned(getTracking(c)));
-            const owned = ownedCars.length;
-
-            const maxed = ownedCars.filter((c) => isMaxStars(c, getTracking(c))).length;
-            const inProgress = Math.max(0, owned - maxed);
-
+          {MAX_STAR_RANKS.map((rank) => {
+            const carsOfRank = allCars.filter((car) => car.stars === rank);
             return (
-              <MaxStarTables
-                key={rank}
-                rank={rank as 3 | 4 | 5 | 6}
-                owned={owned}
-                inProgress={inProgress}
-                maxed={maxed}
-                totalInGame={totalInGame}
-                percentMaxed={owned > 0 ? (maxed / owned) * 100 : 0}
-              />
+              <MaxStarTables key={rank} rank={rank} {...getTierStats(carsOfRank, trackingByKey)} />
             );
           })}
 

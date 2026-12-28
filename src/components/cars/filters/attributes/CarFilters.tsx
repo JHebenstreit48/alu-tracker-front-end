@@ -3,6 +3,7 @@ import { CarFiltersProps } from '@/types/cars/filters/CarFiltersProps';
 import Dropdowns from '@/components/cars/filters/attributes/Dropdowns';
 import Checkboxes from '@/components/cars/filters/attributes/Checkboxes';
 import SearchBar from '@/components/cars/filters/attributes/SearchBar';
+import CurrentStarFilter from '@/components/cars/filters/selects/currentStarFilter';
 
 import '@/scss/cars/index.scss';
 
@@ -30,6 +31,8 @@ export default function CarFilters({
   onToggleOwned,
   onToggleKeyCars,
   onToggleRemoved,
+  currentStarRank,
+  onCurrentStarChange,
   searchTerm,
 }: CarFiltersProps) {
   return (
@@ -62,7 +65,14 @@ export default function CarFilters({
         availableStars={availableStars}
         availableBrands={availableBrands}
         availableCountries={availableCountries}
-      />
+      >
+        {showOwned && (
+          <CurrentStarFilter
+            currentStarRank={currentStarRank}
+            onCurrentStarChange={onCurrentStarChange}
+          />
+        )}
+      </Dropdowns>
 
       <SearchBar searchTerm={searchTerm} onSearch={onSearch} />
 

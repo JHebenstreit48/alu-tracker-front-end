@@ -1,28 +1,24 @@
-@use 'sass:color';
 @use '@scss/globals/index' as *;
 
-.starRankOwnershipChart {
+/* ==============================
+   Owned vs Unowned Chart
+============================== */
+.carTrackerPage .starRankOwnershipChart {
   width: 100%;
-  max-width: $chart-max-width;
   text-align: center;
-  margin-top: 1rem;
 
   .sectionSubtitle {
-    margin: 0 0 0rem;
-    font-size: $star-section-title-font-size;
-    font-weight: 600;
-    color: $color-gold-glow;
-    font-family: $display-font;
+    margin-bottom: 0.35rem;
   }
 
   .ownedVsUnownedSubtitle {
-    margin: 0 0 0.5rem 0;
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
     color: $color-accent-blue;
-    font-size: $chart-subtitle-font-size;
   }
 
   .chartContainer {
-    width: 90%;
-    height: $chart-height;
+    width: 100%;
+    height: 17rem;
   }
 }

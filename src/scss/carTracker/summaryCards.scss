@@ -1,0 +1,96 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Collection + Garage Level Cards
+============================== */
+.carTrackerPage {
+  .summaryProgressRow,
+  .garageLevelsSummaryRow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .progressGroup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .carsOwnedText,
+    .goldMaxedText,
+    .keysOwnedText,
+    .glText {
+      flex: 0 1 14rem;
+      min-width: 0;
+      max-width: 14rem;
+      margin: 0;
+      padding: 0;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      text-align: left;
+    }
+  }
+
+  /* ===== Tablets + landscape phones: text under a smaller ring ===== */
+  @include maxw(1199px) {
+    .summaryProgressRow,
+    .garageLevelsSummaryRow {
+      gap: 0.85rem;
+    }
+
+    .progressGroup {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.6rem;
+      padding: 0.9rem 0.6rem;
+
+      .ownedProgressWrapper,
+      .goldMaxedProgressWrapper,
+      .ownedKeyProgressWrapper,
+      .glRingWrapper {
+        width: 7.5rem;
+        height: 7.5rem;
+      }
+
+      .carsOwnedText,
+      .goldMaxedText,
+      .keysOwnedText,
+      .glText {
+        flex: 0 0 auto;
+        max-width: 100%;
+        font-size: 1.125rem;
+        text-align: center;
+      }
+    }
+  }
+
+  /* ===== Portrait phones: one card per row, text beside the ring ===== */
+  @include maxw($cellphone-portrait) {
+    .summaryProgressRow,
+    .garageLevelsSummaryRow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .progressGroup {
+      flex-direction: row;
+      justify-content: center;
+      gap: 1rem;
+
+      .carsOwnedText,
+      .goldMaxedText,
+      .keysOwnedText,
+      .glText {
+        flex: 0 1 12rem;
+        text-align: left;
+      }
+    }
+  }
+}

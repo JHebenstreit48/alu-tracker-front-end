@@ -1,0 +1,62 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Star Tier + Class Tier Layout
+============================== */
+.carTrackerPage {
+  .maxStarGrid,
+  .maxClassGrid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .maxStarTableWrapper {
+    width: 15rem;
+    margin: 0;
+  }
+
+  .maxClassGrid .maxClassTable {
+    width: 13.3rem;
+  }
+
+  .totalCarNotice {
+    flex: 0 0 100%;
+    margin: 0;
+    font-size: 1.125rem;
+    text-align: center;
+    color: $color-gold-glow;
+  }
+
+  /* Two star tables per row until all four fit beside the circles */
+  @include maxw(1740px) {
+    .maxStarGrid {
+      max-width: 36rem;
+      margin-inline: auto;
+    }
+  }
+
+  /* ===== Tablets + landscape phones ===== */
+  @include maxw(1199px) {
+    .maxStarGrid,
+    .maxClassGrid {
+      gap: 1.25rem;
+    }
+  }
+
+  /* ===== Portrait phones ===== */
+  @include maxw($cellphone-portrait) {
+    .maxStarGrid,
+    .maxClassGrid {
+      gap: 1rem;
+    }
+
+    .maxStarTableWrapper,
+    .maxClassGrid .maxClassTable {
+      width: 100%;
+      max-width: 20rem;
+    }
+  }
+}

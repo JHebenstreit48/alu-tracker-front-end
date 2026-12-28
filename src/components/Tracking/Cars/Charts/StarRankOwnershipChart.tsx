@@ -13,18 +13,19 @@ interface Props {
   data: StarRankOwnershipDatum[];
 }
 
+const AXIS_TICK = { fill: '#e6e0f0', fontSize: 16 };
+
 export default function StarRankOwnershipChart({ data }: Props) {
-  // ======== Build a "nice" Y-axis scale based on data =========
   const maxTotal =
     data.length > 0
       ? Math.max(...data.map((d) => d.owned + d.unowned))
       : 0;
 
-  // Round up to a "nice" max (nearest 10)
+  // Round up to the nearest 10
   const niceMax =
     maxTotal > 0 ? Math.ceil(maxTotal / 10) * 10 : 10;
 
-  // Aim for ~5 steps, then round step size to a "nice" power-of-10 multiple
+  // Aim for about 5 evenly sized steps
   const roughStep = niceMax / 5;
   const magnitude =
     roughStep > 0 ? Math.pow(10, Math.floor(Math.log10(roughStep))) : 10;
@@ -40,9 +41,7 @@ export default function StarRankOwnershipChart({ data }: Props) {
 
   return (
     <div className="starRankOwnershipChart">
-      <h3 className="sectionSubtitle">
-        Owned vs Unowned Cars by Star Rank
-      </h3>
+      <h3 className="sectionSubtitle">Owned vs Unowned Cars by Star Rank</h3>
       <h4 className="ownedVsUnownedSubtitle">(Ownership regardless of upgrade progress)</h4>
       <div className="chartContainer">
         <ResponsiveContainer width="100%" height="100%">
@@ -52,11 +51,13 @@ export default function StarRankOwnershipChart({ data }: Props) {
           >
             <XAxis
               dataKey="starRank"
+              tick={AXIS_TICK}
               tickFormatter={(val) => `${val}★`}
             />
             <YAxis
               domain={[0, niceMax]}
               ticks={ticks}
+              tick={AXIS_TICK}
               allowDecimals={false}
             />
             <Tooltip
@@ -72,8 +73,8 @@ export default function StarRankOwnershipChart({ data }: Props) {
             />
             <Bar
               dataKey="unowned"
-              name="Unowned / Not at Rank"
-              fill="#444444"
+              name="Unowned"
+              fill="#a79fc0"
               isAnimationActive={false}
             />
           </BarChart>

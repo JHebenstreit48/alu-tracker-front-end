@@ -1,0 +1,85 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Cars at the Selected Star Rank
+============================== */
+.carTrackerPage {
+  .starRankCarList {
+    order: 3;
+    flex: 1 0 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 1rem;
+    background: rgba(120, 30, 200, 0.14);
+    border: 1px solid rgba($color-gold-glow, 0.55);
+    border-radius: 14px;
+
+    /* Once the tables wrap below, the list sits right under the circles */
+    @include maxw(1199px) {
+      order: 0;
+    }
+  }
+
+  .starRankCarListHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .starRankCarListTitle {
+    margin: 0;
+    font-size: 1.25rem;
+    color: $color-gold-glow;
+  }
+
+  .starRankCarListClose {
+    padding: 0.5rem 1rem;
+    background: $color-black;
+    border: 1px solid $color-accent-blue;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: $color-accent-blue;
+    cursor: pointer;
+  }
+
+  .starRankCarListItems {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0.5rem;
+    max-height: 26rem;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .starRankCarLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.75rem;
+    box-sizing: border-box;
+    background: rgba(10, 4, 22, 0.85);
+    border: 1px solid rgba(176, 38, 255, 0.45);
+    border-radius: 8px;
+    font-size: 1.0625rem;
+    color: $color-white;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $color-gold-glow;
+      color: $color-gold-glow;
+    }
+  }
+
+  .starRankCarMeta {
+    flex: 0 0 auto;
+    font-size: 1rem;
+    color: $color-accent-blue;
+  }
+}
