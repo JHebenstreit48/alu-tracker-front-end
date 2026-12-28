@@ -7,12 +7,17 @@ import StarRank from "@/components/Shared/Stars/StarRank";
 import { getBlueprintRows, sumNumericBlueprints } from "@/utils/CarDetails/blueprints/getBlueprintRows";
 
 const BlueprintsTableStatic: React.FC<{ car: Car & Blueprints }> = ({ car }) => {
-  // (Keep this check if you still want it, but note: you’re using `car.model` everywhere)
-  if (car.model?.includes("Security")) {
+  const isSecurityCar = car.model?.includes("Security");
+
+  // Hooks run before any early return (rules of hooks); security cars get no rows
+  const rows = useMemo(
+    () => (isSecurityCar ? [] : getBlueprintRows(car as unknown as Record<string, unknown>)),
+    [car, isSecurityCar]
+  );
+
+  if (isSecurityCar) {
     return <div className="noBlueprintData">No blueprint data available for security cars.</div>;
   }
-
-  const rows = useMemo(() => getBlueprintRows(car as unknown as Record<string, unknown>), [car]);
 
   if (rows.length === 0) {
     return <div className="noBlueprintData">No blueprint data available.</div>;
