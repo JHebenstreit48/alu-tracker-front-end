@@ -18,6 +18,7 @@ export default function CarTrackerBody() {
     trackedCars,
     keySummary,
     starCounts,
+    carsByStar,
     enrichedTrackedCars,
   } = useCarTrackerData();
 
@@ -63,6 +64,7 @@ export default function CarTrackerBody() {
           totalCars={totalCars}
           ownedCount={ownedCars.length}
           starCounts={starCounts}
+          carsByStar={carsByStar}
           enrichedTrackedCars={enrichedTrackedCars}
         />
 

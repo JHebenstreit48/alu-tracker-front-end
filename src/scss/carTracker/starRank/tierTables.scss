@@ -1,0 +1,77 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Star Tier + Class Tier Table Look
+============================== */
+.carTrackerPage {
+  .maxStarGrid .maxStarTable,
+  .maxClassGrid .maxClassTable {
+    /* Set every size here so table styles from other pages cannot change these */
+    display: table;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #0d0618;
+    border: 1px solid rgba(176, 38, 255, 0.75);
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(160, 50, 255, 0.5);
+    color: $color-white;
+    font-size: 1.125rem;
+    overflow: hidden;
+
+    tr {
+      height: auto;
+    }
+
+    th,
+    td {
+      width: auto;
+      height: auto;
+      min-width: 0;
+      padding: 0.45rem 0.65rem;
+      border: 0;
+      font-size: inherit;
+      line-height: 1.25;
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    th {
+      padding: 0.6rem 0.65rem;
+      background: rgba(120, 30, 200, 0.28);
+      text-align: center;
+    }
+
+    /* ===== Row and column lines ===== */
+    td {
+      border-top: 1px solid rgba(176, 38, 255, 0.6);
+    }
+
+    td:last-child {
+      border-left: 1px solid rgba(176, 38, 255, 0.6);
+      font-weight: 700;
+      text-align: right;
+    }
+  }
+
+  .maxStarGrid .maxStarTable {
+    width: 100%;
+  }
+
+  .starRow {
+    display: flex;
+    justify-content: center;
+  }
+
+  .starRow .inlineStar {
+    width: $star-icon-size;
+    height: $star-icon-size;
+    margin: 0 2px;
+    padding: 0;
+  }
+}

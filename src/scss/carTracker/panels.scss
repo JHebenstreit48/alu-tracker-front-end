@@ -1,0 +1,28 @@
+@use '@scss/globals/index' as *;
+
+/* ==============================
+   Shared Panel Look
+============================== */
+.carTrackerPage {
+  .trackerPanel,
+  .progressGroup {
+    box-sizing: border-box;
+    min-width: 0;
+    background: rgba(10, 4, 22, 0.82);
+    border: 1px solid rgba(176, 38, 255, 0.6);
+    border-radius: 18px;
+    box-shadow: 0 0 20px rgba(160, 50, 255, 0.35);
+  }
+
+  .trackerPanel {
+    padding: 1.5rem;
+
+    @include maxw(1199px) {
+      padding: 1.25rem 1rem;
+    }
+
+    @include maxw($cellphone-portrait) {
+      padding: 1rem 0.75rem;
+    }
+  }
+}

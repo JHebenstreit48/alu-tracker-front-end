@@ -31,6 +31,7 @@ export interface TrackerSummary {
   trackedCars: TrackedCar[];
   keySummary: KeyCarSummary;
   starCounts: Record<StarRank, number>;
+  carsByStar: Record<StarRank, Car[]>;
   enrichedTrackedCars: (Car & CarTracking)[];
 }
 

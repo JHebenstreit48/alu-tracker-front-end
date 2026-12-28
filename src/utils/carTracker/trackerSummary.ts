@@ -4,17 +4,17 @@ import type { StarRank, TrackerSummary } from '@/types/Tracking/starRankStats';
 import { generateCarKey } from '@/utils/shared/StorageUtils';
 import { isOwned } from '@/utils/carTracker/isOwned';
 
-function countStars(starList: number[]): Record<StarRank, number> {
-  const counts: Record<StarRank, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
-  starList.forEach((stars) => {
-    if (stars >= 1 && stars <= 6) counts[stars as StarRank] += 1;
-  });
-  return counts;
-}
-
 // Key cars start at 1 star, so an owned key car never counts as 0
 function currentStars(car: Car, stars = 0): number {
   return car.keyCar ? Math.max(1, stars) : stars;
+}
+
+function groupByStar(owned: { car: Car; stars: number }[]): Record<StarRank, Car[]> {
+  const groups: Record<StarRank, Car[]> = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+  owned.forEach(({ car, stars }) => {
+    if (stars >= 1 && stars <= 6) groups[stars as StarRank].push(car);
+  });
+  return groups;
 }
 
 export function buildTrackerSummary(cars: Car[], allTracked: CarTrackingMap): TrackerSummary {
@@ -26,7 +26,11 @@ export function buildTrackerSummary(cars: Car[], allTracked: CarTrackingMap): Tr
   });
 
   const keyEntries = entries.filter(({ car }) => car.keyCar);
-  const ownedEntries = entries.filter(({ tracking }) => tracking.owned);
+  const carsByStar = groupByStar(
+    entries
+      .filter(({ tracking }) => tracking.owned)
+      .map(({ car, tracking }) => ({ car, stars: currentStars(car, tracking.stars) }))
+  );
 
   return {
     trackedCars: entries.map(({ carId, tracking }) => ({ ...tracking, carId })),
@@ -35,7 +39,15 @@ export function buildTrackerSummary(cars: Car[], allTracked: CarTrackingMap): Tr
       obtained: keyEntries.filter(({ tracking }) => tracking.keyObtained).length,
       owned: keyEntries.filter(({ tracking }) => tracking.owned).length,
     },
-    starCounts: countStars(ownedEntries.map(({ car, tracking }) => currentStars(car, tracking.stars))),
+    carsByStar,
+    starCounts: {
+      1: carsByStar[1].length,
+      2: carsByStar[2].length,
+      3: carsByStar[3].length,
+      4: carsByStar[4].length,
+      5: carsByStar[5].length,
+      6: carsByStar[6].length,
+    },
     enrichedTrackedCars: entries.map(({ car, tracking }) => ({ ...car, ...tracking })),
   };
 }

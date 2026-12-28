@@ -1,48 +1,57 @@
-import { CircularProgressbarWithChildren, buildStyles } from "react-circular-progressbar";
-import "react-circular-progressbar/dist/styles.css";
+import { CircularProgressbarWithChildren, buildStyles } from 'react-circular-progressbar';
+import 'react-circular-progressbar/dist/styles.css';
 
-import { getImageUrl } from "@/utils/shared/imageUrl";
+import type { StarRank } from '@/types/Tracking/starRankStats';
+import { getImageUrl } from '@/utils/shared/imageUrl';
 
 interface StarRankMeterProps {
-  rank: number;        // 1 to 6
-  count: number;       // How many cars at this rank
-  totalOwned: number;  // Total cars owned
+  rank: StarRank;
+  count: number;
+  totalOwned: number;
+  isSelected: boolean;
+  onSelect: (rank: StarRank) => void;
 }
 
-// Relative path to the star icon in /public
-const STAR_ICON_REL_PATH = "/images/icons/star.png";
+const STAR_ICON_REL_PATH = '/images/icons/star.png';
 
-export default function StarRankMeter({ rank, count, totalOwned }: StarRankMeterProps) {
+export default function StarRankMeter({
+  rank,
+  count,
+  totalOwned,
+  isSelected,
+  onSelect,
+}: StarRankMeterProps) {
   const percent = totalOwned > 0 ? (count / totalOwned) * 100 : 0;
-  const starsArray = Array.from({ length: rank });
-
   const starIconUrl = getImageUrl(STAR_ICON_REL_PATH);
 
   return (
-    <div className="starRankCircleWrapper">
+    <button
+      type="button"
+      className={`starRankCircleWrapper${isSelected ? ' isSelected' : ''}`}
+      aria-expanded={isSelected}
+      aria-label={`${count} cars at ${rank} stars`}
+      disabled={count === 0}
+      onClick={() => onSelect(rank)}
+    >
       <CircularProgressbarWithChildren
         value={percent}
-        strokeWidth={12}
+        strokeWidth={10}
         styles={buildStyles({
-          pathColor: "gold",
-          trailColor: "#333",
-          textColor: "white",
+          pathColor: 'gold',
+          trailColor: '#333',
+          textColor: 'white',
         })}
       >
         <div className="starIconsContainer">
-          {starsArray.map((_, idx) => (
-            <img
-              key={idx}
-              src={starIconUrl}
-              alt="Star"
-              className="starIcon"
-            />
+          {Array.from({ length: rank }, (_, i) => (
+            <img key={i} src={starIconUrl} alt="" className="starIcon" />
           ))}
         </div>
-        <div className="circleLabel">
-          {Math.round(percent)}%
+        <div className="starRankCount">
+          {count} {count === 1 ? 'car' : 'cars'}
         </div>
+        <div className="starRankPercent">{Math.round(percent)}%</div>
       </CircularProgressbarWithChildren>
-    </div>
+    </button>
   );
 }
