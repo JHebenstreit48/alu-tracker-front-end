@@ -28,12 +28,16 @@ export default function Navigation({ isOpen }: INavigation) {
   const currentPath = useLocation().pathname;
 
   const links = [
-  { label: 'Brands', location: '/brands', go: () => navigate('/brands') },
-  { label: 'Cars', location: '/cars', go: () => navigate('/cars') },
-  { label: 'Garage Levels', location: '/garagelevels', go: () => navigate('/garagelevels') },
-  { label: 'Legend Store', location: '/legendstoreprices', go: () => navigate('/legendstoreprices') },
-  { label: 'Car Lab', location: '/car-lab', go: () => navigate('/car-lab') },
-];
+    { label: 'Cars', location: '/cars', go: () => navigate('/cars') },
+    { label: 'Garage Levels', location: '/garagelevels', go: () => navigate('/garagelevels') },
+    { label: 'Legend Store', location: '/legendstoreprices', go: () => navigate('/legendstoreprices') },
+    { label: 'Car Lab', location: '/car-lab', go: () => navigate('/car-lab') },
+    { label: 'Brands', location: '/brands', go: () => navigate('/brands') },
+    { label: 'Events', location: '/events', go: () => navigate('/events') },
+    { label: 'Seasons', location: '/seasons', go: () => navigate('/seasons') },
+    { label: 'Passes', location: '/passes', go: () => navigate('/passes') },
+    { label: 'Shop', location: '/shop', go: () => navigate('/shop') },
+  ];
 
   const isActive = (loc: string) =>
     loc === '/' ? currentPath === '/' : currentPath === loc || currentPath.startsWith(loc + '/');

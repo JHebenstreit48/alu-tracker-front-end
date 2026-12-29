@@ -1,5 +1,10 @@
+import { Suspense } from 'react';
+import { Outlet } from 'react-router-dom';
 import Header from '@/components/Shared/header/Header';
 import PageTab from '@/components/Shared/Navigation/PageTab';
+import { PassesTabs } from '@/components/passes';
+
+import '@/scss/passes/index.scss';
 
 export default function Passes() {
   return (
@@ -7,8 +12,10 @@ export default function Passes() {
       <PageTab title="Passes">
         <Header className="passesHeader" />
         <main className="PageBody passes-body">
-          <h1>Passes</h1>
-          <p>Coming soon.</p>
+          <PassesTabs />
+          <Suspense fallback={null}>
+            <Outlet />
+          </Suspense>
         </main>
       </PageTab>
     </div>

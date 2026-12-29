@@ -4,6 +4,7 @@ import App from '@/App';
 import ErrorPage from '@/pages/Error/ErrorPage';
 import { mainRoutes } from '@/routes/mainRoutes';
 import { carRoutes } from '@/routes/carRoutes';
+import { passesRoutes } from '@/routes/passesRoutes';
 import { aboutRoutes } from '@/routes/aboutRoutes';
 import { accountRoutes } from '@/routes/accountRoutes';
 
@@ -19,7 +20,13 @@ export const router = createBrowserRouter([
             <Outlet />
           </Suspense>
         ),
-        children: [...mainRoutes, ...carRoutes, ...aboutRoutes, ...accountRoutes],
+        children: [
+          ...mainRoutes,
+          ...carRoutes,
+          ...passesRoutes,
+          ...aboutRoutes,
+          ...accountRoutes,
+        ],
       },
     ],
   },

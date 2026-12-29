@@ -3,7 +3,8 @@
 /* ==============================
    Navigation list
    Desktop/tablet: a row of links (unchanged).
-   Phones: full-width rows with thin gold dividers.
+   Phone portrait: full-width rows with thin gold dividers.
+   Phone landscape: 3 x 3 grid.
    ============================== */
 .nav-css {
   display: flex;
@@ -33,12 +34,21 @@
   }
 
   @include phone-landscape-short {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
     gap: 0;
 
     > li + li {
+      border-top: none;
+    }
+
+    > li:nth-child(n + 4) {
       border-top: 1px solid rgba($gold-accent, 0.12);
+    }
+
+    > li:not(:nth-child(3n + 1)) {
+      border-left: 1px solid rgba($gold-accent, 0.12);
     }
 
     > li:has(.is-active) {
@@ -146,10 +156,10 @@
   @include phone-landscape-short {
     display: block;
     width: 100%;
-    min-height: 46px;
-    padding: 0.65rem 1.5rem;
-    font-size: 1.1rem;
-    text-align: left;
+    min-height: 44px;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.95rem;
+    text-align: center;
     text-transform: none;
     letter-spacing: 0.02em;
 
@@ -160,9 +170,9 @@
     &::after {
       left: 0;
       right: auto;
-      top: 0.5rem;
-      bottom: 0.5rem;
-      width: 4px;
+      top: 0.4rem;
+      bottom: 0.4rem;
+      width: 3px;
       height: auto;
       background: $gold-accent;
       transform: scaleY(0);
