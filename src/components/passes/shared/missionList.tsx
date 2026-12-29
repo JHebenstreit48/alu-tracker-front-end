@@ -1,11 +1,12 @@
-import type { Episode } from '@/types/passes';
-import { formatDate, formatReward } from '@/utils/passes';
+import { Link } from 'react-router-dom';
+import type { Episode, Pass } from '@/types/passes';
+import { formatDate, formatReward, getCarName } from '@/utils/passes';
 
-function EpisodeCard({ episode, points }: { episode: Episode; points: string }) {
+function EpisodeCard({ episode, pass }: { episode: Episode; pass: Pass }) {
   const isLocked = episode.missions.length === 0;
   const rewards = episode.completionRewards.map((reward) => {
     const { label, title, value } = formatReward(reward);
-    return `${title} ${label} ${value}`.trim();
+    return reward.type === 'currency' ? `${value} ${title}` : `${title} ${label} ${value}`;
   });
 
   return (
@@ -21,14 +22,19 @@ function EpisodeCard({ episode, points }: { episode: Episode; points: string }) 
       ) : (
         <ul>
           {episode.missions.map((mission) => (
-            <li key={mission.objective}>
+            <li key={`${mission.car ?? ''}-${mission.objective}`}>
               <span>
+                {mission.car && (
+                  <>
+                    <Link to={`/cars/${mission.car}`}>{getCarName(pass, mission.car)}</Link>:{' '}
+                  </>
+                )}
                 {mission.objective}
                 {mission.rank && ` (Rank ${mission.rank.toLocaleString('en-US')})`}
               </span>
               {mission.points !== undefined && (
                 <strong>
-                  {mission.points} {points}
+                  {mission.points} {pass.missionPoints}
                 </strong>
               )}
             </li>
@@ -39,11 +45,11 @@ function EpisodeCard({ episode, points }: { episode: Episode; points: string }) 
   );
 }
 
-export default function MissionList({ episodes, points }: { episodes: Episode[]; points: string }) {
+export default function MissionList({ pass }: { pass: Pass }) {
   return (
     <div className="passEpisodes">
-      {episodes.map((episode) => (
-        <EpisodeCard key={episode.episode} episode={episode} points={points} />
+      {(pass.missions ?? []).map((episode) => (
+        <EpisodeCard key={episode.episode} episode={episode} pass={pass} />
       ))}
     </div>
   );

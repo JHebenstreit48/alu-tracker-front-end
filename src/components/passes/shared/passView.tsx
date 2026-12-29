@@ -1,11 +1,11 @@
-import PassOptionCard from '@/components/passes/legend/passOptionCard';
 import MissionList from '@/components/passes/shared/missionList';
+import PassOptionCard from '@/components/passes/shared/passOptionCard';
 import PassRewards from '@/components/passes/shared/passRewards';
 import type { Pass } from '@/types/passes';
 
-export default function LegendPassView({ pass }: { pass: Pass }) {
+export default function PassView({ pass, missionsTitle }: { pass: Pass; missionsTitle: string }) {
   const { normal, ultimate } = pass.paidTrack ?? {};
-  const episodes = pass.missions ?? [];
+  const hasMissions = (pass.missions ?? []).length > 0;
 
   return (
     <>
@@ -17,12 +17,12 @@ export default function LegendPassView({ pass }: { pass: Pass }) {
         <p className="passNote">US prices before tax. Your price may differ by country or state.</p>
       )}
 
-      <PassRewards pass={pass} paidLabel="Legend Pass" freeLabel="Free Pass" />
+      <PassRewards pass={pass} paidLabel={normal?.name ?? 'Paid Pass'} freeLabel="Free Pass" />
 
-      {episodes.length > 0 && (
+      {hasMissions && (
         <>
-          <h2 className="passHeading">Season Missions</h2>
-          <MissionList key={pass.id} episodes={episodes} points={pass.missionPoints ?? ''} />
+          <h2 className="passHeading">{missionsTitle}</h2>
+          <MissionList key={pass.id} pass={pass} />
         </>
       )}
     </>

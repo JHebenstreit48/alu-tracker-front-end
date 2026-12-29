@@ -24,7 +24,7 @@ export type PassOption = {
 
 export type Track = { tiers: Tier[]; normal?: PassOption; ultimate?: PassOption };
 
-export type Mission = { objective: string; points?: number; rank?: number };
+export type Mission = { objective: string; points?: number; rank?: number; car?: string };
 
 export type Episode = {
   episode: number;

@@ -1,7 +1,5 @@
+import PassTab from '@/components/passes/shared/passTab';
+
 export default function SpotlightPassContent() {
-  return (
-    <section className="passesPanel">
-      <p className="passesEmpty">Spotlight Pass details are being added.</p>
-    </section>
-  );
+  return <PassTab passType="spotlight" label="Spotlight Pass" missionsTitle="Missions" />;
 }
