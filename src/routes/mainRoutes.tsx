@@ -6,6 +6,10 @@ const BrandInfo = lazy(() => import('@/pages/Subpages/Miscellaneous/BrandInfo'))
 const Cars = lazy(() => import('@/pages/mainPages/carInfo/cars'));
 const GarageLevels = lazy(() => import('@/pages/mainPages/garageLevels/GarageLevels'));
 const LegendStorePrices = lazy(() => import('@/pages/mainPages/legendStore/LegendStore'));
+const Seasons = lazy(() => import('@/pages/mainPages/seasons/seasons'));
+const Events = lazy(() => import('@/pages/mainPages/events/events'));
+const Passes = lazy(() => import('@/pages/mainPages/passes/passes'));
+const Shop = lazy(() => import('@/pages/mainPages/shop/shop'));
 const CarLab = lazy(() => import('@/pages/mainPages/carLab/CarLab'));
 const Feedback = lazy(() => import('@/pages/mainPages/feedback/Feedback'));
 const QRCodePage = lazy(() => import('@/pages/Subpages/Miscellaneous/qrCode'));
@@ -18,6 +22,10 @@ export const mainRoutes = [
   { path: '/cars', element: <Cars /> },
   { path: '/garagelevels', element: <GarageLevels /> },
   { path: '/legendstoreprices', element: <LegendStorePrices /> },
+  { path: '/seasons', element: <Seasons /> },
+  { path: '/events', element: <Events /> },
+  { path: '/passes', element: <Passes /> },
+  { path: '/shop', element: <Shop /> },
   { path: '/car-lab', element: <CarLab /> },
   { path: '/feedback', element: <Feedback /> },
   { path: '/qrcode', element: <QRCodePage /> },
