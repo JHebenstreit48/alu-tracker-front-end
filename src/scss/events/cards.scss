@@ -1,0 +1,63 @@
+@use '@scss/globals/index' as *;
+
+.eventCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eventsPanel .eventCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba($gold-accent, 0.35);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 120ms ease, border-color 120ms ease;
+
+  &:hover {
+    border-color: $gold-accent;
+    background: rgba($gold-accent, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold-accent;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.eventCard__type {
+  align-self: flex-start;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.45);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.eventCard__name {
+  color: $gold-text;
+  font-family: $display-font;
+  font-size: 1.15rem;
+}
+
+.eventCard__more {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  color: #4fc3f7;
+  font-weight: 700;
+  text-decoration: underline;
+}

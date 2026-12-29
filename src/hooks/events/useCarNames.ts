@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 import { fetchCarNames } from '@/api/events';
 import type { CarNames, GameEvent } from '@/types/events';
-import { getEventCarKeys, getRewardCarNames } from '@/utils/events';
+import { getRewardCarNames } from '@/utils/events';
 
-export function useCarNames(event: GameEvent): CarNames {
+export function useCarNames(event: GameEvent, keys: string[]): CarNames {
   const [fetched, setFetched] = useState<CarNames>({});
   const known = getRewardCarNames(event);
-  const missing = getEventCarKeys(event)
-    .filter((key) => !known[key])
-    .join(',');
+  const missing = keys.filter((key) => !known[key]).join(',');
 
   useEffect(() => {
     if (!missing) return;

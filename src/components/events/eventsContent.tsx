@@ -1,18 +1,14 @@
-import EventTypeSelect from '@/components/events/eventTypeSelect';
-import EventView from '@/components/events/eventView';
-import SeasonPicker from '@/components/Shared/seasonPicker/seasonPicker';
-import { useEvents, useEventType } from '@/hooks/events';
-import { useSeasonPicker } from '@/hooks/shared/useSeasonPicker';
-import { formatDate } from '@/utils/passes';
+import EventFilters from '@/components/events/overview/eventFilters';
+import EventSection from '@/components/events/overview/eventSection';
+import { useEventFilters, useEvents } from '@/hooks/events';
+import { isDailyType } from '@/utils/events';
 import { getItemStatus } from '@/utils/shared/seasonItems';
 
 export default function EventsContent() {
   const { events, loading, error } = useEvents();
-  const { type, types, filtered, setType } = useEventType(events);
-  const picker = useSeasonPicker(filtered);
-  const event = picker.selected;
+  const { filtered, isFiltering, ...filters } = useEventFilters(events);
 
-  if (loading || error || !event) {
+  if (loading || error || !events.length) {
     let message = 'No events added yet.';
     if (loading) message = 'Loading events...';
     if (error) message = 'Could not load events. Please try again later.';
@@ -24,27 +20,22 @@ export default function EventsContent() {
     );
   }
 
+  const current = filtered.filter((event) => getItemStatus(event) === 'Current');
+  const special = current.filter((event) => !isDailyType(event.eventType));
+  const daily = current.filter((event) => isDailyType(event.eventType));
+  const upcoming = filtered.filter((event) => getItemStatus(event) === 'Upcoming');
+  const past = filtered.filter((event) => getItemStatus(event) === 'Ended');
+
   return (
-    <section className="eventsPanel" aria-label={event.name}>
-      <div className="eventsTopBar">
-        <div className="eventsFilters">
-          <EventTypeSelect type={type} types={types} onChange={setType} />
-          <SeasonPicker
-            label="Event"
-            year={picker.year}
-            years={picker.years}
-            items={picker.yearItems}
-            selectedId={event.id}
-            onYearChange={picker.selectYear}
-            onItemChange={picker.selectItem}
-          />
-        </div>
-        <p className="eventDates">
-          <strong>{getItemStatus(event)}</strong> {formatDate(event.start)} to{' '}
-          {formatDate(event.end)}
-        </p>
+    <section className="eventsPanel" aria-label="Events">
+      <EventFilters {...filters} />
+      {!filtered.length && <p className="eventNote">No events match these filters.</p>}
+      <div className="eventSections" key={String(isFiltering)}>
+        <EventSection title="Current Special Events" events={special} isOpen />
+        <EventSection title="Current Daily Events" events={daily} isOpen />
+        <EventSection title="Upcoming Events" events={upcoming} isOpen={isFiltering} />
+        <EventSection title="Past Events" events={past} isOpen={isFiltering} />
       </div>
-      <EventView key={event.id} event={event} />
     </section>
   );
 }

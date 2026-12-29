@@ -3,9 +3,10 @@ import RewardTable from '@/components/events/shared/rewardTable';
 import StageCard from '@/components/events/stages/stageCard';
 import { useCarNames } from '@/hooks/events';
 import type { GameEvent } from '@/types/events';
+import { getEventCarKeys } from '@/utils/events';
 
 export default function EventView({ event }: { event: GameEvent }) {
-  const names = useCarNames(event);
+  const names = useCarNames(event, getEventCarKeys(event));
   const stages = event.stages ?? [];
   const progression = event.progression ?? [];
   const milestones = event.milestones ?? [];

@@ -34,6 +34,7 @@ export type GameEvent = {
   id: string;
   eventType: string;
   name: string;
+  seasonId?: string;
   start?: string;
   end?: string;
   mainCar?: string;
