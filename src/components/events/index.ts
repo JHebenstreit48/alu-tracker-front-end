@@ -1,0 +1,1 @@
+export { default as EventsContent } from '@/components/events/eventsContent';

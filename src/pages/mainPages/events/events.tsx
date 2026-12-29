@@ -1,5 +1,8 @@
+import { EventsContent } from '@/components/events';
 import Header from '@/components/Shared/header/Header';
 import PageTab from '@/components/Shared/Navigation/PageTab';
+
+import '@/scss/events/index.scss';
 
 export default function Events() {
   return (
@@ -7,8 +10,7 @@ export default function Events() {
       <PageTab title="Events">
         <Header className="eventsHeader" />
         <main className="PageBody events-body">
-          <h1>Events</h1>
-          <p>Coming soon.</p>
+          <EventsContent />
         </main>
       </PageTab>
     </div>
