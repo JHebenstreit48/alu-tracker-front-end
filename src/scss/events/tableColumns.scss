@@ -1,0 +1,25 @@
+@use '@scss/globals/index' as *;
+
+.eventsPanel .eventTable--rewards {
+  th:first-child {
+    width: 9rem;
+
+    @include maxw($cellphone-portrait) {
+      width: 6rem;
+    }
+  }
+}
+
+.eventsPanel .eventTable--conditions {
+  th:nth-child(2),
+  th:nth-child(3),
+  td:nth-child(2),
+  td:nth-child(3) {
+    width: 6rem;
+    text-align: center;
+
+    @include maxw($cellphone-portrait) {
+      width: 2.9rem;
+    }
+  }
+}

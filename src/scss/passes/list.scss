@@ -1,6 +1,6 @@
 @use '@scss/globals/index' as *;
 
-.tierList {
+.passesPanel .tierList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 36rem), 1fr));
   gap: 0.75rem 1rem;
@@ -14,14 +14,20 @@
     table-layout: fixed;
   }
 
+  tr {
+    height: auto;
+  }
+
   th,
   td {
+    width: auto;
+    height: auto;
     padding: 0.45rem 0.6rem;
     border-bottom: 1px solid rgba($gold-accent, 0.15);
     line-height: 1.4;
     text-align: left;
     vertical-align: middle;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   th {

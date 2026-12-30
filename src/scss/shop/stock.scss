@@ -1,10 +1,11 @@
 @use '@scss/globals/index' as *;
 
-.shopTable {
+.eventsPanel .shopTable {
   max-width: 60rem;
 
-  thead th {
-    overflow-wrap: normal;
+  th:first-child,
+  td:first-child {
+    width: 45%;
   }
 
   td strong {

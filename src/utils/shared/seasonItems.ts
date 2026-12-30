@@ -1,10 +1,10 @@
 import type { SeasonItem } from '@/types/shared/seasonItem';
 
-function getToday(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
+const RESET_HOUR_UTC = 9;
+
+function getGameDay(): string {
+  const sinceReset = new Date(Date.now() - RESET_HOUR_UTC * 60 * 60 * 1000);
+  return sinceReset.toISOString().slice(0, 10);
 }
 
 export function getItemYear(item: SeasonItem): string {
@@ -20,9 +20,9 @@ export function getItemYears(item: SeasonItem): string[] {
 }
 
 export function getItemStatus(item: SeasonItem): 'Upcoming' | 'Current' | 'Ended' {
-  const today = getToday();
+  const today = getGameDay();
   if (item.start && item.start > today) return 'Upcoming';
-  if (item.end && item.end < today) return 'Ended';
+  if (item.end && item.end <= today) return 'Ended';
   return 'Current';
 }
 

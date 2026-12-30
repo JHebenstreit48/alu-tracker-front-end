@@ -11,14 +11,14 @@ interface Props {
 }
 
 export default function PassRewards({ pass, paidLabel, freeLabel }: Props) {
-  const { view, setView } = usePassView();
+  const { view, setView, isListOnly } = usePassView();
   const RewardsView = view === 'list' ? TierList : TierTrack;
 
   return (
     <>
       <div className="passRewardsBar">
         <h2>Rewards</h2>
-        <ViewToggle view={view} onChange={setView} />
+        {!isListOnly && <ViewToggle view={view} onChange={setView} />}
       </div>
       <RewardsView
         key={pass.id}

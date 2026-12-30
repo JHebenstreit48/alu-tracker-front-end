@@ -4,26 +4,30 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
   gap: 0.75rem 1rem;
-  align-items: stretch;
-
-  .eventTable {
-    height: 100%;
-  }
+  align-items: start;
 }
 
-.eventTable {
+.eventsPanel .eventTable {
   width: 100%;
+  height: auto;
   border: 1px solid rgba($gold-accent, 0.35);
   border-collapse: collapse;
+  table-layout: fixed;
+
+  tr {
+    height: auto;
+  }
 
   th,
   td {
+    width: auto;
+    height: auto;
     padding: 0.45rem 0.6rem;
     border-bottom: 1px solid rgba($gold-accent, 0.15);
     line-height: 1.4;
     text-align: left;
     vertical-align: middle;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   th {
@@ -49,30 +53,6 @@
     th,
     td {
       padding: 0.45rem 0.4rem;
-    }
-  }
-}
-
-.eventTable--rewards th:first-child {
-  width: 9rem;
-
-  @include maxw($cellphone-portrait) {
-    width: 6rem;
-  }
-}
-
-.eventTable--conditions {
-  table-layout: fixed;
-
-  th:nth-child(2),
-  th:nth-child(3),
-  td:nth-child(2),
-  td:nth-child(3) {
-    width: 6rem;
-    text-align: center;
-
-    @include maxw($cellphone-portrait) {
-      width: 2.9rem;
     }
   }
 }

@@ -1,12 +1,25 @@
 @use '@scss/globals/index' as *;
 
 .eventCards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  > li {
+    width: 100%;
+
+    @media (min-width: 600px) {
+      width: calc((100% - 1rem) / 2);
+    }
+
+    @media (min-width: 1200px) {
+      width: calc((100% - 2rem) / 3);
+    }
+  }
 }
 
 .eventsPanel .eventCard {
@@ -37,15 +50,6 @@
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-}
-
-.eventCard__type {
-  align-self: flex-start;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(124, 58, 237, 0.45);
-  font-size: 0.85rem;
-  font-weight: 700;
 }
 
 .eventCard__name {

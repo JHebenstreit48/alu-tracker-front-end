@@ -20,12 +20,29 @@
 }
 
 .offerCards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  --columns: 1;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.9rem;
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
+
+  @media (min-width: 600px) {
+    --columns: 3;
+  }
+
+  @media (min-width: 1200px) {
+    &:has(> :nth-child(2):last-child) {
+      --columns: 2;
+    }
+
+    &:has(> :nth-child(4):last-child) {
+      --columns: 4;
+    }
+  }
 
   .offerGroup & {
     margin-top: 0;
@@ -36,6 +53,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  box-sizing: border-box;
+  width: calc((100% - 0.9rem * (var(--columns) - 1)) / var(--columns));
   padding: 0.9rem 1rem;
   border: 1px solid rgba($gold-accent, 0.35);
   border-radius: 12px;

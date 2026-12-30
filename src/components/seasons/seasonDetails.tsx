@@ -3,9 +3,18 @@ import EventCard from '@/components/events/overview/eventCard';
 import type { GameEvent } from '@/types/events';
 import type { Season } from '@/types/seasons';
 import { formatDate } from '@/utils/passes';
+import { getItemStatus } from '@/utils/shared/seasonItems';
+
+const STATUS_ORDER = ['Current', 'Upcoming', 'Ended'];
+
+function getOrder(event: GameEvent): number {
+  return STATUS_ORDER.indexOf(getItemStatus(event));
+}
 
 export default function SeasonDetails({ season, events }: { season: Season; events: GameEvent[] }) {
-  const seasonEvents = events.filter((event) => event.seasonId === season.id);
+  const seasonEvents = events
+    .filter((event) => event.seasonId === season.id)
+    .sort((a, b) => getOrder(a) - getOrder(b));
 
   return (
     <>
