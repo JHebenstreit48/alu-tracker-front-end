@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import type { GameEvent } from '@/types/events';
-import { getItemYear } from '@/utils/shared/seasonItems';
+import { getItemYears } from '@/utils/shared/seasonItems';
 
 export type EventFilterKey = 'type' | 'year' | 'season';
 
@@ -17,11 +17,11 @@ export function useEventFilters(events: GameEvent[]) {
   };
 
   const types = getOptions(events.map((event) => event.eventType)).sort();
-  const years = getOptions(events.map(getItemYear)).sort().reverse();
+  const years = getOptions(events.flatMap(getItemYears)).sort().reverse();
   const type = pick('type', types);
   const year = pick('year', years);
 
-  const yearEvents = events.filter((event) => !year || getItemYear(event) === year);
+  const yearEvents = events.filter((event) => !year || getItemYears(event).includes(year));
   const seasons = getOptions(yearEvents.map((event) => event.seasonId));
   const season = pick('season', seasons);
 

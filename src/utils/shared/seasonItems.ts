@@ -11,6 +11,14 @@ export function getItemYear(item: SeasonItem): string {
   return item.start?.slice(0, 4) ?? 'Unknown';
 }
 
+export function getItemYears(item: SeasonItem): string[] {
+  const first = Number(getItemYear(item));
+  const last = Number(item.end?.slice(0, 4) ?? first);
+  if (Number.isNaN(first)) return ['Unknown'];
+
+  return Array.from({ length: last - first + 1 }, (_, index) => String(first + index));
+}
+
 export function getItemStatus(item: SeasonItem): 'Upcoming' | 'Current' | 'Ended' {
   const today = getToday();
   if (item.start && item.start > today) return 'Upcoming';
