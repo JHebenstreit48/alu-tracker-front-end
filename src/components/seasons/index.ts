@@ -1,0 +1,1 @@
+export { default as SeasonsContent } from '@/components/seasons/seasonsContent';

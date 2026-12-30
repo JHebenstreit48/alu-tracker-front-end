@@ -1,0 +1,58 @@
+@use '@scss/globals/index' as *;
+
+.eventsTopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.eventBack {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+
+  &:focus-visible {
+    outline: 2px solid $gold-accent;
+    outline-offset: 2px;
+  }
+}
+
+.eventTitle {
+  margin: 0;
+  color: $gold-text;
+  font-family: $display-font;
+  font-size: 1.6rem;
+  text-align: left;
+
+  @include maxw($cellphone-portrait) {
+    font-size: 1.35rem;
+  }
+}
+
+.eventFilters {
+  @include maxw($cellphone-portrait) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    label:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.eventDates {
+  margin: 0;
+
+  strong {
+    display: inline-block;
+    margin-right: 0.4rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: $gold-accent;
+    color: #14081c;
+    font-size: 0.85rem;
+  }
+}

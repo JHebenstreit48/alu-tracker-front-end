@@ -1,0 +1,1 @@
+export { default as PassesTabs } from '@/components/passes/passesTabs';

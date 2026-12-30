@@ -1,0 +1,1 @@
+export { default as ShopTabs } from '@/components/shop/shopTabs';

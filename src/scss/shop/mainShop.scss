@@ -1,0 +1,26 @@
+@use '@scss/globals/index' as *;
+
+.mainShop {
+  > p {
+    margin: 0.9rem 0 0;
+    line-height: 1.5;
+  }
+
+  .mainShop__note {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+}
+
+.shopToolbar {
+  @include maxw($cellphone-portrait) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.shopCurrencies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0 1.5rem;
+  align-items: start;
+}

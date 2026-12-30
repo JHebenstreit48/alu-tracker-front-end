@@ -1,0 +1,38 @@
+@use '@scss/globals/index' as *;
+
+.eventCard__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.eventCard__type,
+.eventCard__status {
+  align-self: flex-start;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.eventCard__type {
+  background: rgba(124, 58, 237, 0.45);
+}
+
+.eventCard__status--current {
+  background: $gold-accent;
+  color: #14081c;
+}
+
+.eventCard__status--upcoming {
+  border-color: #4fc3f7;
+  color: #4fc3f7;
+}
+
+.eventCard__status--ended {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.85);
+}

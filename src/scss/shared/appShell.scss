@@ -8,3 +8,28 @@
   flex: 1;
   padding-bottom: 0.5rem;
 }
+
+@media (min-width: 1600px) and (min-height: 700px) {
+  .AppMain {
+    .events-body,
+    .passes-body {
+      padding-top: 6vh;
+    }
+
+    .passesTabs {
+      margin-bottom: 4.5vh;
+    }
+
+    .eventsPanel,
+    .passesPanel {
+      padding: 2rem;
+      zoom: 1.25;
+    }
+
+    .eventsPanel .eventCard,
+    .eventsPanel .offerCard {
+      gap: 0.8rem;
+      padding: 1.4rem 1.5rem;
+    }
+  }
+}

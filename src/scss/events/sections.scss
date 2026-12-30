@@ -1,0 +1,47 @@
+@use '@scss/globals/index' as *;
+
+.eventSections {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.eventSection {
+  border: 1px solid rgba($gold-accent, 0.35);
+  border-radius: 12px;
+
+  summary {
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    color: $gold-text;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba($gold-accent, 0.08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $gold-accent;
+      outline-offset: 2px;
+    }
+  }
+
+  h2 {
+    display: inline;
+    margin: 0 0.6rem 0 0.25rem;
+    color: $gold-text;
+    font-family: $display-font;
+    font-size: 1.25rem;
+  }
+
+  .eventCards {
+    padding: 0.25rem 1rem 1rem;
+  }
+}
+
+.eventSection__count {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: rgba($gold-accent, 0.16);
+  font-weight: 700;
+}

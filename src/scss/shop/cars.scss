@@ -1,0 +1,86 @@
+@use '@scss/globals/index' as *;
+
+.carFilters {
+  margin-top: 1rem;
+
+  input {
+    box-sizing: border-box;
+    width: 16rem;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgba($gold-accent, 0.35);
+    border-radius: 10px;
+    background: #14081c;
+    color: #fff;
+    font-size: 1rem;
+
+    &:focus-visible {
+      outline: 2px solid $gold-accent;
+      outline-offset: 2px;
+    }
+  }
+
+  @include maxw($cellphone-portrait) {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    input {
+      width: 100%;
+    }
+  }
+}
+
+@mixin shopButton {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba($gold-accent, 0.35);
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.14);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $gold-accent;
+    background: rgba($gold-accent, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold-accent;
+    outline-offset: 2px;
+  }
+}
+
+.offerCars {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    color: $gold-text;
+    font-family: $display-font;
+    font-size: 1.1rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    @include shopButton;
+  }
+}
+
+.carBack {
+  margin-bottom: 0.9rem;
+
+  @include shopButton;
+}

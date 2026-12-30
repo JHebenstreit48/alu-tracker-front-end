@@ -1,0 +1,91 @@
+@use '@scss/globals/index' as *;
+
+.passesPanel {
+  h2,
+  h3 {
+    margin: 0;
+    color: $gold-text;
+    font-family: $display-font;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  a {
+    color: #4fc3f7;
+  }
+
+  .passHeading {
+    margin: 1.5rem 0 0.75rem;
+  }
+}
+
+.passNote {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.passOptions {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 3.5fr);
+  gap: 1rem;
+
+  > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  @include maxw($cellphone-portrait) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  @include phone-landscape-short {
+    grid-template-columns: minmax(11rem, 1fr) minmax(0, 3.2fr);
+    gap: 0.75rem;
+  }
+}
+
+.passOption {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba($gold-accent, 0.35);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.passOption__price {
+  margin: 0.2rem 0 0.5rem;
+
+  strong {
+    color: $gold-accent;
+    font-size: 1.25rem;
+  }
+}
+
+.passOption__benefits {
+  columns: 17rem auto;
+  column-gap: 2rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+
+  li {
+    break-inside: avoid;
+  }
+
+  @include phone-landscape-short {
+    columns: 13rem auto;
+    column-gap: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+}
+
+.passOption__cars {
+  margin: 0.5rem 0 0;
+}

@@ -1,0 +1,38 @@
+@use '@scss/globals/index' as *;
+
+.passRewardsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.passViewToggle {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid rgba($gold-accent, 0.5);
+  border-radius: 10px;
+
+  button {
+    min-height: 44px;
+    padding: 0.4rem 1.1rem;
+    border: none;
+    background: transparent;
+    color: $gold-text;
+    font-family: $display-font;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: $gold-accent;
+      color: #14081c;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -4px;
+    }
+  }
+}

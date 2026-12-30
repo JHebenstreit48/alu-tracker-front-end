@@ -1,0 +1,33 @@
+@use '@scss/globals/index' as *;
+
+.seasonSearch input {
+  box-sizing: border-box;
+  width: 18rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba($gold-accent, 0.35);
+  border-radius: 10px;
+  background: #14081c;
+  color: #fff;
+  font-size: 1rem;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold-accent;
+    outline-offset: 2px;
+  }
+
+  @include maxw($cellphone-portrait) {
+    width: 100%;
+  }
+}
+
+.seasonFilters {
+  @include maxw($cellphone-portrait) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
