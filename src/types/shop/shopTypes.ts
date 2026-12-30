@@ -1,4 +1,5 @@
 import type { EventReward } from '@/types/events';
+import type { ShopOfferGroup } from '@/types/shop/offerTypes';
 
 export type ShopPrice = { amount: number; currency: string; region?: string; from?: boolean };
 
@@ -22,6 +23,7 @@ export type CurrencyPack = {
 
 export type ShopTab = {
   id: string;
+  seasonId?: string;
   order?: number;
   name: string;
   description?: string;
@@ -44,6 +46,7 @@ export type Shop = {
   leftover?: { creditsPerToken: number; maxCredits: number };
   tips?: string[];
   tabs?: ShopTab[];
+  offerGroups?: ShopOfferGroup[];
   items?: ShopItem[];
   bundles?: ShopBundle[];
   carPacks?: CarPack[];

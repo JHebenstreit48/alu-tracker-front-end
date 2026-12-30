@@ -44,4 +44,7 @@ export type Pass = {
   freeTrack?: Track;
   paidTrack?: Track;
   missions?: Episode[];
+  prices?: Price[];
+  durationDays?: number;
+  benefits?: string[];
 };

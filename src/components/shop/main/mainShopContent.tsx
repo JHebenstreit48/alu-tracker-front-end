@@ -1,5 +1,4 @@
 import { useSearchParams } from 'react-router-dom';
-import MainShopNav from '@/components/shop/main/mainShopNav';
 import MainShopPanel from '@/components/shop/main/mainShopPanel';
 import ShopMessage from '@/components/shop/shared/shopMessage';
 import { useShops } from '@/hooks/shop';
@@ -18,13 +17,12 @@ export default function MainShopContent() {
   }
 
   return (
-    <section className="eventsPanel mainShop" aria-label="Main Shop">
-      <MainShopNav
-        tabs={tabs}
-        selectedId={selected.id}
-        onSelect={(id) => setParams({ tab: id }, { replace: true })}
-      />
-      <MainShopPanel shop={shop} tab={selected} />
-    </section>
+    <MainShopPanel
+      key={selected.id}
+      shop={shop}
+      tabs={tabs}
+      tab={selected}
+      onTabChange={(id) => setParams({ tab: id }, { replace: true })}
+    />
   );
 }
