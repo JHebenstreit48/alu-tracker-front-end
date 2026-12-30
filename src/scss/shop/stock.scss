@@ -1,0 +1,29 @@
+@use '@scss/globals/index' as *;
+
+.shopTable {
+  max-width: 60rem;
+
+  thead th {
+    overflow-wrap: normal;
+  }
+
+  td strong {
+    white-space: normal;
+  }
+}
+
+.shopNote {
+  margin: 0 0 0.6rem;
+}
+
+.shopTips {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+
+.shopFilters {
+  @include maxw($cellphone-portrait) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

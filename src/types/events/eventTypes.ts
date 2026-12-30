@@ -42,6 +42,7 @@ export type GameEvent = {
   currency?: string;
   points?: string;
   passId?: string;
+  shopId?: string;
   stages?: Stage[];
   progression?: { conditions: number; rewards: EventReward[] }[];
   milestones?: { points: number; rewards: EventReward[] }[];

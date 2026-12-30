@@ -47,6 +47,14 @@ export default function EventSummary({ event, names }: { event: GameEvent; names
           </dd>
         </div>
       )}
+      {event.shopId && (
+        <div>
+          <dt>Shop</dt>
+          <dd>
+            <Link to={`/shop/events/${event.shopId}`}>View event shop</Link>
+          </dd>
+        </div>
+      )}
     </dl>
   );
 }
