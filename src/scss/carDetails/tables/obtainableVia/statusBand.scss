@@ -1,0 +1,48 @@
+@use '@scss/globals/index' as *;
+
+.carDetail {
+  .obtainableViaTable {
+    // Status band row
+    .obtainable-badge {
+      padding: 0.6rem 16px;
+    }
+
+    // Methods row: the grid inside handles its own spacing and borders
+    .obtainable-methods-cell {
+      padding: 0;
+    }
+
+    @include desktop-1080p-up {
+      .obtainable-badge {
+        padding: 0.45rem 12px;
+      }
+    }
+  }
+
+  // Collapsible status band (button inside the badge)
+  .obtainable-toggle {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  .obtainable-toggle-count {
+    opacity: 0.8;
+  }
+
+  .obtainable-toggle-arrow {
+    font-size: 0.8em;
+  }
+}

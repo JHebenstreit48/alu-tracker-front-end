@@ -1,0 +1,22 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/carDetails' as *;
+
+.carDetail {
+  // Removed group extra info
+  .obtainable-removed-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 8px 16px;
+    border-top: 1px solid $obtainable-border-color;
+  }
+
+  .obtainable-removed-meta {
+    font-size: 0.85rem;
+    color: $obtainable-removed-meta-color;
+    opacity: 0.8;
+    font-style: italic;
+    text-align: center;
+  }
+}
