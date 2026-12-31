@@ -1,0 +1,82 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/carDetails' as *;
+
+.carDetail {
+  // Area groups inside a status group
+  .obtainable-area + .obtainable-area {
+    border-top: 1px solid $obtainable-border-color;
+  }
+
+  .obtainable-area-heading {
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: $color-gold-glow;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid $obtainable-border-color;
+
+    @include desktop-1080p-up {
+      padding: 4px 12px;
+    }
+  }
+
+  // Methods grid: 2 per row, 1 per row on phones
+  .obtainable-methods-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > .obtainable-method {
+      // Divider under each row after the first
+      &:nth-child(n + 3) {
+        border-top: 1px solid $obtainable-border-color;
+      }
+
+      // Divider between the two columns
+      &:nth-child(even) {
+        border-left: 1px solid $obtainable-border-color;
+      }
+
+      // Odd count: last method spans the full width, centered
+      &:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @include maxw($cellphone-portrait) {
+      grid-template-columns: 1fr;
+
+      > .obtainable-method {
+        &:nth-child(even) {
+          border-left: none;
+        }
+
+        &:nth-child(n + 2) {
+          border-top: 1px solid $obtainable-border-color;
+        }
+      }
+    }
+  }
+
+  .obtainable-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 10px 16px;
+    text-align: center;
+
+    @include desktop-1080p-up {
+      gap: 0.1rem;
+      padding: 8px 12px;
+    }
+  }
+
+  .obtainable-methods-empty {
+    padding: 10px 16px;
+    text-align: center;
+  }
+}

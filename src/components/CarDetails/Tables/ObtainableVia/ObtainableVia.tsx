@@ -10,6 +10,7 @@ import {
   applyRemovedOrder,
   getAutoOpenStatus,
   getLegacyMethods,
+  groupByDate,
   isGroupedObtainableVia,
   promoteStatus,
   sortObtainableGroups,
@@ -20,7 +21,9 @@ interface Props {
 }
 
 const ObtainableVia: React.FC<Props> = ({ obtainableVia }) => {
-  const sorted = isGroupedObtainableVia(obtainableVia) ? sortObtainableGroups(obtainableVia) : null;
+  const sorted = isGroupedObtainableVia(obtainableVia)
+    ? sortObtainableGroups(groupByDate(obtainableVia))
+    : null;
   const legacyMethods = isGroupedObtainableVia(obtainableVia)
     ? []
     : getLegacyMethods(obtainableVia);

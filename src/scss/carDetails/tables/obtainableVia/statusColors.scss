@@ -1,0 +1,51 @@
+@use '@scss/globals/index' as *;
+@use '@scss/globals/colors/carDetails' as *;
+
+.carDetail {
+  // Status band colors
+  .obtainable-badge {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    border-radius: 0;
+    text-shadow: 1px 4px 3px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.04em;
+
+    &.obtainable-obsolete {
+      background-color: $obtainable-obsolete-bg;
+      color: $obtainable-obsolete-color;
+    }
+
+    &.obtainable-removed {
+      background-color: $obtainable-removed-bg;
+      color: $obtainable-removed-color;
+    }
+
+    &.obtainable-inactive {
+      background-color: $obtainable-inactive-bg;
+      color: $obtainable-inactive-color;
+    }
+
+    &.obtainable-recent {
+      background-color: $obtainable-recent-bg;
+      color: $color-gold-glow;
+    }
+
+    &.obtainable-present,
+    &.obtainable-current {
+      background-color: $obtainable-current-bg;
+      color: $obtainable-current-color;
+    }
+
+    &.obtainable-original {
+      background-color: $obtainable-original-bg;
+      color: $obtainable-original-color;
+    }
+
+    &.obtainable-upcoming {
+      background-color: $obtainable-upcoming-bg;
+      color: $obtainable-upcoming-color;
+    }
+  }
+}

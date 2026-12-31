@@ -4,8 +4,9 @@ import {
   LEGACY_AREA,
   groupMethodsByArea,
   normalizeMethod,
+  splitMethodName,
+  splitMethodNote,
 } from '@/utils/CarDetails/obtainableVia';
-import { splitMethodName } from '@/utils/CarDetails/obtainableVia/splitMethodName';
 
 interface Props {
   methods: ObtainableMethod[];
@@ -36,12 +37,12 @@ const ObtainableViaMethods: React.FC<Props> = ({ methods }) => {
                   )}
                   <span className="obtainable-method-name">
                     {main}
-                    {note && (
-                      <>
+                    {splitMethodNote(note).map((line) => (
+                      <React.Fragment key={line}>
                         {' '}
-                        <span className="obtainable-method-note">{note}</span>
-                      </>
-                    )}
+                        <span className="obtainable-method-note">{line}</span>
+                      </React.Fragment>
+                    ))}
                   </span>
                   {method.dateLabel && (
                     <span className="obtainable-method-date">{method.dateLabel}</span>

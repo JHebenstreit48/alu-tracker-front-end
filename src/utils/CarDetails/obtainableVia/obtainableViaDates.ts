@@ -63,7 +63,6 @@ function parseMethodString(method: string): NormalizedMethod {
 function buildObjectName(method: ObtainableMethodObject): string {
   const parts = [
     method.debut ? 'Debut' : undefined,
-    method.objective ? 'Objective' : undefined,
     method.pack ? `${method.pack} pack` : undefined,
     method.from?.length ? method.from.join(', ') : undefined,
     method.name?.trim(),
