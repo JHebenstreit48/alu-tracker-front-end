@@ -1,4 +1,4 @@
-import type { Verdict } from '@/types/CarLab/compare';
+import type { Verdict } from '@/types/CarLab/verdict';
 
 interface Props {
   verdict: Verdict;
@@ -8,9 +8,10 @@ export default function CompareSummary({ verdict }: Props) {
   return (
     <section>
       <h3 className="carLabResultsTitle">Which is better?</h3>
+      <p className="carLabResultsFor">{verdict.focus}</p>
       {verdict.lines.length === 0 ? (
         <p className="carLabResultsNote">
-          These two cars have no checkpoint in common yet (stock, a star level, or gold max).
+          These two cars have no data points to compare for this selection yet.
         </p>
       ) : (
         <ul className="carLabSummary">

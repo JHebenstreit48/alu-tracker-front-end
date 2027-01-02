@@ -2,6 +2,7 @@ import type { CarLabCar } from '@/types/CarLab/carLab';
 import type { CompareState } from '@/hooks/carLab/compare/useCompareState';
 import ChartControls from '@/components/CarLab/compare/chart/chartControls';
 import CompareChart from '@/components/CarLab/compare/chart/compareChart';
+import { resolveScale } from '@/utils/carLab/compare/scaleOptions';
 
 interface Props {
   a: CarLabCar;
@@ -10,10 +11,7 @@ interface Props {
 }
 
 export default function ChartPanel({ a, b, state }: Props) {
-  const canGain = Boolean(a.stock && b.stock);
-  const canPct = canGain && Boolean(a.gold && b.gold);
-  const blocked = (state.scale === 'gain' && !canGain) || (state.scale === 'pct' && !canPct);
-  const scale = blocked ? 'abs' : state.scale;
+  const { canGain, canPct, scale } = resolveScale(a, b, state.scale);
 
   return (
     <section className="carLabPanel">

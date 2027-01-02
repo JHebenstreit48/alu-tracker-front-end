@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import CarSlotPanel from '@/components/CarLab/compare/cars/carSlotPanel';
 import ChartPanel from '@/components/CarLab/compare/chart/chartPanel';
 import DataNotice from '@/components/CarLab/compare/notice/dataNotice';
@@ -7,9 +6,9 @@ import PointSelect from '@/components/CarLab/compare/results/pointSelect';
 import ResultsTable from '@/components/CarLab/compare/results/resultsTable';
 import { useComparePair } from '@/hooks/carLab/compare/useComparePair';
 import { useCompareState } from '@/hooks/carLab/compare/useCompareState';
+import { useVerdict } from '@/hooks/carLab/compare/useVerdict';
 import { compareStats } from '@/utils/carLab/compare/compareRows';
 import { findPoint } from '@/utils/carLab/compare/points';
-import { buildVerdict } from '@/utils/carLab/compare/verdict';
 
 export default function CarComparison() {
   const state = useCompareState();
@@ -17,11 +16,7 @@ export default function CarComparison() {
   const { carA, carB, active, pointsA, pointsB } = pair;
   const a = carA.car;
   const b = carB.car;
-
-  const verdict = useMemo(
-    () => (a && b ? buildVerdict(a, b, pointsA, pointsB) : null),
-    [a, b, pointsA, pointsB]
-  );
+  const verdict = useVerdict(pair, state);
   const pa = active ? findPoint(pointsA, active.id) : undefined;
   const pb = active ? findPoint(pointsB, active.id) : undefined;
 
