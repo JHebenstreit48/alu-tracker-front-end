@@ -29,12 +29,6 @@ export interface CarStatsRow {
   cells: string[];
 }
 
-export interface Verdict {
-  lines: string[];
-  overall: string | null;
-  notes: string[];
-}
-
 export interface AxisTick {
   pos: number;
   label: string;
